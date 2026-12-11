@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇸🇬 سنگاپور",
-      "coins": 153781,
+      "coins": 153869,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -55,12 +55,12 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797021043.9545956,
+      "last_income_ts": 1797022282.6868052,
       "infra_loan": {
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 3906
+        "remaining": 3819
       },
       "sanctions": {}
     },
@@ -237,7 +237,7 @@
       "name": "Ismaeil Zamani",
       "username": "@SIZ212",
       "country": "👑 امپراتوری عثمانی",
-      "coins": 525,
+      "coins": 562,
       "inventory": {
         "w1": 1,
         "w2": 0,
@@ -289,7 +289,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797021043.9546163,
+      "last_income_ts": 1797022282.686822,
       "sanctions": {}
     },
     "6887063710": {
@@ -546,7 +546,7 @@
       "name": "IP",
       "username": "@IP_amirrrr",
       "country": "🇸🇾 سوریه",
-      "coins": 2820,
+      "coins": 2857,
       "inventory": {
         "w1": 7,
         "w2": 3,
@@ -591,7 +591,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797021043.954629,
+      "last_income_ts": 1797022282.6868305,
       "sanctions": {}
     },
     "8633215671": {
@@ -799,7 +799,7 @@
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
       "country": "🇺🇦 اوکراین",
-      "coins": 6841,
+      "coins": 6860,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -850,13 +850,13 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797021043.9546402,
+      "last_income_ts": 1797022282.686839,
       "sanctions": {},
       "infra_loan": {
         "building_key": "b1",
         "building_name": "🏭 کارخانه تولید قطعات صنعتی",
         "principal": 1000,
-        "remaining": 1110
+        "remaining": 1092
       }
     },
     "5896858877": {
