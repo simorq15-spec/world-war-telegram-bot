@@ -151,7 +151,9 @@ STATE_BUILDINGS = {
         "desc": "تأمین انرژی و صادرات فناوری با سود ساعتی بالا"
     }
 }
-MAX_INCOME_ACCUMULATE_HOURS = 12  # حداکثر انباشت درآمد ساعتی تا ۱۲ ساعت
+QUARTER_HOUR_SEC = 900             # بازه یک ربع: ۱۵ دقیقه (۹۰۰ ثانیه)
+MAX_INCOME_ACCUMULATE_QUARTERS = 48  # حداکثر انباشت درآمد: ۴۸ ربع (معادل ۱۲ ساعت)
+MAX_INCOME_ACCUMULATE_HOURS = (MAX_INCOME_ACCUMULATE_QUARTERS * QUARTER_HOUR_SEC) / 3600.0
 
 # ==============================================================================
 # ۴. سیستم دیتابیس ابری متصل به GitHub (برای ماندگاری دائمی اطلاعات)
@@ -269,6 +271,29 @@ def background_sync_worker():
             save_pending = False
             push_db_to_github()
 
+def quarter_hour_business_worker():
+    """هر ۱۵ دقیقه (یک ربع) درآمد کسب‌وکارها را به صورت خودکار محاسبه و اقساط وام را کسر می‌کند"""
+    while True:
+        time.sleep(QUARTER_HOUR_SEC)
+        try:
+            any_changed = False
+            with db_lock:
+                for _, u_data in db.get("users", {}).items():
+                    if not u_data.get("country"):
+                        continue
+                    hourly = calc_hourly_income(u_data)
+                    if hourly <= 0:
+                        continue
+                    earned, elapsed_q, loan_paid = calc_pending_state_income(u_data)
+                    if elapsed_q >= 1 and (earned > 0 or loan_paid > 0):
+                        u_data["coins"] = u_data.get("coins", 0) + earned
+                        u_data["last_income_ts"] = time.time()
+                        any_changed = True
+                if any_changed:
+                    trigger_save()
+        except Exception as e:
+            print(f"⚠️ خطا در پردازش ربع‌ساعتی کسب‌وکارها: {e}")
+
 # ==============================================================================
 # ۵. توابع کمکی مدیریت کاربران و منوها
 # ==============================================================================
@@ -361,14 +386,18 @@ def calc_hourly_income(user_data):
     return total
 
 def calc_pending_state_income(user_data):
-    """محاسبه درآمد انباشته‌شده بر اساس ساعات گذشته (تا سقف ۱۲ ساعت) و کسر خودکار قسط وام"""
+    """محاسبه درآمد انباشته‌شده بر اساس تعداد ربع‌ساعت‌های گذشته (هر ۱۵ دقیقه) و کسر خودکار قسط وام"""
     hourly = calc_hourly_income(user_data)
     if hourly <= 0:
-        return 0, 0.0, 0
+        return 0, 0, 0
     last_ts = user_data.get("last_income_ts", time.time())
-    elapsed_hours = max(0.0, (time.time() - last_ts) / 3600.0)
-    capped_hours = min(float(MAX_INCOME_ACCUMULATE_HOURS), elapsed_hours)
-    gross_earned = int(hourly * capped_hours)
+    elapsed_quarters = max(0, int((time.time() - last_ts) // QUARTER_HOUR_SEC))
+    capped_quarters = min(MAX_INCOME_ACCUMULATE_QUARTERS, elapsed_quarters)
+    if capped_quarters <= 0:
+        return 0, 0, 0
+
+    quarter_income = hourly / 4.0
+    gross_earned = int(quarter_income * capped_quarters)
 
     loan = user_data.get("infra_loan")
     loan_paid = 0
@@ -380,7 +409,7 @@ def calc_pending_state_income(user_data):
             user_data["infra_loan"] = None
 
     net_earned = max(0, gross_earned - loan_paid)
-    return net_earned, capped_hours, loan_paid
+    return net_earned, capped_quarters, loan_paid
 
 def get_active_loan_info(user_data):
     """دریافت اطلاعات وام فعال ساخت زیرساخت (در صورت وجود)"""
@@ -1312,9 +1341,9 @@ def handle_callbacks(call):
             f"➖➖➖➖➖➖➖➖➖➖\n"
             f"🏗️ زیرساخت ساخته‌شده: **{b_info['name']}** (سطح {cur_lvl + 1}/{b_info['max_level']})\n"
             f"💵 پول نقد آزاد پرداخت نشد؛ منبع درآمد مستقیماً برای شما احداث شد.\n"
-            f"📈 درآمد ساعتی جدید: **+{format_num(b_info['hourly_income'])} کوین/ساعت** (مجموع: **{format_num(new_hourly)}**)\n"
+            f"📈 درآمد جدید: **+{format_num(b_info['hourly_income'])} کوین/ساعت** ({format_num(int(b_info['hourly_income'] / 4))} کوین در هر یک ربع)\n"
             f"💳 کل بدهی وام (۱۲۰٪ با کارمزد): **{format_num(total_debt)}** کوین\n"
-            f"⚙️ ۵۰٪ از درآمد ساعتی به‌صورت خودکار تا پایان وام کسر می‌شود."
+            f"⚙️ هر ۱۵ دقیقه (یک ربع)، ۵۰٪ از درآمد همان ربع به‌صورت خودکار صرف قسط وام می‌شود تا تمام شود."
             f"{extra_note}",
             parse_mode="Markdown",
             reply_markup=get_main_menu()
@@ -1949,12 +1978,13 @@ def handle_callbacks(call):
         if loan_paid > 0:
             rem_txt = f"{format_num(rem_loan['remaining'])} کوین" if rem_loan else "۰ کوین (تسویه کامل شد 🎉)"
             loan_note = f"\n🏦 قسط کسرشده بابت وام: **{format_num(loan_paid)} کوین** (باقی‌مانده وام: **{rem_txt}**)"
+        elapsed_mins = hrs * 15
         bot.send_message(
             call.message.chat.id,
-            f"🏦 **درآمد ساعتی دولت برداشت شد!**\n"
+            f"🏦 **درآمد کسب‌وکار برداشت شد!**\n"
             f"➖➖➖➖➖➖➖➖➖➖\n"
             f"💰 مبلغ خالص واریزی به خزانه: **+{format_num(earned)} کوین**\n"
-            f"⏱ بازه محاسبه: **{hrs:.1f} ساعت** (نرخ: {format_num(hourly)} کوین/ساعت)"
+            f"⏱ بازه محاسبه: **{hrs} ربع** ({elapsed_mins} دقیقه | نرخ: {format_num(hourly)} کوین/ساعت)"
             f"{loan_note}\n"
             f"💳 موجودی جدید خزانه: **{format_num(user_data['coins'])}** کوین",
             parse_mode="Markdown",
@@ -2899,7 +2929,8 @@ def handle_text_messages(message):
         c_name = user_data["country"]
         buildings = user_data.setdefault("buildings", {k: 0 for k in STATE_BUILDINGS})
         hourly = calc_hourly_income(user_data)
-        pending_coins, elapsed_hrs, _ = calc_pending_state_income(user_data)
+        quarter_rate = int(hourly / 4)
+        pending_coins, elapsed_quarters, _ = calc_pending_state_income(user_data)
 
         markup = types.InlineKeyboardMarkup(row_width=1)
         if hourly > 0:
@@ -2911,17 +2942,18 @@ def handle_text_messages(message):
         lines = [
             f"🏛 **وزارت اقتصاد و زیرساخت‌های دولتی ({c_name})**",
             "➖➖➖➖➖➖➖➖➖➖",
-            f"💵 درآمد کل دولت: **{format_num(hourly)} کوین در ساعت**",
-            f"🏦 درآمد جمع‌شده فعلی: **{format_num(pending_coins)} کوین** ({elapsed_hrs:.1f} از حداکثر {MAX_INCOME_ACCUMULATE_HOURS} ساعت)",
+            f"💵 نرخ درآمد: **{format_num(quarter_rate)} کوین در هر یک ربع** ({format_num(hourly)} کوین/ساعت)",
+            f"🏦 درآمد جمع‌شده فعلی: **{format_num(pending_coins)} کوین** ({elapsed_quarters} از حداکثر {MAX_INCOME_ACCUMULATE_QUARTERS} ربع)",
             f"💳 موجودی خزانه شما: **{format_num(user_data['coins'])}** کوین\n",
             "🏗️ **زیرساخت‌های قابل ساخت و ارتقا:**"
         ]
 
         for b_key, b_info in STATE_BUILDINGS.items():
             lvl = buildings.get(b_key, 0)
+            q_inc = int(b_info["hourly_income"] / 4)
             lines.append(
                 f"{b_info['name']} [سطح {lvl}/{b_info['max_level']}]\n"
-                f"   💵 هزینه ساخت: {format_num(b_info['cost'])} کوین | 📈 درآمد: +{format_num(b_info['hourly_income'])} کوین/ساعت"
+                f"   💵 هزینه ساخت: {format_num(b_info['cost'])} کوین | 📈 درآمد: +{format_num(q_inc)} کوین/ربع (+{format_num(b_info['hourly_income'])}/ساعت)"
             )
             if lvl < b_info["max_level"]:
                 markup.add(types.InlineKeyboardButton(
@@ -2950,7 +2982,7 @@ def handle_text_messages(message):
                 f"📌 شما هم‌اکنون یک وام فعال دارید؛ تا زمان تسویه کامل آن امکان دریافت وام دوم وجود ندارد.\n\n"
                 f"🏗️ زیرساخت احداث‌شده: **{active_loan.get('building_name', 'کسب‌وکار دولتی')}**\n"
                 f"💳 مانده اقساط وام: **{format_num(active_loan.get('remaining', 0))} کوین**\n"
-                f"⚙️ نحوه تسویه: هر بار که درآمد ساعتی خود را برداشت کنید، **{int(LOAN_INSTALLMENT_SHARE * 100)}٪** از درآمد آن دوره بابت قسط وام کسر می‌شود تا مانده وام صفر شود."
+                f"⚙️ نحوه تسویه: **هر یک ربع (۱۵ دقیقه)**، **{int(LOAN_INSTALLMENT_SHARE * 100)}٪** از درآمد همان ربع به‌صورت خودکار صرف قسط وام می‌شود تا مانده وام صفر شود."
             )
             markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
             bot.send_message(message.chat.id, loan_msg, parse_mode="Markdown", reply_markup=markup)
@@ -2960,7 +2992,7 @@ def handle_text_messages(message):
             f"🏦 **بانک توسعه کسب‌وکار و زیرساخت ({c_name})**",
             "➖➖➖➖➖➖➖➖➖➖",
             "💡 در این بخش، وام به صورت **پول نقد آزاد** به حساب شما واریز نمی‌شود؛ بلکه بانک مستقیماً کسب‌وکار/زیرساخت درآمدزا را برای شما می‌سازد.",
-            f"📊 بازپرداخت وام برابر **۱۲۰٪** هزینه ساخت است و هنگام برداشت درآمد ساعتی، **۵۰٪** درآمد به‌صورت خودکار صرف قسط می‌شود تا وام کاملاً تمام شود.\n",
+            f"📊 بازپرداخت وام برابر **۱۲۰٪** هزینه ساخت است و **هر یک ربع (۱۵ دقیقه)**، **۵۰٪** از درآمد همان ربع به‌صورت خودکار صرف قسط می‌شود تا وام کاملاً تمام شود.\n",
             "🏗️ **انتخاب کسب‌وکار / زیرساخت برای احداث با وام:**"
         ]
 
@@ -2970,9 +3002,10 @@ def handle_text_messages(message):
             if lvl < b_info["max_level"]:
                 has_option = True
                 repay_amt = int(b_info["cost"] * LOAN_REPAYMENT_RATIO)
+                q_inc = int(b_info["hourly_income"] / 4)
                 lines.append(
                     f"• {b_info['name']} [سطح {lvl + 1}/{b_info['max_level']}]\n"
-                    f"   📈 درآمد: +{format_num(b_info['hourly_income'])} کوین/ساعت | 💳 کل اقساط: {format_num(repay_amt)} کوین"
+                    f"   📈 درآمد: +{format_num(q_inc)} کوین/ربع | 💳 کل اقساط: {format_num(repay_amt)} کوین"
                 )
                 markup.add(types.InlineKeyboardButton(
                     f"🏗️ ساخت {b_info['name']} با وام (اقساط: {format_num(repay_amt)} کوین)",
@@ -3209,6 +3242,7 @@ def run_flask():
 if __name__ == "__main__":
     load_db_from_github()
     threading.Thread(target=background_sync_worker, daemon=True).start()
+    threading.Thread(target=quarter_hour_business_worker, daemon=True).start()
     threading.Thread(target=run_flask, daemon=True).start()
 
     print("🚀 ربات بازی جنگ جهانی با موفقیت روشن شد!")
