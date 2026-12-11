@@ -35,7 +35,9 @@
           "w7": 0,
           "w8": 0
         }
-      }
+      },
+      "banned_until": null,
+      "ban_reason": ""
     },
     "8306268329": {
       "custom_id": "USR-1002",
@@ -188,7 +190,7 @@
       "name": "Ismaeil Zamani",
       "username": "@SIZ212",
       "country": "🇬🇧 بریتانیا",
-      "coins": 1000,
+      "coins": 1090,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -203,7 +205,7 @@
       },
       "kills": 0,
       "total_damage": 0,
-      "last_daily": "",
+      "last_daily": "2026-12-11",
       "last_statement_ts": 0,
       "daily_transfers": {
         "date": "2026-12-11",
@@ -220,7 +222,9 @@
           "w9": 0,
           "w10": 0
         }
-      }
+      },
+      "banned_until": null,
+      "ban_reason": ""
     },
     "6887063710": {
       "custom_id": "USR-1007",
@@ -259,7 +263,9 @@
           "w9": 0,
           "w10": 0
         }
-      }
+      },
+      "banned_until": null,
+      "ban_reason": ""
     },
     "7858582389": {
       "custom_id": "USR-1008",
