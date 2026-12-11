@@ -3411,23 +3411,6 @@ def handle_text_messages(message):
         bot.send_message(message.chat.id, "❓ دستور نامشخص است. لطفاً از دکمه‌های منو استفاده کنید:", reply_markup=get_main_menu())
 
 # ==============================================================================
-# ۱۰. وب‌سرور Flask برای بیدار ماندن در سرویس رایگان Render
-# ==============================================================================
-@app.route("/")
-def health_check():
-    return f"World War Telegram Bot is Running! (Iran Time: {get_iran_time_str()})", 200
-
-@app.route("/health")
-def deep_health_check():
-    return {"status": "ok", "iran_time": get_iran_time_str(), "users_count": len(db.get("users", {}))}, 200
-
-def run_flask():
-    port = int(os.environ.get("PORT", 10000))
-    app.run(host="0.0.0.0", port=port, use_reloader=False)
-
-# ==============================================================================
-# ۱۱. نقطه شروع اجرای برنامه
-# ==============================================================================
 # ۱۰. وب‌سرور Flask و دریافت فوق‌سریع آپدیت‌های تلگرام (Webhook / Health)
 # ==============================================================================
 WEBHOOK_PATH = f"/webhook/{BOT_TOKEN}"
