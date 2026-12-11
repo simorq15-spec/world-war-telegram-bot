@@ -4,7 +4,7 @@
       "custom_id": "USR-1001",
       "name": "Ťàĥà",
       "username": "@thetaha19",
-      "country": null,
+      "country": "🇪🇸 اسپانیا",
       "coins": 148076,
       "inventory": {
         "w1": 0,
@@ -915,7 +915,7 @@
       "destroyed": false
     },
     "🇪🇸 اسپانیا": {
-      "owner": null,
+      "owner": "6058245005",
       "pop": 4000000,
       "destroyed": false
     },
