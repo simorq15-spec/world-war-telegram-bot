@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇮🇷 ایران",
-      "coins": 1000,
+      "coins": 101000,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -1008,7 +1008,9 @@
     "START": {
       "coins": 100000,
       "max_uses": 1,
-      "used_by": []
+      "used_by": [
+        "6058245005"
+      ]
     }
   },
   "next_uid": 1002
