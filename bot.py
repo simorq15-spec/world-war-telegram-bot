@@ -266,6 +266,21 @@ def get_main_menu():
         types.KeyboardButton("⚔️ حمله"),
         types.KeyboardButton("👤 پروفایل کاربر"),
         types.KeyboardButton("🛒 خرید تجهیزات"),
+        types.KeyboardButton("📢 صدور بیانیه"),
+        types.KeyboardButton("🏆 رتبه‌بندی"),
+        types.KeyboardButton("🎁 پاداش روزانه"),
+        types.KeyboardButton("📰 گزارش جنگ‌ها"),
+        types.KeyboardButton("🎟 کد جایزه"),
+        types.KeyboardButton("🤝 انتقال سکه و سلاح"),
+        types.KeyboardButton("🏳️ خروج از کشور / تسلیم")
+    )
+    return markup
+
+def get_back_menu():
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    markup.add(types.KeyboardButton("🔙 بازگشت به منوی اصلی"))
+    return markup
+
 def requires_country(user_data):
     """بررسی اینکه آیا بازیکن کشوری را به عنوان حاکم ثبت کرده است یا خیر"""
     return bool(user_data.get("country"))
@@ -1155,6 +1170,11 @@ def handle_text_messages(message):
         return
 
     if text == "🗺 کشورهای ثبت‌شده":
+        claimed_lines = []
+        for c_name in ALL_COUNTRIES:
+            c_info = db["countries"].get(c_name, {})
+            owner_uid = c_info.get("owner")
+            if owner_uid and not c_info.get("destroyed"):
                 owner_info = db["users"].get(owner_uid, {})
                 owner_name = owner_info.get("name", "فرمانده")
                 owner_cid = owner_info.get("custom_id", "نامشخص")
@@ -1171,7 +1191,6 @@ def handle_text_messages(message):
             return
 
         header = f"🗺 **کشورهای ثبت‌شده در جهان ({len(claimed_lines)} کشور فعال):**\n➖➖➖➖➖➖➖➖➖➖\n"
-        # جلوگیری از طولانی شدن بیش از حد پیام تلگرام با صفحه‌بندی متنی در صورت زیاد بودن کشورها
         chunk_size = 35
         for start_idx in range(0, len(claimed_lines), chunk_size):
             part = "\n".join(claimed_lines[start_idx:start_idx + chunk_size])
