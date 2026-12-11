@@ -18,9 +18,10 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
 ADMIN_ID = int(os.environ.get("ADMIN_ID", "123456789"))
 
 # تنظیمات ذخیره‌سازی ابری در گیت‌هاب (برای جلوگیری از پاک شدن اطلاعات در پلن رایگان Render)
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
-GITHUB_REPO = os.environ.get("GITHUB_REPO", "")  # فرمت: username/repo_name
-GITHUB_FILE_PATH = os.environ.get("GITHUB_FILE_PATH", "database.json")
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+GITHUB_REPO = os.environ.get("GITHUB_REPO", "").strip()  # فرمت: username/repo_name
+GITHUB_FILE_PATH = os.environ.get("GITHUB_FILE_PATH", "database.json").strip()
+RENDER_EXTERNAL_URL = os.environ.get("RENDER_EXTERNAL_URL", "").strip()
 
 # منطقه زمانی رسمی ایران: GMT+3:30
 IRAN_TZ = timezone(timedelta(hours=3, minutes=30))
@@ -30,6 +31,7 @@ app = Flask(__name__)
 
 # قفل همزمانی برای جلوگیری از تداخل در خواندن و نوشتن دیتابیس
 db_lock = threading.Lock()
+github_api_lock = threading.Lock()
 user_states = {}  # ذخیره وضعیت فعلی کاربر در مراحل مختلف منوها
 
 def get_iran_now():
@@ -41,7 +43,7 @@ def get_iran_time_str():
     return get_iran_now().strftime("%Y-%m-%d %H:%M") + " GMT+3:30 (ایران)"
 
 # ==============================================================================
-# ۲. لیست کامل ۱۹۵ کشور جهان (با پرچم و نام فارسی)
+# ۲. لیست کامل کشورها و حکومت‌های تاریخی جهان
 # ==============================================================================
 ALL_COUNTRIES = [
     "🇮🇷 ایران", "🇺🇸 ایالات متحده آمریکا", "🇷🇺 روسیه", "🇨🇳 چین", "🇬🇧 بریتانیا",
@@ -153,7 +155,6 @@ STATE_BUILDINGS = {
 }
 QUARTER_HOUR_SEC = 900             # بازه یک ربع: ۱۵ دقیقه (۹۰۰ ثانیه)
 MAX_INCOME_ACCUMULATE_QUARTERS = 48  # حداکثر انباشت درآمد: ۴۸ ربع (معادل ۱۲ ساعت)
-MAX_INCOME_ACCUMULATE_HOURS = (MAX_INCOME_ACCUMULATE_QUARTERS * QUARTER_HOUR_SEC) / 3600.0
 
 # ==============================================================================
 # ۴. سیستم دیتابیس ابری متصل به GitHub (برای ماندگاری دائمی اطلاعات)
@@ -171,9 +172,11 @@ db = {
 
 github_file_sha = None
 save_pending = False
+last_github_push_ts = 0.0
+LOCAL_BACKUP_FILE = "local_backup_db.json"
 
 def init_default_countries():
-    """مقداردهی اولیه وضعیت تمامی ۱۹۵ کشور در صورت عدم وجود در دیتابیس"""
+    """مقداردهی اولیه وضعیت تمامی کشورها در صورت عدم وجود در دیتابیس"""
     for c_name in ALL_COUNTRIES:
         if c_name not in db["countries"]:
             db["countries"][c_name] = {
@@ -183,11 +186,45 @@ def init_default_countries():
                 "last_attacked_ts": 0
             }
 
+def save_local_backup():
+    """ذخیره نسخه پشتیبان محلی روی دیسک برای جلوگیری از از دست رفتن داده در لحظه ری‌استارت"""
+    try:
+        with db_lock:
+            payload = json.dumps(db, ensure_ascii=False, indent=2)
+        with open(LOCAL_BACKUP_FILE, "w", encoding="utf-8") as f:
+            f.write(payload)
+    except Exception as e:
+        print(f"⚠️ خطا در ذخیره بکاپ محلی: {e}")
+
+def load_local_backup_if_needed():
+    """بارگذاری بکاپ محلی در صورت وجود"""
+    if os.path.exists(LOCAL_BACKUP_FILE):
+        try:
+            with open(LOCAL_BACKUP_FILE, "r", encoding="utf-8") as f:
+                loaded = json.loads(f.read())
+            if isinstance(loaded, dict) and loaded.get("users"):
+                with db_lock:
+                    db.update(loaded)
+                print("💾 بکاپ محلی بارگذاری شد.")
+        except Exception as e:
+            print(f"⚠️ خطا در خواندن بکاپ محلی: {e}")
+
+def _fetch_latest_sha(headers):
+    global github_file_sha
+    url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{GITHUB_FILE_PATH}"
+    r_get = requests.get(url, headers=headers, timeout=15)
+    if r_get.status_code == 200:
+        github_file_sha = r_get.json().get("sha")
+        return github_file_sha
+    return None
+
 def load_db_from_github():
     """بارگذاری اطلاعات ذخیره شده از فایل database.json در مخزن گیت‌هاب"""
     global db, github_file_sha
+    load_local_backup_if_needed()
+
     if not GITHUB_TOKEN or not GITHUB_REPO:
-        print("⚠️ هشدار: توکن گیت‌هاب تنظیم نشده است. اطلاعات موقتاً در حافظه ذخیره می‌شوند.")
+        print("⚠️ هشدار: توکن یا مخزن گیت‌هاب تنظیم نشده است. اطلاعات در بکاپ محلی و حافظه ذخیره می‌شوند.")
         init_default_countries()
         return
 
@@ -203,13 +240,15 @@ def load_db_from_github():
             github_file_sha = data["sha"]
             content = base64.b64decode(data["content"]).decode("utf-8")
             loaded = json.loads(content)
-            db.update(loaded)
-            init_default_countries()
+            with db_lock:
+                db.update(loaded)
+                init_default_countries()
+            save_local_backup()
             print("✅ دیتابیس با موفقیت از GitHub بارگذاری شد.")
         elif resp.status_code == 404:
             print("ℹ️ فایل دیتابیس در GitHub یافت نشد؛ در حال ایجاد فایل جدید...")
             init_default_countries()
-            push_db_to_github()
+            push_db_to_github(force=True)
         else:
             print(f"❌ خطا در خواندن از GitHub: {resp.status_code} - {resp.text}")
             init_default_countries()
@@ -217,59 +256,83 @@ def load_db_from_github():
         print(f"❌ استثناء در اتصال به GitHub: {e}")
         init_default_countries()
 
-def push_db_to_github():
-    """ارسال و بروزرسانی دیتابیس در مخزن گیت‌هاب"""
-    global github_file_sha
+def push_db_to_github(force=False):
+    """ارسال و بروزرسانی دیتابیس در مخزن گیت‌هاب با بازآوری خودکار SHA و تلاش مجدد"""
+    global github_file_sha, last_github_push_ts
+    save_local_backup()
+
     if not GITHUB_TOKEN or not GITHUB_REPO:
-        return
+        return False
 
-    with db_lock:
-        json_str = json.dumps(db, ensure_ascii=False, indent=2)
+    with github_api_lock:
+        with db_lock:
+            json_str = json.dumps(db, ensure_ascii=False, indent=2)
 
-    url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{GITHUB_FILE_PATH}"
-    headers = {
-        "Authorization": f"token {GITHUB_TOKEN}",
-        "Accept": "application/vnd.github.v3+json"
-    }
-    encoded_content = base64.b64encode(json_str.encode("utf-8")).decode("utf-8")
-    payload = {
-        "message": f"Auto-backup game state at {get_iran_now().strftime('%Y-%m-%d %H:%M:%S')} IRST",
-        "content": encoded_content
-    }
-    if github_file_sha:
-        payload["sha"] = github_file_sha
+        url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{GITHUB_FILE_PATH}"
+        headers = {
+            "Authorization": f"token {GITHUB_TOKEN}",
+            "Accept": "application/vnd.github.v3+json"
+        }
+        encoded_content = base64.b64encode(json_str.encode("utf-8")).decode("utf-8")
 
-    try:
-        resp = requests.put(url, headers=headers, json=payload, timeout=15)
-        if resp.status_code in [200, 201]:
-            github_file_sha = resp.json()["content"]["sha"]
-            print("☁️ دیتابیس در GitHub همگام‌سازی شد.")
-        elif resp.status_code == 409:
-            r_get = requests.get(url, headers=headers, timeout=10)
-            if r_get.status_code == 200:
-                github_file_sha = r_get.json()["sha"]
+        if not github_file_sha:
+            _fetch_latest_sha(headers)
+
+        for attempt in range(3):
+            payload = {
+                "message": f"Auto-backup game state at {get_iran_now().strftime('%Y-%m-%d %H:%M:%S')} IRST",
+                "content": encoded_content
+            }
+            if github_file_sha:
                 payload["sha"] = github_file_sha
-                r_put = requests.put(url, headers=headers, json=payload, timeout=15)
-                if r_put.status_code in [200, 201]:
-                    github_file_sha = r_put.json()["content"]["sha"]
-        else:
-            print(f"❌ خطا در ذخیره در GitHub: {resp.status_code} - {resp.text}")
-    except Exception as e:
-        print(f"❌ خطا در ارسال به GitHub: {e}")
 
-def trigger_save():
-    """ذخیره غیرمسدودکننده در پس‌زمینه تا سرعت ربات پایین نیاید"""
+            try:
+                resp = requests.put(url, headers=headers, json=payload, timeout=20)
+                if resp.status_code in [200, 201]:
+                    github_file_sha = resp.json().get("content", {}).get("sha") or github_file_sha
+                    last_github_push_ts = time.time()
+                    print("☁️ دیتابیس در GitHub همگام‌سازی شد.")
+                    return True
+                elif resp.status_code in [409, 422]:
+                    _fetch_latest_sha(headers)
+                    time.sleep(1)
+                else:
+                    print(f"❌ خطا در ذخیره در GitHub (تلاش {attempt + 1}/3): {resp.status_code} - {resp.text}")
+                    time.sleep(2)
+            except Exception as e:
+                print(f"⚠️ خطا در ارتباط با GitHub (تلاش {attempt + 1}/3): {e}")
+                time.sleep(2)
+    return False
+
+def trigger_save(immediate=False):
+    """علامت‌گذاری نیاز به ذخیره یا ارسال فوری بکاپ"""
     global save_pending
+    save_local_backup()
     save_pending = True
+    if immediate:
+        threading.Thread(target=push_db_to_github, kwargs={"force": True}, daemon=True).start()
 
 def background_sync_worker():
-    """هر ۸ ثانیه در صورت تغییر اطلاعات، دیتابیس را به گیت‌هاب می‌فرستد"""
-    global save_pending
+    """هر ۵ ثانیه در صورت تغییر اطلاعات، بکاپ را به گیت‌هاب می‌فرستد و هر ۴ دقیقه بکاپ دوره‌ای اجباری می‌گیرد"""
+    global save_pending, last_github_push_ts
     while True:
-        time.sleep(8)
-        if save_pending:
+        time.sleep(5)
+        now_ts = time.time()
+        periodic_due = (now_ts - last_github_push_ts) >= 240
+        if save_pending or periodic_due:
             save_pending = False
-            push_db_to_github()
+            push_db_to_github(force=periodic_due)
+
+def keep_alive_worker():
+    """ارسال درخواست دوره‌ای به آدرس وب‌سرور Render تا سرویس در پلن رایگان خاموش نشود"""
+    port = int(os.environ.get("PORT", 10000))
+    target_url = RENDER_EXTERNAL_URL.rstrip("/") + "/" if RENDER_EXTERNAL_URL else f"http://127.0.0.1:{port}/"
+    while True:
+        time.sleep(240)  # هر ۴ دقیقه یک‌بار
+        try:
+            requests.get(target_url, timeout=10)
+        except Exception:
+            pass
 
 def quarter_hour_business_worker():
     """هر ۱۵ دقیقه (یک ربع) درآمد کسب‌وکارها را به صورت خودکار محاسبه و اقساط وام را کسر می‌کند"""
@@ -300,6 +363,45 @@ def quarter_hour_business_worker():
 def get_today_str():
     """تاریخ روز جاری به وقت رسمی ایران (GMT+3:30) برای ریست جوایز و سقف‌های روزانه"""
     return get_iran_now().strftime("%Y-%m-%d")
+
+def is_user_banned(user_data):
+    """بررسی وضعیت بن دائمی یا موقت کاربر"""
+    until_ts = user_data.get("banned_until")
+    if until_ts is None:
+        return False, ""
+    if until_ts == 0:
+        return True, "بن دائمی"
+    rem = until_ts - time.time()
+    if rem > 0:
+        mins = max(1, int((rem + 59) // 60))
+        hours = mins // 60
+        rem_mins = mins % 60
+        if hours > 0:
+            return True, f"بن موقت ({hours} ساعت و {rem_mins} دقیقه باقی‌مانده)"
+        return True, f"بن موقت ({mins} دقیقه باقی‌مانده)"
+    user_data["banned_until"] = None
+    user_data["ban_reason"] = ""
+    return False, ""
+
+def parse_ban_duration(raw_str):
+    """تبدیل رشته مدت بن (مثل 30m، 2h، 1d، perm) به ثانیه"""
+    s = (raw_str or "").strip().lower()
+    if s in ["perm", "permanent", "دائمی", "0"]:
+        return None
+    if len(s) >= 2 and s[-1] in ["m", "h", "d"] and s[:-1].isdigit():
+        val = int(s[:-1])
+        if val <= 0:
+            return None
+        unit = s[-1]
+        if unit == "m":
+            return val * 60
+        if unit == "h":
+            return val * 3600
+        if unit == "d":
+            return val * 86400
+    if s.isdigit() and int(s) > 0:
+        return int(s) * 60
+    return "INVALID"
 
 def ensure_user(tg_user):
     uid = str(tg_user.id)
@@ -332,7 +434,7 @@ def ensure_user(tg_user):
                     "weapons": {w_key: 0 for w_key in WEAPONS}
                 }
             }
-            trigger_save()
+            trigger_save(immediate=True)
             return db["users"][uid], True
 
         if "banned_until" not in db["users"][uid]:
@@ -417,20 +519,6 @@ def get_active_loan_info(user_data):
     if isinstance(loan, dict) and loan.get("remaining", 0) > 0:
         return loan
     return None
-    if len(s) >= 2 and s[-1] in ["m", "h", "d"] and s[:-1].isdigit():
-        val = int(s[:-1])
-        if val <= 0:
-            return None
-        unit = s[-1]
-        if unit == "m":
-            return val * 60
-        if unit == "h":
-            return val * 3600
-        if unit == "d":
-            return val * 86400
-    if s.isdigit() and int(s) > 0:
-        return int(s) * 60
-    return "INVALID"
 
 def check_and_reset_daily_transfers(user_data):
     today = get_today_str()
@@ -558,6 +646,8 @@ def is_weapon_sanctioned(user_data, weapon_key):
     return False, 0
 
 # ==============================================================================
+# ۶. دستورات کاربری و مدیریت ادمین
+# ==============================================================================
 @bot.message_handler(commands=['start'])
 def handle_start(message):
     user_states.pop(message.from_user.id, None)
@@ -587,6 +677,27 @@ def handle_start(message):
         f"از منوی زیر فرمان خود را صادر کنید 👇"
     )
     bot.send_message(message.chat.id, text, parse_mode="Markdown", reply_markup=get_main_menu())
+
+@bot.message_handler(commands=['backup'])
+def admin_force_backup(message):
+    """دستور ادمین برای گرفتن بکاپ فوری در گیت‌هاب و بررسی وضعیت"""
+    if message.from_user.id != ADMIN_ID:
+        return
+    ok = push_db_to_github(force=True)
+    if ok:
+        bot.reply_to(
+            message,
+            f"✅ **بکاپ فوری با موفقیت در GitHub ذخیره شد!**\n"
+            f"📁 مخزن: `{GITHUB_REPO}` (`{GITHUB_FILE_PATH}`)\n"
+            f"🕒 {get_iran_time_str()}",
+            parse_mode="Markdown"
+        )
+    else:
+        bot.reply_to(
+            message,
+            "⚠️ بکاپ محلی ذخیره شد، اما ارسال به GitHub ناموفق بود. `GITHUB_TOKEN` و `GITHUB_REPO` را در Render بررسی کنید.",
+            parse_mode="Markdown"
+        )
 
 @bot.message_handler(commands=['newcode'])
 def admin_new_code(message):
@@ -1060,11 +1171,7 @@ def handle_callbacks(call):
             bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=markup)
         except Exception:
             try:
-                bot.send_message(
-                    call.message.chat.id,
-                    "🌍 لیست کشورها به‌روزرسانی شد:",
-                    reply_markup=markup
-                )
+                bot.send_message(call.message.chat.id, "🌍 لیست کشورها به‌روزرسانی شد:", reply_markup=markup)
             except Exception:
                 pass
         bot.answer_callback_query(call.id)
@@ -1304,7 +1411,6 @@ def handle_callbacks(call):
                 )
                 return
 
-            # تسویه درآمد قبلی و اعمال مستقیم زیرساخت بدون واریز پول نقد آزاد به خزانه
             pending_coins, _, loan_paid = calc_pending_state_income(user_data)
             if pending_coins > 0:
                 user_data["coins"] += pending_coins
@@ -1318,7 +1424,6 @@ def handle_callbacks(call):
                 "principal": b_info["cost"],
                 "remaining": total_debt
             }
-            new_hourly = calc_hourly_income(user_data)
             trigger_save()
 
         bot.answer_callback_query(
@@ -1365,7 +1470,6 @@ def handle_callbacks(call):
             return
 
         available = user_data["inventory"].get(w_key, 0)
-
         if available <= 0:
             bot.answer_callback_query(call.id, "❌ موجودی این سلاح تمام شده است!", show_alert=True)
             return
@@ -1405,7 +1509,6 @@ def handle_callbacks(call):
             return
 
         max_can_buy = user_data["coins"] // w_info["price"]
-
         if max_can_buy <= 0:
             bot.answer_callback_query(
                 call.id,
@@ -1568,7 +1671,6 @@ def handle_callbacks(call):
                 f"🔹 **{ainfo['name']}** (`{aid}`)\n"
                 f"   👑 رهبر: {leader_c} | 👥 اعضا: {len(ainfo['members'])}/{ALLIANCE_MAX_MEMBERS} | 💰 خزانه: {format_num(ainfo.get('treasury', 0))}"
             )
-            # اگر بازیکن فعلاً عضو اتحادی نیست و اتحاد ظرفیت دارد، دکمه درخواست عضویت نمایش داده شود
             if not user_data.get("alliance_id") and len(ainfo["members"]) < ALLIANCE_MAX_MEMBERS:
                 if uid in ainfo["requests"]:
                     join_markup.add(types.InlineKeyboardButton(
@@ -1586,7 +1688,6 @@ def handle_callbacks(call):
         return
 
     if data.startswith("ally_req_join:"):
-        """ارسال درخواست عضویت مستقیم به رهبر اتحاد"""
         aid = data.split(":", 1)[1]
         with db_lock:
             if user_data.get("alliance_id"):
@@ -1629,7 +1730,6 @@ def handle_callbacks(call):
         return
 
     if data.startswith("ally_approve:"):
-        """تایید درخواست عضویت یک بازیکن توسط رهبر اتحاد"""
         _, aid, req_uid = data.split(":", 2)
         with db_lock:
             ainfo = db.get("alliances", {}).get(aid)
@@ -1675,7 +1775,6 @@ def handle_callbacks(call):
         return
 
     if data.startswith("ally_reject:"):
-        """رد درخواست عضویت یک بازیکن توسط رهبر اتحاد"""
         _, aid, req_uid = data.split(":", 2)
         with db_lock:
             ainfo = db.get("alliances", {}).get(aid)
@@ -1919,7 +2018,6 @@ def handle_callbacks(call):
                 )
                 return
 
-            # تسویه درآمد انباشته‌شده قبلی قبل از تغییر نرخ درآمد ساعتی
             pending_coins, _, _ = calc_pending_state_income(user_data)
             if pending_coins > 0:
                 user_data["coins"] += pending_coins
@@ -2080,7 +2178,6 @@ def handle_text_messages(message):
                     bot.send_message(message.chat.id, "❌ این کشور هم‌اکنون نابود شده است!", reply_markup=get_main_menu())
                     return
 
-                # جلوگیری از حمله به هم‌پیمان داخل یک اتحاد
                 defender_uid_check = c_info.get("owner")
                 my_ally = user_data.get("alliance_id")
                 if my_ally and defender_uid_check and defender_uid_check in db["users"]:
@@ -2123,7 +2220,6 @@ def handle_text_messages(message):
                 c_info["last_attacked_ts"] = time.time()
                 user_data["total_damage"] += actual_damage
 
-                # بررسی سقف روزانه دریافت غنیمت سکه (حداکثر ۳۰ بار در روز به وقت ایران)
                 check_and_reset_daily_coin_loot(user_data)
                 loot_count_today = user_data["daily_coin_loot"]["count"]
                 if loot_count_today < DAILY_LOOT_COIN_LIMIT:
@@ -2484,35 +2580,70 @@ def handle_text_messages(message):
             check_and_reset_daily_transfers(user_data)
             used_today = user_data["daily_transfers"]["weapons"].get(w_key, 0)
             rem_limit = w_info["daily_limit"] - used_today
+            avail = user_data["inventory"].get(w_key, 0)
 
-            if qty > rem_limit:
-                bot.send_message(
-                    message.chat.id,
-                    f"❌ تعداد بیشتر از سقف روزانه است! حداکثر مجاز امروز برای این سلاح: **{rem_limit}** عدد",
-                    parse_mode="Markdown",
-                    reply_markup=get_back_menu()
-                )
-                return
-            if qty > user_data["inventory"].get(w_key, 0):
-                bot.send_message(message.chat.id, "❌ موجودی این سلاح در انبار شما کافی نیست!", reply_markup=get_back_menu())
-                return
-
-            target_data = db["users"][target_uid]
-            target_sanc, t_rem_h = is_weapon_sanctioned(target_data, w_key)
-            if target_sanc:
+            if rem_limit <= 0 or avail <= 0:
                 user_states.pop(tg_id, None)
-                bot.send_message(
-                    message.chat.id,
-                    f"🚫 انتقال لغو شد! سلاح **{w_info['name']}** برای گیرنده (`{target_data['custom_id']}`) به مدت {t_rem_h} ساعت تحریم است.",
-                    parse_mode="Markdown",
-                    reply_markup=get_main_menu()
-                )
+                bot.send_message(message.chat.id, "❌ امکان انتقال این سلاح وجود ندارد (موجودی یا سقف روزانه تمام شده است).", reply_markup=get_main_menu())
                 return
 
-            user_data["inventory"][w_key] -= qty
-            target_data["inventory"][w_key] = target_data["inventory"].get(w_key, 0) + qty
-            user_data["daily_transfers"]["weapons"][w_key] = used_today + qty
-            trigger_save()
+            user_states[tg_id] = {
+                "action": "tr_weapon_amount",
+                "weapon_key": w_key,
+                "target_uid": target_uid
+            }
+            bot.send_message(
+                message.chat.id,
+                f"🚀 انتقال **{w_info['name']}** به `{target_data['custom_id']}`\n"
+                f"📦 موجودی شما: **{avail}** | ⚖️ سقف باقی‌مانده امروز: **{rem_limit}**\n"
+                f"🔢 تعداد را وارد کنید:",
+                parse_mode="Markdown",
+                reply_markup=get_back_menu()
+            )
+            return
+
+        elif action == "tr_weapon_amount":
+            if not text.isdigit() or int(text) <= 0:
+                bot.send_message(message.chat.id, "❌ لطفاً یک عدد صحیح و مثبت وارد کنید:", reply_markup=get_back_menu())
+                return
+            qty = int(text)
+            w_key = state["weapon_key"]
+            target_uid = state["target_uid"]
+            w_info = WEAPONS[w_key]
+
+            with db_lock:
+                check_and_reset_daily_transfers(user_data)
+                used_today = user_data["daily_transfers"]["weapons"].get(w_key, 0)
+                rem_limit = w_info["daily_limit"] - used_today
+
+                if qty > rem_limit:
+                    bot.send_message(
+                        message.chat.id,
+                        f"❌ تعداد بیشتر از سقف روزانه است! حداکثر مجاز امروز برای این سلاح: **{rem_limit}** عدد",
+                        parse_mode="Markdown",
+                        reply_markup=get_back_menu()
+                    )
+                    return
+                if qty > user_data["inventory"].get(w_key, 0):
+                    bot.send_message(message.chat.id, "❌ موجودی این سلاح در انبار شما کافی نیست!", reply_markup=get_back_menu())
+                    return
+
+                target_data = db["users"][target_uid]
+                target_sanc, t_rem_h = is_weapon_sanctioned(target_data, w_key)
+                if target_sanc:
+                    user_states.pop(tg_id, None)
+                    bot.send_message(
+                        message.chat.id,
+                        f"🚫 انتقال لغو شد! سلاح **{w_info['name']}** برای گیرنده (`{target_data['custom_id']}`) به مدت {t_rem_h} ساعت تحریم است.",
+                        parse_mode="Markdown",
+                        reply_markup=get_main_menu()
+                    )
+                    return
+
+                user_data["inventory"][w_key] -= qty
+                target_data["inventory"][w_key] = target_data["inventory"].get(w_key, 0) + qty
+                user_data["daily_transfers"]["weapons"][w_key] = used_today + qty
+                trigger_save()
 
             user_states.pop(tg_id, None)
             bot.send_message(
@@ -2702,7 +2833,6 @@ def handle_text_messages(message):
                 except Exception:
                     pass
 
-            # نگه داشتن کاربر در حالت چت اتحاد تا زمان زدن دکمه بازگشت برای گفت‌وگوی روان
             bot.send_message(
                 message.chat.id,
                 f"✅ پیام شما در چت اتحاد [{ally_title}] ثبت و برای **{len(member_ids)}** هم‌پیمان ارسال شد.\n"
@@ -3018,6 +3148,45 @@ def handle_text_messages(message):
         markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
         bot.send_message(message.chat.id, "\n".join(lines), parse_mode="Markdown", reply_markup=markup)
 
+    elif text == "🤝 اتحادها":
+        aid = user_data.get("alliance_id")
+        markup = types.InlineKeyboardMarkup(row_width=1)
+
+        if aid and aid in db.get("alliances", {}):
+            ainfo = db["alliances"][aid]
+            is_leader = (ainfo["leader"] == uid)
+            leader_u = db["users"].get(ainfo["leader"], {})
+            leader_label = leader_u.get("country") or leader_u.get("name", "نامشخص")
+            msg_txt = (
+                f"🛡️ **اتحاد شما: {ainfo['name']}** (`{aid}`)\n"
+                f"➖➖➖➖➖➖➖➖➖➖\n"
+                f"👑 رهبر اتحاد: **{leader_label}** (`{leader_u.get('custom_id', '')}`)\n"
+                f"👥 تعداد اعضا: **{len(ainfo['members'])}/{ALLIANCE_MAX_MEMBERS}**\n"
+                f"💰 خزانه مشترک اتحاد: **{format_num(ainfo.get('treasury', 0))}** کوین"
+            )
+            markup.add(types.InlineKeyboardButton("💬 ورود به چت اتحاد", callback_data="ally_chat"))
+            if is_leader:
+                markup.add(types.InlineKeyboardButton("📨 دعوت فرمانده جدید به اتحاد", callback_data="ally_invite"))
+            markup.add(
+                types.InlineKeyboardButton("💰 واریز به خزانه اتحاد", callback_data="ally_donate"),
+                types.InlineKeyboardButton("📋 مشاهده لیست اتحادهای جهان", callback_data="ally_list"),
+                types.InlineKeyboardButton("🏳️ خروج از اتحاد", callback_data="ally_leave")
+            )
+        else:
+            msg_txt = (
+                "🛡️ **سامانه اتحادهای بین‌المللی**\n"
+                "➖➖➖➖➖➖➖➖➖➖\n"
+                "شما در حال حاضر عضو هیچ اتحادی نیستید.\n"
+                f"با هزینه **{format_num(ALLIANCE_CREATE_COST)} کوین** می‌توانید اتحاد خود را بسازید یا به اتحادهای موجود بپیوندید."
+            )
+            markup.add(
+                types.InlineKeyboardButton(f"🛡️ تأسیس اتحاد جدید ({format_num(ALLIANCE_CREATE_COST)} کوین)", callback_data="ally_create"),
+                types.InlineKeyboardButton("📋 مشاهده لیست اتحادهای جهان", callback_data="ally_list")
+            )
+
+        markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
+        bot.send_message(message.chat.id, msg_txt, parse_mode="Markdown", reply_markup=markup)
+
     elif text == "🇺🇳 سازمان ملل":
         res_list = db.get("un_resolutions", [])
         markup = types.InlineKeyboardMarkup(row_width=2)
@@ -3076,6 +3245,12 @@ def handle_text_messages(message):
                 sanc_lines.append(f"  🚫 {WEAPONS[w_k]['name']} ({rem_h} ساعت باقی)")
         sanc_text = "\n".join(sanc_lines) if sanc_lines else "  ✅ بدون تحریم فعال"
 
+        active_loan = get_active_loan_info(user_data)
+        loan_text = (
+            f"  💳 {active_loan.get('building_name', 'وام زیرساخت')}: **{format_num(active_loan.get('remaining', 0))} کوین** باقی‌مانده"
+            if active_loan else "  ✅ بدون وام فعال"
+        )
+
         profile_msg = (
             f"👤 **پرونده فرماندهی**\n"
             f"➖➖➖➖➖➖➖➖➖➖\n"
@@ -3085,6 +3260,7 @@ def handle_text_messages(message):
             f"🛡️ اتحاد: **{ally_text}**\n"
             f"💰 موجودی خزانه: **{format_num(user_data['coins'])}** کوین\n"
             f"🏛 درآمد ساعتی دولت: **{format_num(hourly_income)}** کوین/ساعت\n"
+            f"🏦 وضعیت وام کسب‌وکار:\n{loan_text}\n"
             f"⚔️ غنیمت سکه امروز: **{loot_used}/{DAILY_LOOT_COIN_LIMIT}** بار\n"
             f"☠️ کشورهای فتح/نابود شده: **{user_data['kills']}**\n"
             f"💥 کل تلفات واردشده به دشمنان: **{format_num(user_data['total_damage'])}** نفر\n"
@@ -3234,7 +3410,7 @@ def health_check():
 
 def run_flask():
     port = int(os.environ.get("PORT", 10000))
-    app.run(host="0.0.0.0", port=port)
+    app.run(host="0.0.0.0", port=port, use_reloader=False)
 
 # ==============================================================================
 # ۱۱. نقطه شروع اجرای برنامه
@@ -3243,7 +3419,11 @@ if __name__ == "__main__":
     load_db_from_github()
     threading.Thread(target=background_sync_worker, daemon=True).start()
     threading.Thread(target=quarter_hour_business_worker, daemon=True).start()
+    threading.Thread(target=keep_alive_worker, daemon=True).start()
     threading.Thread(target=run_flask, daemon=True).start()
+
+    # تلاش برای ذخیره بکاپ اولیه هنگام راه‌اندازی
+    threading.Thread(target=push_db_to_github, kwargs={"force": True}, daemon=True).start()
 
     print("🚀 ربات بازی جنگ جهانی با موفقیت روشن شد!")
     try:
