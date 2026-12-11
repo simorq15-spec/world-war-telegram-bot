@@ -2984,9 +2984,6 @@ def handle_text_messages(message):
 
         markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
         bot.send_message(message.chat.id, "\n".join(lines), parse_mode="Markdown", reply_markup=markup)
-                parse_mode="Markdown",
-                reply_markup=markup
-            )
 
     elif text == "🇺🇳 سازمان ملل":
         res_list = db.get("un_resolutions", [])
