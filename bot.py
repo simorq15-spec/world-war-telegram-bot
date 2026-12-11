@@ -326,6 +326,28 @@ def ensure_user(tg_user):
             db["users"][uid]["last_income_ts"] = time.time()
         return db["users"][uid], False
 
+def ensure_alliance_chat(ainfo):
+    """اطمینان از وجود ساختار تاریخچه چت برای اتحاد"""
+    if "chat_messages" not in ainfo or not isinstance(ainfo["chat_messages"], list):
+        ainfo["chat_messages"] = []
+    return ainfo["chat_messages"]
+
+def append_alliance_chat_message(ainfo, sender_user, sender_uid, text_content, kind="text"):
+    """ثبت پیام جدید در تاریخچه چت اتحاد (نگهداری آخرین ۳۰ پیام)"""
+    chat_list = ensure_alliance_chat(ainfo)
+    sender_label = sender_user.get("country") or sender_user.get("name") or "فرمانده"
+    packet = {
+        "sender_uid": sender_uid,
+        "sender_label": sender_label,
+        "sender_custom_id": sender_user.get("custom_id", ""),
+        "kind": kind,
+        "text": text_content,
+        "time_str": get_iran_time_str()
+    }
+    chat_list.append(packet)
+    ainfo["chat_messages"] = chat_list[-30:]
+    return packet
+
 def calc_hourly_income(user_data):
     """محاسبه مجموع درآمد ساعتی زیرساخت‌های دولتی بازیکن"""
     buildings = user_data.get("buildings", {})
@@ -1408,15 +1430,147 @@ def handle_callbacks(call):
             bot.answer_callback_query(call.id, "ℹ️ هنوز هیچ اتحادی در جهان تأسیس نشده است.", show_alert=True)
             return
         lines = ["🛡️ **فهرست اتحادهای فعال جهان:**\n➖➖➖➖➖➖➖➖➖➖"]
+        join_markup = types.InlineKeyboardMarkup(row_width=1)
         for aid, ainfo in allies:
+            ainfo.setdefault("requests", [])
             leader_u = db["users"].get(ainfo["leader"], {})
             leader_c = leader_u.get("country") or leader_u.get("name", "نامشخص")
             lines.append(
                 f"🔹 **{ainfo['name']}** (`{aid}`)\n"
                 f"   👑 رهبر: {leader_c} | 👥 اعضا: {len(ainfo['members'])}/{ALLIANCE_MAX_MEMBERS} | 💰 خزانه: {format_num(ainfo.get('treasury', 0))}"
             )
-        bot.send_message(call.message.chat.id, "\n".join(lines), parse_mode="Markdown")
+            # اگر بازیکن فعلاً عضو اتحادی نیست و اتحاد ظرفیت دارد، دکمه درخواست عضویت نمایش داده شود
+            if not user_data.get("alliance_id") and len(ainfo["members"]) < ALLIANCE_MAX_MEMBERS:
+                if uid in ainfo["requests"]:
+                    join_markup.add(types.InlineKeyboardButton(
+                        f"⏳ درخواست ارسال شد ({ainfo['name']})",
+                        callback_data="noop"
+                    ))
+                else:
+                    join_markup.add(types.InlineKeyboardButton(
+                        f"➕ درخواست عضویت در {ainfo['name']}",
+                        callback_data=f"ally_req_join:{aid}"
+                    ))
+        join_markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
+        bot.send_message(call.message.chat.id, "\n".join(lines), parse_mode="Markdown", reply_markup=join_markup)
         bot.answer_callback_query(call.id)
+        return
+
+    if data.startswith("ally_req_join:"):
+        """ارسال درخواست عضویت مستقیم به رهبر اتحاد"""
+        aid = data.split(":", 1)[1]
+        with db_lock:
+            if user_data.get("alliance_id"):
+                bot.answer_callback_query(call.id, "❌ شما هم‌اکنون عضو یک اتحاد هستید!", show_alert=True)
+                return
+            ainfo = db.get("alliances", {}).get(aid)
+            if not ainfo:
+                bot.answer_callback_query(call.id, "❌ این اتحاد وجود ندارد!", show_alert=True)
+                return
+            if len(ainfo["members"]) >= ALLIANCE_MAX_MEMBERS:
+                bot.answer_callback_query(call.id, "❌ ظرفیت این اتحاد تکمیل است!", show_alert=True)
+                return
+            ainfo.setdefault("requests", [])
+            if uid in ainfo["requests"]:
+                bot.answer_callback_query(call.id, "⚠️ شما قبلاً برای این اتحاد درخواست داده‌اید!", show_alert=True)
+                return
+            ainfo["requests"].append(uid)
+            leader_id = ainfo["leader"]
+            ally_name = ainfo["name"]
+            trigger_save()
+
+        bot.answer_callback_query(call.id, f"✅ درخواست عضویت شما برای اتحاد «{ally_name}» ارسال شد!", show_alert=True)
+        try:
+            req_markup = types.InlineKeyboardMarkup(row_width=2)
+            req_markup.add(
+                types.InlineKeyboardButton("✅ تایید عضویت", callback_data=f"ally_approve:{aid}:{uid}"),
+                types.InlineKeyboardButton("❌ رد درخواست", callback_data=f"ally_reject:{aid}:{uid}")
+            )
+            applicant_label = user_data.get("country") or user_data["name"]
+            bot.send_message(
+                int(leader_id),
+                f"📩 **درخواست عضویت جدید در اتحاد «{ally_name}»**\n"
+                f"👤 متقاضی: **{applicant_label}** (`{user_data['custom_id']}`)\n"
+                f"آیا عضویت این فرمانده را تایید می‌کنید؟",
+                parse_mode="Markdown",
+                reply_markup=req_markup
+            )
+        except Exception:
+            pass
+        return
+
+    if data.startswith("ally_approve:"):
+        """تایید درخواست عضویت یک بازیکن توسط رهبر اتحاد"""
+        _, aid, req_uid = data.split(":", 2)
+        with db_lock:
+            ainfo = db.get("alliances", {}).get(aid)
+            if not ainfo or ainfo.get("leader") != uid:
+                bot.answer_callback_query(call.id, "❌ فقط رهبر اتحاد می‌تواند درخواست‌ها را تایید کند!", show_alert=True)
+                return
+            ainfo.setdefault("requests", [])
+            if req_uid not in ainfo["requests"]:
+                bot.answer_callback_query(call.id, "ℹ️ این درخواست قبلاً بررسی شده است.", show_alert=True)
+                return
+            ainfo["requests"].remove(req_uid)
+            req_user = db["users"].get(req_uid)
+            if not req_user:
+                trigger_save()
+                bot.answer_callback_query(call.id, "❌ کاربر متقاضی یافت نشد.", show_alert=True)
+                return
+            if req_user.get("alliance_id"):
+                trigger_save()
+                bot.answer_callback_query(call.id, "⚠️ این بازیکن هم‌اکنون عضو اتحاد دیگری شده است.", show_alert=True)
+                return
+            if len(ainfo["members"]) >= ALLIANCE_MAX_MEMBERS:
+                trigger_save()
+                bot.answer_callback_query(call.id, "❌ ظرفیت اتحاد تکمیل شده است!", show_alert=True)
+                return
+            ainfo["members"].append(req_uid)
+            req_user["alliance_id"] = aid
+            trigger_save()
+
+        bot.edit_message_text(
+            f"✅ عضویت **{req_user.get('country') or req_user['name']}** (`{req_user['custom_id']}`) در اتحاد **«{ainfo['name']}»** تایید شد!",
+            call.message.chat.id,
+            call.message.message_id,
+            parse_mode="Markdown"
+        )
+        try:
+            bot.send_message(
+                int(req_uid),
+                f"🎉 **درخواست عضویت شما تایید شد!**\nشما به اتحاد **«{ainfo['name']}»** (`{aid}`) پیوستید.",
+                parse_mode="Markdown"
+            )
+        except Exception:
+            pass
+        return
+
+    if data.startswith("ally_reject:"):
+        """رد درخواست عضویت یک بازیکن توسط رهبر اتحاد"""
+        _, aid, req_uid = data.split(":", 2)
+        with db_lock:
+            ainfo = db.get("alliances", {}).get(aid)
+            if not ainfo or ainfo.get("leader") != uid:
+                bot.answer_callback_query(call.id, "❌ فقط رهبر اتحاد می‌تواند درخواست‌ها را رد کند!", show_alert=True)
+                return
+            ainfo.setdefault("requests", [])
+            if req_uid in ainfo["requests"]:
+                ainfo["requests"].remove(req_uid)
+                trigger_save()
+
+        bot.edit_message_text(
+            "❌ درخواست عضویت این کاربر رد شد.",
+            call.message.chat.id,
+            call.message.message_id
+        )
+        try:
+            bot.send_message(
+                int(req_uid),
+                f"ℹ️ درخواست عضویت شما در اتحاد **«{ainfo['name']}»** توسط رهبر اتحاد رد شد.",
+                parse_mode="Markdown"
+            )
+        except Exception:
+            pass
         return
 
     if data == "ally_invite":
@@ -1501,6 +1655,35 @@ def handle_callbacks(call):
         if not aid or aid not in db["alliances"]:
             bot.answer_callback_query(call.id, "❌ شما عضو اتحادی نیستید!", show_alert=True)
             return
+        with db_lock:
+            ainfo = db["alliances"][aid]
+            recent_msgs = list(ensure_alliance_chat(ainfo)[-10:])
+            ally_title = ainfo["name"]
+
+        history_lines = [
+            f"💬 **اتاق چت محرمانه اتحاد [{ally_title}]** (`{aid}`)",
+            "➖➖➖➖➖➖➖➖➖➖"
+        ]
+        if recent_msgs:
+            for item in recent_msgs:
+                if item.get("kind") == "sticker":
+                    content_preview = f"🎭 [استیکر: {item.get('text', '')}]"
+                elif item.get("kind") == "photo":
+                    content_preview = f"🖼 [تصویر] {item.get('text', '')}".strip()
+                else:
+                    content_preview = item.get("text", "")
+                history_lines.append(
+                    f"👤 **{item.get('sender_label', 'فرمانده')}** (`{item.get('sender_custom_id', '')}`):\n"
+                    f"   {content_preview}\n"
+                    f"   🕒 {item.get('time_str', '')}"
+                )
+        else:
+            history_lines.append("ℹ️ هنوز پیامی در چت این اتحاد ثبت نشده است.")
+
+        history_lines.append(
+            "\n✍️ **پیام جدید خود را بنویسید** (متن، استیکر یا عکس با کپشن) تا در چت اتحاد ثبت و برای سایر اعضا ارسال شود:"
+        )
+
         user_states[call.from_user.id] = {"action": "ally_chat_msg"}
         try:
             bot.delete_message(call.message.chat.id, call.message.message_id)
@@ -1508,10 +1691,11 @@ def handle_callbacks(call):
             pass
         bot.send_message(
             call.message.chat.id,
-            "📡 **ارسال پیام محرمانه به اعضای اتحاد**\nمتن پیام خود را بنویسید تا برای تمام هم‌پیمانان ارسال شود:",
+            "\n".join(history_lines),
             parse_mode="Markdown",
             reply_markup=get_back_menu()
         )
+        bot.answer_callback_query(call.id)
         return
 
     if data == "ally_leave":
@@ -1675,11 +1859,11 @@ def handle_callbacks(call):
 # ==============================================================================
 # ۹. مدیریت پیام‌های متنی و دکمه‌های منوی اصلی
 # ==============================================================================
-@bot.message_handler(func=lambda message: True)
+@bot.message_handler(content_types=['text', 'sticker', 'photo'], func=lambda message: True)
 def handle_text_messages(message):
     tg_id = message.from_user.id
     uid = str(tg_id)
-    text = (message.text or "").strip()
+    text = (message.text or message.caption or "").strip()
     user_data, _ = ensure_user(message.from_user)
 
     if tg_id != ADMIN_ID:
@@ -2319,9 +2503,24 @@ def handle_text_messages(message):
             return
 
         elif action == "ally_chat_msg":
-            if len(text) < 2:
-                bot.send_message(message.chat.id, "❌ متن پیام کوتاه است:", reply_markup=get_back_menu())
-                return
+            msg_kind = "text"
+            msg_payload = text
+            sticker_file_id = None
+            photo_file_id = None
+
+            if message.content_type == "sticker" and message.sticker:
+                msg_kind = "sticker"
+                sticker_file_id = message.sticker.file_id
+                msg_payload = message.sticker.emoji or "استیکر"
+            elif message.content_type == "photo" and message.photo:
+                msg_kind = "photo"
+                photo_file_id = message.photo[-1].file_id
+                msg_payload = text or "تصویر میدانی"
+            else:
+                if len(text) < 1:
+                    bot.send_message(message.chat.id, "❌ لطفاً پیام متنی، استیکر یا تصویر ارسال کنید:", reply_markup=get_back_menu())
+                    return
+
             aid = user_data.get("alliance_id")
             with db_lock:
                 ainfo = db.get("alliances", {}).get(aid)
@@ -2329,27 +2528,46 @@ def handle_text_messages(message):
                     user_states.pop(tg_id, None)
                     bot.send_message(message.chat.id, "❌ اتحاد یافت نشد!", reply_markup=get_main_menu())
                     return
+                append_alliance_chat_message(ainfo, user_data, uid, msg_payload, kind=msg_kind)
                 member_ids = [m for m in ainfo["members"] if m != uid]
                 ally_title = ainfo["name"]
+                trigger_save()
 
             sender_label = user_data["country"] or user_data["name"]
             chat_packet = (
-                f"📡 **پیام داخلی اتحاد [{ally_title}]**\n"
+                f"💬 **چت اتحاد [{ally_title}]**\n"
                 f"👤 از طرف: **{sender_label}** (`{user_data['custom_id']}`)\n"
-                f"💬 «{text}»\n"
                 f"🕒 {get_iran_time_str()}"
             )
+            if msg_kind == "text":
+                chat_packet = (
+                    f"💬 **چت اتحاد [{ally_title}]**\n"
+                    f"👤 از طرف: **{sender_label}** (`{user_data['custom_id']}`)\n"
+                    f"💭 «{msg_payload}»\n"
+                    f"🕒 {get_iran_time_str()}"
+                )
+
             for m_uid in member_ids:
                 try:
-                    bot.send_message(int(m_uid), chat_packet, parse_mode="Markdown")
+                    target_chat_id = int(m_uid)
+                    if msg_kind == "sticker" and sticker_file_id:
+                        bot.send_message(target_chat_id, chat_packet, parse_mode="Markdown")
+                        bot.send_sticker(target_chat_id, sticker_file_id)
+                    elif msg_kind == "photo" and photo_file_id:
+                        caption_txt = f"{chat_packet}\n📝 {msg_payload}" if text else chat_packet
+                        bot.send_photo(target_chat_id, photo_file_id, caption=caption_txt, parse_mode="Markdown")
+                    else:
+                        bot.send_message(target_chat_id, chat_packet, parse_mode="Markdown")
                 except Exception:
                     pass
 
-            user_states.pop(tg_id, None)
+            # نگه داشتن کاربر در حالت چت اتحاد تا زمان زدن دکمه بازگشت برای گفت‌وگوی روان
             bot.send_message(
                 message.chat.id,
-                f"✅ پیام شما به **{len(member_ids)}** عضو اتحاد ارسال شد.",
-                reply_markup=get_main_menu()
+                f"✅ پیام شما در چت اتحاد [{ally_title}] ثبت و برای **{len(member_ids)}** هم‌پیمان ارسال شد.\n"
+                "می‌توانید پیام بعدی را بفرستید یا روی **«🔙 بازگشت به منوی اصلی»** بزنید.",
+                parse_mode="Markdown",
+                reply_markup=get_back_menu()
             )
             return
 
@@ -2638,17 +2856,19 @@ def handle_text_messages(message):
             if ainfo["leader"] == uid:
                 markup.add(types.InlineKeyboardButton("📨 دعوت فرمانده جدید به اتحاد", callback_data="ally_invite"))
             markup.add(
-                types.InlineKeyboardButton("📡 پیام همگانی به اعضای اتحاد", callback_data="ally_chat"),
+                types.InlineKeyboardButton("💬 ورود به چت اتحاد", callback_data="ally_chat"),
                 types.InlineKeyboardButton("💰 واریز به خزانه اتحاد", callback_data="ally_donate"),
                 types.InlineKeyboardButton("📋 لیست اتحادهای جهان", callback_data="ally_list"),
                 types.InlineKeyboardButton("🚪 خروج از اتحاد", callback_data="ally_leave"),
                 types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main")
             )
+            msg_count = len(ensure_alliance_chat(ainfo))
             bot.send_message(
                 message.chat.id,
                 f"🛡️ **اتحاد {ainfo['name']}** (`{aid}`)\n"
                 f"➖➖➖➖➖➖➖➖➖➖\n"
                 f"💰 خزانه اتحاد: **{format_num(ainfo.get('treasury', 0))}** کوین\n"
+                f"💬 پیام‌های ثبت‌شده در چت اتحاد: **{msg_count}** پیام\n"
                 f"👥 اعضا ({len(ainfo['members'])}/{ALLIANCE_MAX_MEMBERS}):\n" +
                 "\n".join(members_lines),
                 parse_mode="Markdown",
