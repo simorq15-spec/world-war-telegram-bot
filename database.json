@@ -1706,7 +1706,7 @@
       "custom_id": "USR-1038",
       "name": "Me Mahan",
       "username": "@Mahanramok",
-      "country": null,
+      "country": "🇰🇷 کره جنوبی",
       "alliance_id": null,
       "coins": 1000,
       "inventory": {
@@ -1797,7 +1797,7 @@
       "destroyed": false
     },
     "🇰🇷 کره جنوبی": {
-      "owner": null,
+      "owner": "9205491428",
       "pop": 4000000,
       "destroyed": false
     },
@@ -2720,6 +2720,102 @@
       "owner": null,
       "pop": 4000000,
       "destroyed": false
+    },
+    "🏛️ امپراتوری هخامنشی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "🏺 امپراتوری ساسانی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "⚔️ خلافت راشدین و اموی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "🕌 خلافت عباسی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "👑 امپراتوری عثمانی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "🦅 امپراتوری روم": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "🏛️ یونان باستان و اسپارت": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "🐎 امپراتوری مغول": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "🔺 مصر باستان و فراعنه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "📜 تمدن بابل و سومر": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "🐉 سلسله تانگ و هان چین": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "☀️ امپراتوری اینکا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "🗿 تمدن مایا و آزتک": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "🛡️ امپراتوری بیزانس": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "🏰 امپراتوری تیموری": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
+    },
+    "🕌 امپراتوری صفویه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     }
   },
   "war_logs": [
