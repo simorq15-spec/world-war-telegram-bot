@@ -110,7 +110,7 @@
       "name": "آرمین عابدی",
       "username": "ندارد",
       "country": null,
-      "coins": 1000,
+      "coins": 1090,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -123,7 +123,7 @@
       },
       "kills": 0,
       "total_damage": 0,
-      "last_daily": "",
+      "last_daily": "2026-12-11",
       "last_statement_ts": 0,
       "daily_transfers": {
         "date": "2026-12-11",
