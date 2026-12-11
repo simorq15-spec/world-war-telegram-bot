@@ -115,6 +115,8 @@ ALLIANCE_MAX_MEMBERS = 8          # حداکثر اعضای هر اتحاد
 UN_RESOLUTION_COST = 300          # هزینه ثبت قطعنامه در سازمان ملل: ۳۰۰ کوین
 SANCTION_WEAPON_COST = 30000      # هزینه تحریم یک سلاح برای حریف: ۳۰,۰۰۰ کوین (۳۰ کا)
 SANCTION_DURATION_SEC = 86400     # مدت زمان تحریم سلاح: ۲۴ ساعت (۸۶,۴۰۰ ثانیه)
+LOAN_REPAYMENT_RATIO = 1.20       # ضریب بازپرداخت وام زیرساخت (۱۲۰٪ هزینه ساخت از محل درآمد ساعتی)
+LOAN_INSTALLMENT_SHARE = 0.50     # سهم درآمد ساعتی برای بازپرداخت خودکار اقساط وام (۵۰٪ درآمد ساعتی)
 
 # ==============================================================================
 # ۳.۵. مشخصات زیرساخت‌های دولتی و اقتصادی (درآمد ساعتی در حد سلاح متوسط)
@@ -359,39 +361,33 @@ def calc_hourly_income(user_data):
     return total
 
 def calc_pending_state_income(user_data):
-    """محاسبه درآمد انباشته‌شده بر اساس ساعات گذشته (تا سقف ۱۲ ساعت)"""
+    """محاسبه درآمد انباشته‌شده بر اساس ساعات گذشته (تا سقف ۱۲ ساعت) و کسر خودکار قسط وام"""
     hourly = calc_hourly_income(user_data)
     if hourly <= 0:
-        return 0, 0.0
+        return 0, 0.0, 0
     last_ts = user_data.get("last_income_ts", time.time())
     elapsed_hours = max(0.0, (time.time() - last_ts) / 3600.0)
     capped_hours = min(float(MAX_INCOME_ACCUMULATE_HOURS), elapsed_hours)
-    earned = int(hourly * capped_hours)
-    return earned, capped_hours
+    gross_earned = int(hourly * capped_hours)
 
+    loan = user_data.get("infra_loan")
+    loan_paid = 0
+    if isinstance(loan, dict) and loan.get("remaining", 0) > 0 and gross_earned > 0:
+        installment = min(loan["remaining"], max(1, int(gross_earned * LOAN_INSTALLMENT_SHARE)))
+        loan["remaining"] -= installment
+        loan_paid = installment
+        if loan["remaining"] <= 0:
+            user_data["infra_loan"] = None
 
-def is_user_banned(user_data):
-    """بررسی وضعیت بن دائمی یا موقت بازیکن و آزادسازی خودکار پس از پایان زمان بن موقت"""
-    banned_until = user_data.get("banned_until")
-    if banned_until is None:
-        return False, None
-    if banned_until == 0 or banned_until == -1:
-        return True, "دائمی"
-    now_ts = time.time()
-    if now_ts < banned_until:
-        rem_sec = int(banned_until - now_ts)
-        rem_mins = max(1, (rem_sec + 59) // 60)
-        return True, f"{rem_mins} دقیقه باقی‌مانده"
-    user_data["banned_until"] = None
-    user_data["ban_reason"] = ""
-    trigger_save()
-    return False, None
+    net_earned = max(0, gross_earned - loan_paid)
+    return net_earned, capped_hours, loan_paid
 
-def parse_ban_duration(duration_str):
-    """تبدیل رشته مدت زمان (مثل 10m، 2h، 1d یا perm) به ثانیه یا None برای دائمی"""
-    s = duration_str.strip().lower()
-    if s in ["perm", "permanent", "forever", "inf", "0", "دایم", "دائمی"]:
-        return None
+def get_active_loan_info(user_data):
+    """دریافت اطلاعات وام فعال ساخت زیرساخت (در صورت وجود)"""
+    loan = user_data.get("infra_loan")
+    if isinstance(loan, dict) and loan.get("remaining", 0) > 0:
+        return loan
+    return None
     if len(s) >= 2 and s[-1] in ["m", "h", "d"] and s[:-1].isdigit():
         val = int(s[:-1])
         if val <= 0:
@@ -444,6 +440,7 @@ def get_main_menu():
         types.KeyboardButton("🚫 تحریم سلاح"),
         types.KeyboardButton("🏥 بازسازی کشور"),
         types.KeyboardButton("🏛 دولت و اقتصاد"),
+        types.KeyboardButton("🏦 وام کسب‌وکار"),
         types.KeyboardButton("🤝 اتحادها"),
         types.KeyboardButton("🇺🇳 سازمان ملل"),
         types.KeyboardButton("👤 پروفایل کاربر"),
@@ -1251,6 +1248,79 @@ def handle_callbacks(call):
             pass
         return
 
+    if data.startswith("loan_b:"):
+        """اعطای وام اختصاصی ساخت زیرساخت درآمدزا بدون پرداخت پول نقد آزاد به بازیکن"""
+        _, b_key = data.split(":")
+        if b_key not in STATE_BUILDINGS:
+            bot.answer_callback_query(call.id, "❌ زیرساخت نامعتبر است!", show_alert=True)
+            return
+
+        b_info = STATE_BUILDINGS[b_key]
+        with db_lock:
+            if get_active_loan_info(user_data):
+                bot.answer_callback_query(
+                    call.id,
+                    "⚠️ شما هم‌اکنون یک وام زیرساخت تسویه‌نشده دارید! ابتدا اقساط آن را تسویه کنید.",
+                    show_alert=True
+                )
+                return
+
+            buildings = user_data.setdefault("buildings", {k: 0 for k in STATE_BUILDINGS})
+            cur_lvl = buildings.get(b_key, 0)
+            if cur_lvl >= b_info["max_level"]:
+                bot.answer_callback_query(
+                    call.id,
+                    f"⚠️ این زیرساخت به حداکثر سطح ({b_info['max_level']}) رسیده است!",
+                    show_alert=True
+                )
+                return
+
+            # تسویه درآمد قبلی و اعمال مستقیم زیرساخت بدون واریز پول نقد آزاد به خزانه
+            pending_coins, _, loan_paid = calc_pending_state_income(user_data)
+            if pending_coins > 0:
+                user_data["coins"] += pending_coins
+            user_data["last_income_ts"] = time.time()
+
+            buildings[b_key] = cur_lvl + 1
+            total_debt = int(b_info["cost"] * LOAN_REPAYMENT_RATIO)
+            user_data["infra_loan"] = {
+                "building_key": b_key,
+                "building_name": b_info["name"],
+                "principal": b_info["cost"],
+                "remaining": total_debt
+            }
+            new_hourly = calc_hourly_income(user_data)
+            trigger_save()
+
+        bot.answer_callback_query(
+            call.id,
+            f"✅ وام ساخت {b_info['name']} تصویب و به بهره‌برداری رسید!",
+            show_alert=True
+        )
+        try:
+            bot.delete_message(call.message.chat.id, call.message.message_id)
+        except Exception:
+            pass
+
+        extra_note = ""
+        if pending_coins > 0 or loan_paid > 0:
+            extra_note = f"\nℹ️ درآمد قبلی محاسبه شد: +{format_num(pending_coins)} کوین خالص | {format_num(loan_paid)} کوین بابت قسط."
+
+        bot.send_message(
+            call.message.chat.id,
+            f"🏦 **وام اختصاصی ساخت کسب‌وکار / زیرساخت تصویب شد!**\n"
+            f"➖➖➖➖➖➖➖➖➖➖\n"
+            f"🏗️ زیرساخت ساخته‌شده: **{b_info['name']}** (سطح {cur_lvl + 1}/{b_info['max_level']})\n"
+            f"💵 پول نقد آزاد پرداخت نشد؛ منبع درآمد مستقیماً برای شما احداث شد.\n"
+            f"📈 درآمد ساعتی جدید: **+{format_num(b_info['hourly_income'])} کوین/ساعت** (مجموع: **{format_num(new_hourly)}**)\n"
+            f"💳 کل بدهی وام (۱۲۰٪ با کارمزد): **{format_num(total_debt)}** کوین\n"
+            f"⚙️ ۵۰٪ از درآمد ساعتی به‌صورت خودکار تا پایان وام کسر می‌شود."
+            f"{extra_note}",
+            parse_mode="Markdown",
+            reply_markup=get_main_menu()
+        )
+        return
+
     if data.startswith("atk_w:"):
         _, idx_str, w_key = data.split(":")
         c_name = ALL_COUNTRIES[int(idx_str)]
@@ -1821,7 +1891,7 @@ def handle_callbacks(call):
                 return
 
             # تسویه درآمد انباشته‌شده قبلی قبل از تغییر نرخ درآمد ساعتی
-            pending_coins, _ = calc_pending_state_income(user_data)
+            pending_coins, _, _ = calc_pending_state_income(user_data)
             if pending_coins > 0:
                 user_data["coins"] += pending_coins
             user_data["last_income_ts"] = time.time()
@@ -1861,12 +1931,13 @@ def handle_callbacks(call):
             if hourly <= 0:
                 bot.answer_callback_query(call.id, "❌ هنوز هیچ کارخانه یا زیرساختی نساخته‌اید!", show_alert=True)
                 return
-            earned, hrs = calc_pending_state_income(user_data)
-            if earned <= 0:
+            earned, hrs, loan_paid = calc_pending_state_income(user_data)
+            if earned <= 0 and loan_paid <= 0:
                 bot.answer_callback_query(call.id, "⏳ هنوز درآمد قابل برداشتی جمع نشده است! کمی صبر کنید.", show_alert=True)
                 return
             user_data["coins"] += earned
             user_data["last_income_ts"] = time.time()
+            rem_loan = get_active_loan_info(user_data)
             trigger_save()
 
         bot.answer_callback_query(call.id, f"💰 +{format_num(earned)} کوین به خزانه واریز شد!", show_alert=True)
@@ -1874,12 +1945,17 @@ def handle_callbacks(call):
             bot.delete_message(call.message.chat.id, call.message.message_id)
         except Exception:
             pass
+        loan_note = ""
+        if loan_paid > 0:
+            rem_txt = f"{format_num(rem_loan['remaining'])} کوین" if rem_loan else "۰ کوین (تسویه کامل شد 🎉)"
+            loan_note = f"\n🏦 قسط کسرشده بابت وام: **{format_num(loan_paid)} کوین** (باقی‌مانده وام: **{rem_txt}**)"
         bot.send_message(
             call.message.chat.id,
             f"🏦 **درآمد ساعتی دولت برداشت شد!**\n"
             f"➖➖➖➖➖➖➖➖➖➖\n"
-            f"💰 مبلغ واریزی: **+{format_num(earned)} کوین**\n"
-            f"⏱ بازه محاسبه: **{hrs:.1f} ساعت** (نرخ: {format_num(hourly)} کوین/ساعت)\n"
+            f"💰 مبلغ خالص واریزی به خزانه: **+{format_num(earned)} کوین**\n"
+            f"⏱ بازه محاسبه: **{hrs:.1f} ساعت** (نرخ: {format_num(hourly)} کوین/ساعت)"
+            f"{loan_note}\n"
             f"💳 موجودی جدید خزانه: **{format_num(user_data['coins'])}** کوین",
             parse_mode="Markdown",
             reply_markup=get_main_menu()
@@ -2687,14 +2763,16 @@ def handle_text_messages(message):
 
     if text == "🗺 کشورهای ثبت‌شده":
         with db_lock:
-            claimed_list = []
+            claimed_lines = []
             for c_name in ALL_COUNTRIES:
                 c_info = db["countries"].get(c_name, {})
                 owner_id = c_info.get("owner")
                 if owner_id and not c_info.get("destroyed"):
-                    claimed_list.append(c_name)
+                    owner_u = db["users"].get(owner_id, {})
+                    owner_cid = owner_u.get("custom_id", "نامشخص")
+                    claimed_lines.append(f"{c_name} | 🆔 `{owner_cid}`")
 
-        if not claimed_list:
+        if not claimed_lines:
             bot.send_message(
                 message.chat.id,
                 "🗺 هنوز هیچ کشوری توسط بازیکنان ثبت نشده است!",
@@ -2702,8 +2780,8 @@ def handle_text_messages(message):
             )
             return
 
-        header = f"🗺 **کشورهای ثبت‌شده ({len(claimed_list)} کشور):**\n➖➖➖➖➖➖➖➖➖➖\n"
-        body = "\n".join(claimed_list)
+        header = f"🗺 **کشورهای ثبت‌شده ({len(claimed_lines)} کشور):**\n➖➖➖➖➖➖➖➖➖➖\n"
+        body = "\n".join(claimed_lines)
         full_msg = header + body
         if len(full_msg) <= 4000:
             bot.send_message(message.chat.id, full_msg, parse_mode="Markdown", reply_markup=get_main_menu())
@@ -2821,7 +2899,7 @@ def handle_text_messages(message):
         c_name = user_data["country"]
         buildings = user_data.setdefault("buildings", {k: 0 for k in STATE_BUILDINGS})
         hourly = calc_hourly_income(user_data)
-        pending_coins, elapsed_hrs = calc_pending_state_income(user_data)
+        pending_coins, elapsed_hrs, _ = calc_pending_state_income(user_data)
 
         markup = types.InlineKeyboardMarkup(row_width=1)
         if hourly > 0:
@@ -2835,7 +2913,7 @@ def handle_text_messages(message):
             "➖➖➖➖➖➖➖➖➖➖",
             f"💵 درآمد کل دولت: **{format_num(hourly)} کوین در ساعت**",
             f"🏦 درآمد جمع‌شده فعلی: **{format_num(pending_coins)} کوین** ({elapsed_hrs:.1f} از حداکثر {MAX_INCOME_ACCUMULATE_HOURS} ساعت)",
-            f"💳 موجودی خزانه شما: **{format_num(user_data['coins'])} کوین**\n",
+            f"💳 موجودی خزانه شما: **{format_num(user_data['coins'])}** کوین\n",
             "🏗️ **زیرساخت‌های قابل ساخت و ارتقا:**"
         ]
 
@@ -2859,53 +2937,53 @@ def handle_text_messages(message):
             reply_markup=markup
         )
 
-    elif text == "🤝 اتحادها":
-        aid = user_data.get("alliance_id")
-        markup = types.InlineKeyboardMarkup(row_width=1)
-        if not aid or aid not in db.get("alliances", {}):
-            user_data["alliance_id"] = None
-            markup.add(
-                types.InlineKeyboardButton(f"🛡️ تأسیس اتحاد جدید ({format_num(ALLIANCE_CREATE_COST)} کوین)", callback_data="ally_create"),
-                types.InlineKeyboardButton("📋 مشاهده لیست اتحادهای جهان", callback_data="ally_list"),
-                types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main")
-            )
-            bot.send_message(
-                message.chat.id,
-                "🤝 **مرکز دیپلماسی و اتحادهای نظامی**\n"
-                "➖➖➖➖➖➖➖➖➖➖\n"
-                "شما در حال حاضر عضو هیچ اتحادی نیستید.\n"
-                "با عضویت یا تأسیس اتحاد:\n"
-                "• اعضای اتحاد نمی‌توانند به یکدیگر حمله کنند.\n"
-                "• دارای کانال ارتباطی محرمانه و خزانه مشترک خواهید بود.",
-                parse_mode="Markdown",
-                reply_markup=markup
-            )
-        else:
-            ainfo = db["alliances"][aid]
-            members_lines = []
-            for m_uid in ainfo["members"]:
-                m_u = db["users"].get(m_uid, {})
-                role_icon = "👑" if m_uid == ainfo["leader"] else "🎖"
-                members_lines.append(f"  {role_icon} {m_u.get('country') or m_u.get('name')} (`{m_u.get('custom_id')}`)")
+    elif text == "🏦 وام کسب‌وکار":
+        c_name = user_data["country"]
+        buildings = user_data.setdefault("buildings", {k: 0 for k in STATE_BUILDINGS})
+        active_loan = get_active_loan_info(user_data)
 
-            if ainfo["leader"] == uid:
-                markup.add(types.InlineKeyboardButton("📨 دعوت فرمانده جدید به اتحاد", callback_data="ally_invite"))
-            markup.add(
-                types.InlineKeyboardButton("💬 ورود به چت اتحاد", callback_data="ally_chat"),
-                types.InlineKeyboardButton("💰 واریز به خزانه اتحاد", callback_data="ally_donate"),
-                types.InlineKeyboardButton("📋 لیست اتحادهای جهان", callback_data="ally_list"),
-                types.InlineKeyboardButton("🚪 خروج از اتحاد", callback_data="ally_leave"),
-                types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main")
-            )
-            msg_count = len(ensure_alliance_chat(ainfo))
-            bot.send_message(
-                message.chat.id,
-                f"🛡️ **اتحاد {ainfo['name']}** (`{aid}`)\n"
+        markup = types.InlineKeyboardMarkup(row_width=1)
+        if active_loan:
+            loan_msg = (
+                f"🏦 **وضعیت وام ساخت کسب‌وکار ({c_name})**\n"
                 f"➖➖➖➖➖➖➖➖➖➖\n"
-                f"💰 خزانه اتحاد: **{format_num(ainfo.get('treasury', 0))}** کوین\n"
-                f"💬 پیام‌های ثبت‌شده در چت اتحاد: **{msg_count}** پیام\n"
-                f"👥 اعضا ({len(ainfo['members'])}/{ALLIANCE_MAX_MEMBERS}):\n" +
-                "\n".join(members_lines),
+                f"📌 شما هم‌اکنون یک وام فعال دارید؛ تا زمان تسویه کامل آن امکان دریافت وام دوم وجود ندارد.\n\n"
+                f"🏗️ زیرساخت احداث‌شده: **{active_loan.get('building_name', 'کسب‌وکار دولتی')}**\n"
+                f"💳 مانده اقساط وام: **{format_num(active_loan.get('remaining', 0))} کوین**\n"
+                f"⚙️ نحوه تسویه: هر بار که درآمد ساعتی خود را برداشت کنید، **{int(LOAN_INSTALLMENT_SHARE * 100)}٪** از درآمد آن دوره بابت قسط وام کسر می‌شود تا مانده وام صفر شود."
+            )
+            markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
+            bot.send_message(message.chat.id, loan_msg, parse_mode="Markdown", reply_markup=markup)
+            return
+
+        lines = [
+            f"🏦 **بانک توسعه کسب‌وکار و زیرساخت ({c_name})**",
+            "➖➖➖➖➖➖➖➖➖➖",
+            "💡 در این بخش، وام به صورت **پول نقد آزاد** به حساب شما واریز نمی‌شود؛ بلکه بانک مستقیماً کسب‌وکار/زیرساخت درآمدزا را برای شما می‌سازد.",
+            f"📊 بازپرداخت وام برابر **۱۲۰٪** هزینه ساخت است و هنگام برداشت درآمد ساعتی، **۵۰٪** درآمد به‌صورت خودکار صرف قسط می‌شود تا وام کاملاً تمام شود.\n",
+            "🏗️ **انتخاب کسب‌وکار / زیرساخت برای احداث با وام:**"
+        ]
+
+        has_option = False
+        for b_key, b_info in STATE_BUILDINGS.items():
+            lvl = buildings.get(b_key, 0)
+            if lvl < b_info["max_level"]:
+                has_option = True
+                repay_amt = int(b_info["cost"] * LOAN_REPAYMENT_RATIO)
+                lines.append(
+                    f"• {b_info['name']} [سطح {lvl + 1}/{b_info['max_level']}]\n"
+                    f"   📈 درآمد: +{format_num(b_info['hourly_income'])} کوین/ساعت | 💳 کل اقساط: {format_num(repay_amt)} کوین"
+                )
+                markup.add(types.InlineKeyboardButton(
+                    f"🏗️ ساخت {b_info['name']} با وام (اقساط: {format_num(repay_amt)} کوین)",
+                    callback_data=f"loan_b:{b_key}"
+                ))
+
+        if not has_option:
+            lines.append("✅ تمام زیرساخت‌های درآمدزای شما در حداکثر سطح قرار دارند.")
+
+        markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
+        bot.send_message(message.chat.id, "\n".join(lines), parse_mode="Markdown", reply_markup=markup)
                 parse_mode="Markdown",
                 reply_markup=markup
             )
