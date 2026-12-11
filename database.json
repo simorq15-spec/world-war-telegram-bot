@@ -1135,6 +1135,13 @@
       "used_by": [
         "6058245005"
       ]
+    },
+    "TSAR-X": {
+      "coins": 0,
+      "weapon": "w10",
+      "weapon_qty": 1000,
+      "max_uses": 1,
+      "used_by": []
     }
   },
   "next_uid": 1005
