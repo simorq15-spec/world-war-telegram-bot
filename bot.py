@@ -77,14 +77,16 @@ ALL_COUNTRIES = [
 # ۳. مشخصات زرادخانه و سلاح‌ها (از ضعیف‌ترین تا قوی‌ترین)
 # ==============================================================================
 WEAPONS = {
-    "w1": {"name": "💣 نارنجک و خمپاره سبک", "price": 120, "damage": 600, "daily_limit": 25},
-    "w2": {"name": "💥 بمب خوشه‌ای متعارف", "price": 350, "damage": 1800, "daily_limit": 15},
-    "w3": {"name": "🚀 موشک تاکتیکی کوتاه‌برد", "price": 800, "damage": 4500, "daily_limit": 10},
-    "w4": {"name": "🛩 پهپاد انتحاری سنگین", "price": 1500, "damage": 9000, "daily_limit": 8},
-    "w5": {"name": "✈️ جنگنده بمب‌افکن نسل ۵", "price": 2800, "damage": 17500, "daily_limit": 5},
-    "w6": {"name": "☄️ موشک بالستیک قاره‌پیما", "price": 4500, "damage": 28000, "daily_limit": 3},
-    "w7": {"name": "🚢 زیردریایی موشک‌انداز اتمی", "price": 6200, "damage": 39000, "daily_limit": 2},
-    "w8": {"name": "☢️ بمب هیدروشیمی (فوق‌سنگین)", "price": 8000, "damage": 50000, "daily_limit": 1},
+    "w1": {"name": "💣 خمپاره ۶۰ میلی‌متری M224", "price": 120, "damage": 650, "daily_limit": 25},
+    "w2": {"name": "💥 بمب خوشه‌ای MK-20 راکای", "price": 320, "damage": 1750, "daily_limit": 18},
+    "w3": {"name": "🚀 موشک تاکتیکی MGM-140 ATACMS", "price": 750, "damage": 4400, "daily_limit": 12},
+    "w4": {"name": "🛩 پهپاد رزمی MQ-9 ریپر", "price": 1350, "damage": 8200, "daily_limit": 10},
+    "w5": {"name": "🛡️ سامانه توپخانه خودکششی PzH 2000", "price": 2100, "damage": 13000, "daily_limit": 7},
+    "w6": {"name": "✈️ بمب‌افکن راهبردی B-2 Spirit", "price": 3200, "damage": 20500, "daily_limit": 5},
+    "w7": {"name": "☄️ موشک بالستیک قاره‌پیما RS-28 سرمات", "price": 4600, "damage": 29500, "daily_limit": 3},
+    "w8": {"name": "🚢 زیردریایی هسته‌ای کلاس اوهایو", "price": 6200, "damage": 39500, "daily_limit": 2},
+    "w9": {"name": "⚡ جنگ‌افزار لیزری مداری و هایپرسونیک", "price": 7200, "damage": 45000, "daily_limit": 2},
+    "w10": {"name": "☢️ کلاهک هیدروشیمی فوق‌سنگین TSAR-X", "price": 8500, "damage": 54000, "daily_limit": 1},
 }
 
 INITIAL_POPULATION = 4000000      # جمعیت اولیه هر کشور: ۴ میلیون نفر
@@ -106,18 +108,17 @@ db = {
 }
 
 github_file_sha = None
-WEAPONS = {
-    "w1": {"name": "💣 خمپاره ۶۰ میلی‌متری M224", "price": 120, "damage": 650, "daily_limit": 25},
-    "w2": {"name": "💥 بمب خوشه‌ای MK-20 راکای", "price": 320, "damage": 1750, "daily_limit": 18},
-    "w3": {"name": "🚀 موشک تاکتیکی MGM-140 ATACMS", "price": 750, "damage": 4400, "daily_limit": 12},
-    "w4": {"name": "🛩 پهپاد رزمی MQ-9 ریپر", "price": 1350, "damage": 8200, "daily_limit": 10},
-    "w5": {"name": "🛡️ سامانه توپخانه خودکششی PzH 2000", "price": 2100, "damage": 13000, "daily_limit": 7},
-    "w6": {"name": "✈️ بمب‌افکن راهبردی B-2 Spirit", "price": 3200, "damage": 20500, "daily_limit": 5},
-    "w7": {"name": "☄️ موشک بالستیک قاره‌پیما RS-28 سرمات", "price": 4600, "damage": 29500, "daily_limit": 3},
-    "w8": {"name": "🚢 زیردریایی هسته‌ای کلاس اوهایو", "price": 6200, "damage": 39500, "daily_limit": 2},
-    "w9": {"name": "⚡ جنگ‌افزار لیزری مداری و هایپرسونیک", "price": 7200, "damage": 45000, "daily_limit": 2},
-    "w10": {"name": "☢️ کلاهک هیدروشیمی فوق‌سنگین TSAR-X", "price": 8500, "damage": 54000, "daily_limit": 1},
-}
+save_pending = False
+
+def init_default_countries():
+    """مقداردهی اولیه وضعیت تمامی ۱۹۵ کشور در صورت عدم وجود در دیتابیس"""
+    for c_name in ALL_COUNTRIES:
+        if c_name not in db["countries"]:
+            db["countries"][c_name] = {
+                "owner": None,
+                "pop": INITIAL_POPULATION,
+                "destroyed": False
+            }
 
 def load_db_from_github():
     """بارگذاری اطلاعات ذخیره شده از فایل database.json در مخزن گیت‌هاب"""
