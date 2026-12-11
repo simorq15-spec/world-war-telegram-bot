@@ -3154,6 +3154,13 @@
         "8819348952",
         "6781259137"
       ]
+    },
+    "IR6": {
+      "coins": 0,
+      "weapon": "ir6",
+      "weapon_qty": 5,
+      "max_uses": 30,
+      "used_by": []
     }
   },
   "alliances": {
