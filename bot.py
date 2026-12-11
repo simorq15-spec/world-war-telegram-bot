@@ -106,11 +106,47 @@ DAILY_REWARD_COINS = 90           # پاداش روزانه
 STATEMENT_REWARD_COINS = 25       # پاداش صدور بیانیه
 REBUILD_COST_COINS = 100          # هزینه هر بار بازسازی کشور: ۱۰۰ کوین
 REBUILD_POP_GAIN = 100000         # افزایش جمعیت در هر بار بازسازی: ۱۰۰,۰۰۰ نفر
+REBUILD_ATTACK_COOLDOWN = 900     # ممنوعیت بازسازی پس از دریافت حمله: ۱۵ دقیقه (۹۰۰ ثانیه)
 DAILY_LOOT_COIN_LIMIT = 30        # حداکثر دفعات دریافت غنیمت سکه روزانه از حملات
 DAILY_COIN_TRANSFER_LIMIT = 5000  # سقف انتقال سکه در روز
 ALLIANCE_CREATE_COST = 500        # هزینه تأسیس اتحاد جدید: ۵۰۰ کوین
 ALLIANCE_MAX_MEMBERS = 8          # حداکثر اعضای هر اتحاد
 UN_RESOLUTION_COST = 300          # هزینه ثبت قطعنامه در سازمان ملل: ۳۰۰ کوین
+
+# ==============================================================================
+# ۳.۵. مشخصات زیرساخت‌های دولتی و اقتصادی (درآمد ساعتی در حد سلاح متوسط)
+# ==============================================================================
+STATE_BUILDINGS = {
+    "b1": {
+        "name": "🏭 کارخانه تولید قطعات صنعتی",
+        "cost": 1000,
+        "hourly_income": 150,
+        "max_level": 10,
+        "desc": "تولید انبوه کالا و قطعات پایه برای خزانه دولت"
+    },
+    "b2": {
+        "name": "⛏️ معدن استخراج طلا و فلزات",
+        "cost": 1800,
+        "hourly_income": 280,
+        "max_level": 8,
+        "desc": "استخراج مستمر منابع معدنی با درآمد ساعتی پایدار"
+    },
+    "b3": {
+        "name": "🛢️ پالایشگاه نفت و پتروشیمی",
+        "cost": 2800,
+        "hourly_income": 450,
+        "max_level": 6,
+        "desc": "فروش فرآورده‌های نفتی در سطح سلاح‌های متوسط"
+    },
+    "b4": {
+        "name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
+        "cost": 4200,
+        "hourly_income": 700,
+        "max_level": 5,
+        "desc": "تأمین انرژی و صادرات فناوری با سود ساعتی بالا"
+    }
+}
+MAX_INCOME_ACCUMULATE_HOURS = 12  # حداکثر انباشت درآمد ساعتی تا ۱۲ ساعت
 
 # ==============================================================================
 # ۴. سیستم دیتابیس ابری متصل به GitHub (برای ماندگاری دائمی اطلاعات)
@@ -136,7 +172,8 @@ def init_default_countries():
             db["countries"][c_name] = {
                 "owner": None,
                 "pop": INITIAL_POPULATION,
-                "destroyed": False
+                "destroyed": False,
+                "last_attacked_ts": 0
             }
 
 def load_db_from_github():
@@ -251,6 +288,8 @@ def ensure_user(tg_user):
                 "kills": 0,
                 "total_damage": 0,
                 "last_daily": "",
+                "buildings": {b_key: 0 for b_key in STATE_BUILDINGS},
+                "last_income_ts": time.time(),
                 "daily_coin_loot": {
                     "date": get_today_str(),
                     "count": 0
@@ -279,7 +318,32 @@ def ensure_user(tg_user):
             db["un_resolutions"] = []
         if "next_ally_id" not in db:
             db["next_ally_id"] = 1
+        if "buildings" not in db["users"][uid]:
+            db["users"][uid]["buildings"] = {b_key: 0 for b_key in STATE_BUILDINGS}
+        if "last_income_ts" not in db["users"][uid]:
+            db["users"][uid]["last_income_ts"] = time.time()
         return db["users"][uid], False
+
+def calc_hourly_income(user_data):
+    """محاسبه مجموع درآمد ساعتی زیرساخت‌های دولتی بازیکن"""
+    buildings = user_data.get("buildings", {})
+    total = 0
+    for b_key, b_info in STATE_BUILDINGS.items():
+        lvl = buildings.get(b_key, 0)
+        total += lvl * b_info["hourly_income"]
+    return total
+
+def calc_pending_state_income(user_data):
+    """محاسبه درآمد انباشته‌شده بر اساس ساعات گذشته (تا سقف ۱۲ ساعت)"""
+    hourly = calc_hourly_income(user_data)
+    if hourly <= 0:
+        return 0, 0.0
+    last_ts = user_data.get("last_income_ts", time.time())
+    elapsed_hours = max(0.0, (time.time() - last_ts) / 3600.0)
+    capped_hours = min(float(MAX_INCOME_ACCUMULATE_HOURS), elapsed_hours)
+    earned = int(hourly * capped_hours)
+    return earned, capped_hours
+
 
 def is_user_banned(user_data):
     """بررسی وضعیت بن دائمی یا موقت بازیکن و آزادسازی خودکار پس از پایان زمان بن موقت"""
@@ -353,6 +417,7 @@ def get_main_menu():
         types.KeyboardButton("🗺 کشورهای ثبت‌شده"),
         types.KeyboardButton("⚔️ حمله"),
         types.KeyboardButton("🏥 بازسازی کشور"),
+        types.KeyboardButton("🏛 دولت و اقتصاد"),
         types.KeyboardButton("🤝 اتحادها"),
         types.KeyboardButton("🇺🇳 سازمان ملل"),
         types.KeyboardButton("👤 پروفایل کاربر"),
@@ -989,6 +1054,7 @@ def handle_callbacks(call):
 
             user_data["country"] = None
             user_data["inventory"] = {w_key: 0 for w_key in WEAPONS}
+            user_data["buildings"] = {b_key: 0 for b_key in STATE_BUILDINGS}
 
             log_entry = (
                 f"🏳️ **تسلیم و سقوط دولت!**\n"
@@ -1277,6 +1343,93 @@ def handle_callbacks(call):
         )
         return
 
+    # --- کال‌بک‌های سیستم دولت و اقتصاد (ساخت زیرساخت و برداشت درآمد ساعتی) ---
+    if data.startswith("build_st:"):
+        _, b_key = data.split(":")
+        if b_key not in STATE_BUILDINGS:
+            bot.answer_callback_query(call.id, "❌ زیرساخت نامعتبر است!", show_alert=True)
+            return
+        b_info = STATE_BUILDINGS[b_key]
+        with db_lock:
+            buildings = user_data.setdefault("buildings", {k: 0 for k in STATE_BUILDINGS})
+            cur_lvl = buildings.get(b_key, 0)
+            if cur_lvl >= b_info["max_level"]:
+                bot.answer_callback_query(call.id, f"⚠️ این زیرساخت به حداکثر سطح ({b_info['max_level']}) رسیده است!", show_alert=True)
+                return
+            if user_data["coins"] < b_info["cost"]:
+                bot.answer_callback_query(
+                    call.id,
+                    f"❌ سکه کافی ندارید! هزینه ساخت: {format_num(b_info['cost'])} کوین",
+                    show_alert=True
+                )
+                return
+
+            # تسویه درآمد انباشته‌شده قبلی قبل از تغییر نرخ درآمد ساعتی
+            pending_coins, _ = calc_pending_state_income(user_data)
+            if pending_coins > 0:
+                user_data["coins"] += pending_coins
+            user_data["last_income_ts"] = time.time()
+
+            user_data["coins"] -= b_info["cost"]
+            buildings[b_key] = cur_lvl + 1
+            new_hourly = calc_hourly_income(user_data)
+            trigger_save()
+
+        bot.answer_callback_query(
+            call.id,
+            f"✅ {b_info['name']} ساخته شد! (سطح {cur_lvl + 1})",
+            show_alert=True
+        )
+        try:
+            bot.delete_message(call.message.chat.id, call.message.message_id)
+        except Exception:
+            pass
+        bonus_note = f"\n💰 درآمد معوق قبلی ({format_num(pending_coins)} کوین) نیز به خزانه واریز شد." if pending_coins > 0 else ""
+        bot.send_message(
+            call.message.chat.id,
+            f"🏗️ **پروژه دولتی بهره‌برداری شد!**\n"
+            f"➖➖➖➖➖➖➖➖➖➖\n"
+            f"🏢 زیرساخت: **{b_info['name']}** (سطح {cur_lvl + 1}/{b_info['max_level']})\n"
+            f"📈 درآمد جدید این بخش: **+{format_num(b_info['hourly_income'])} کوین/ساعت**\n"
+            f"💵 کل درآمد ساعتی دولت شما: **{format_num(new_hourly)} کوین/ساعت**\n"
+            f"💳 موجودی خزانه: **{format_num(user_data['coins'])}** کوین"
+            f"{bonus_note}",
+            parse_mode="Markdown",
+            reply_markup=get_main_menu()
+        )
+        return
+
+    if data == "collect_state_income":
+        with db_lock:
+            hourly = calc_hourly_income(user_data)
+            if hourly <= 0:
+                bot.answer_callback_query(call.id, "❌ هنوز هیچ کارخانه یا زیرساختی نساخته‌اید!", show_alert=True)
+                return
+            earned, hrs = calc_pending_state_income(user_data)
+            if earned <= 0:
+                bot.answer_callback_query(call.id, "⏳ هنوز درآمد قابل برداشتی جمع نشده است! کمی صبر کنید.", show_alert=True)
+                return
+            user_data["coins"] += earned
+            user_data["last_income_ts"] = time.time()
+            trigger_save()
+
+        bot.answer_callback_query(call.id, f"💰 +{format_num(earned)} کوین به خزانه واریز شد!", show_alert=True)
+        try:
+            bot.delete_message(call.message.chat.id, call.message.message_id)
+        except Exception:
+            pass
+        bot.send_message(
+            call.message.chat.id,
+            f"🏦 **درآمد ساعتی دولت برداشت شد!**\n"
+            f"➖➖➖➖➖➖➖➖➖➖\n"
+            f"💰 مبلغ واریزی: **+{format_num(earned)} کوین**\n"
+            f"⏱ بازه محاسبه: **{hrs:.1f} ساعت** (نرخ: {format_num(hourly)} کوین/ساعت)\n"
+            f"💳 موجودی جدید خزانه: **{format_num(user_data['coins'])}** کوین",
+            parse_mode="Markdown",
+            reply_markup=get_main_menu()
+        )
+        return
+
 # ==============================================================================
 # ۹. مدیریت پیام‌های متنی و دکمه‌های منوی اصلی
 # ==============================================================================
@@ -1389,6 +1542,7 @@ def handle_text_messages(message):
                 raw_damage = count * w_info["damage"]
                 actual_damage = min(c_info["pop"], raw_damage)
                 c_info["pop"] -= actual_damage
+                c_info["last_attacked_ts"] = time.time()
                 user_data["total_damage"] += actual_damage
 
                 # بررسی سقف روزانه دریافت غنیمت سکه (حداکثر ۳۰ بار در روز به وقت ایران)
@@ -1427,6 +1581,7 @@ def handle_text_messages(message):
                     if defender_uid and defender_uid in db["users"]:
                         db["users"][defender_uid]["country"] = None
                         db["users"][defender_uid]["inventory"] = {k: 0 for k in WEAPONS}
+                        db["users"][defender_uid]["buildings"] = {k: 0 for k in STATE_BUILDINGS}
 
                 attacker_country = user_data["country"] or "نیروی مستقل"
                 war_report = (
@@ -1551,6 +1706,20 @@ def handle_text_messages(message):
                     return
 
                 c_info = db["countries"][c_name]
+                elapsed_since_attack = time.time() - c_info.get("last_attacked_ts", 0)
+                if elapsed_since_attack < REBUILD_ATTACK_COOLDOWN:
+                    user_states.pop(tg_id, None)
+                    rem_sec = int(REBUILD_ATTACK_COOLDOWN - elapsed_since_attack)
+                    rem_mins = max(1, (rem_sec + 59) // 60)
+                    bot.send_message(
+                        message.chat.id,
+                        f"⏳ **منطقه جنگی ناامن است!**\n"
+                        f"به کشور شما به تازگی حمله شده و تا **{rem_mins} دقیقه** دیگر امکان بازسازی و ترمیم جمعیت وجود ندارد.",
+                        parse_mode="Markdown",
+                        reply_markup=get_main_menu()
+                    )
+                    return
+
                 current_pop = c_info.get("pop", 0)
                 missing_pop = max(0, INITIAL_POPULATION - current_pop)
                 max_batches_by_pop = (missing_pop + REBUILD_POP_GAIN - 1) // REBUILD_POP_GAIN if missing_pop > 0 else 0
@@ -2090,6 +2259,19 @@ def handle_text_messages(message):
     elif text == "🏥 بازسازی کشور":
         c_name = user_data["country"]
         c_info = db["countries"][c_name]
+        elapsed_since_attack = time.time() - c_info.get("last_attacked_ts", 0)
+        if elapsed_since_attack < REBUILD_ATTACK_COOLDOWN:
+            rem_sec = int(REBUILD_ATTACK_COOLDOWN - elapsed_since_attack)
+            rem_mins = max(1, (rem_sec + 59) // 60)
+            bot.send_message(
+                message.chat.id,
+                f"⏳ **مرکز بازسازی موقتاً غیرفعال است!**\n"
+                f"به کشور **{c_name}** حمله شده است؛ به دلیل وضعیت جنگی، تا **{rem_mins} دقیقه** دیگر امکان ترمیم و بازسازی وجود ندارد.",
+                parse_mode="Markdown",
+                reply_markup=get_main_menu()
+            )
+            return
+
         current_pop = c_info.get("pop", 0)
         missing_pop = max(0, INITIAL_POPULATION - current_pop)
 
@@ -2118,6 +2300,48 @@ def handle_text_messages(message):
             f"🔢 چند مرحله بازسازی انجام شود؟ (عدد وارد کنید):",
             parse_mode="Markdown",
             reply_markup=get_back_menu()
+        )
+
+    elif text == "🏛 دولت و اقتصاد":
+        c_name = user_data["country"]
+        buildings = user_data.setdefault("buildings", {k: 0 for k in STATE_BUILDINGS})
+        hourly = calc_hourly_income(user_data)
+        pending_coins, elapsed_hrs = calc_pending_state_income(user_data)
+
+        markup = types.InlineKeyboardMarkup(row_width=1)
+        if hourly > 0:
+            markup.add(types.InlineKeyboardButton(
+                f"💰 برداشت درآمد انباشته ({format_num(pending_coins)} کوین)",
+                callback_data="collect_state_income"
+            ))
+
+        lines = [
+            f"🏛 **وزارت اقتصاد و زیرساخت‌های دولتی ({c_name})**",
+            "➖➖➖➖➖➖➖➖➖➖",
+            f"💵 درآمد کل دولت: **{format_num(hourly)} کوین در ساعت**",
+            f"🏦 درآمد جمع‌شده فعلی: **{format_num(pending_coins)} کوین** ({elapsed_hrs:.1f} از حداکثر {MAX_INCOME_ACCUMULATE_HOURS} ساعت)",
+            f"💳 موجودی خزانه شما: **{format_num(user_data['coins'])} کوین**\n",
+            "🏗️ **زیرساخت‌های قابل ساخت و ارتقا:**"
+        ]
+
+        for b_key, b_info in STATE_BUILDINGS.items():
+            lvl = buildings.get(b_key, 0)
+            lines.append(
+                f"{b_info['name']} [سطح {lvl}/{b_info['max_level']}]\n"
+                f"   💵 هزینه ساخت: {format_num(b_info['cost'])} کوین | 📈 درآمد: +{format_num(b_info['hourly_income'])} کوین/ساعت"
+            )
+            if lvl < b_info["max_level"]:
+                markup.add(types.InlineKeyboardButton(
+                    f"➕ ساخت {b_info['name']} ({format_num(b_info['cost'])} کوین)",
+                    callback_data=f"build_st:{b_key}"
+                ))
+
+        markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
+        bot.send_message(
+            message.chat.id,
+            "\n".join(lines),
+            parse_mode="Markdown",
+            reply_markup=markup
         )
 
     elif text == "🤝 اتحادها":
@@ -2217,6 +2441,7 @@ def handle_text_messages(message):
 
         check_and_reset_daily_coin_loot(user_data)
         loot_used = user_data["daily_coin_loot"]["count"]
+        hourly_income = calc_hourly_income(user_data)
 
         profile_msg = (
             f"👤 **پرونده فرماندهی**\n"
@@ -2226,6 +2451,7 @@ def handle_text_messages(message):
             f"🏴 کشور تحت کنترل: **{c_text}**\n"
             f"🛡️ اتحاد: **{ally_text}**\n"
             f"💰 موجودی خزانه: **{format_num(user_data['coins'])}** کوین\n"
+            f"🏛 درآمد ساعتی دولت: **{format_num(hourly_income)}** کوین/ساعت\n"
             f"⚔️ غنیمت سکه امروز: **{loot_used}/{DAILY_LOOT_COIN_LIMIT}** بار\n"
             f"☠️ کشورهای فتح/نابود شده: **{user_data['kills']}**\n"
             f"💥 کل تلفات واردشده به دشمنان: **{format_num(user_data['total_damage'])}** نفر\n"
