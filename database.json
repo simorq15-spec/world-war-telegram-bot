@@ -228,10 +228,10 @@
       "custom_id": "USR-1006",
       "name": "Ismaeil Zamani",
       "username": "@SIZ212",
-      "country": null,
-      "coins": 1497,
+      "country": "👑 امپراتوری عثمانی",
+      "coins": 377,
       "inventory": {
-        "w1": 0,
+        "w1": 1,
         "w2": 0,
         "w3": 0,
         "w4": 0,
@@ -276,12 +276,12 @@
       },
       "alliance_id": "ALL-2",
       "buildings": {
-        "b1": 0,
+        "b1": 1,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005165.7676017,
+      "last_income_ts": 1797015916.8020713,
       "sanctions": {}
     },
     "6887063710": {
@@ -3282,7 +3282,7 @@
       "last_attacked_ts": 0
     },
     "👑 امپراتوری عثمانی": {
-      "owner": null,
+      "owner": "7128433524",
       "pop": 4000000,
       "destroyed": false,
       "last_attacked_ts": 0
