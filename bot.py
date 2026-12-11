@@ -93,7 +93,7 @@ INITIAL_POPULATION = 4000000      # جمعیت اولیه هر کشور: ۴ می
 INITIAL_COINS = 1000              # موجودی اولیه بازیکن: ۱۰۰۰ کوین
 DAILY_REWARD_COINS = 90           # پاداش روزانه (کمی کمتر از ارزان‌ترین سلاح ۱۲۰ کوینی)
 STATEMENT_REWARD_COINS = 25       # پاداش صدور بیانیه (بسیار کمتر از قیمت سلاح‌ها)
-STATEMENT_COOLDOWN = 300          # فاصله زمانی مجاز بین بیانیه‌ها (۵ دقیقه = ۳۰۰ ثانیه)
+DAILY_LOOT_COIN_LIMIT = 30        # حداکثر دفعات دریافت غنیمت سکه روزانه از حملات
 DAILY_COIN_TRANSFER_LIMIT = 5000  # سقف انتقال سکه در روز
 
 # ==============================================================================
@@ -230,7 +230,10 @@ def ensure_user(tg_user):
                 "kills": 0,
                 "total_damage": 0,
                 "last_daily": "",
-                "last_statement_ts": 0,
+                "daily_coin_loot": {
+                    "date": get_today_str(),
+                    "count": 0
+                },
                 "banned_until": None,  # None = آزاد، 0 یا -1 = بن دائمی، timestamp = بن موقت تا آن زمان
                 "ban_reason": "",
                 "daily_transfers": {
@@ -244,6 +247,8 @@ def ensure_user(tg_user):
         if "banned_until" not in db["users"][uid]:
             db["users"][uid]["banned_until"] = None
             db["users"][uid]["ban_reason"] = ""
+        if "daily_coin_loot" not in db["users"][uid]:
+            db["users"][uid]["daily_coin_loot"] = {"date": get_today_str(), "count": 0}
         return db["users"][uid], False
 
 def is_user_banned(user_data):
@@ -293,6 +298,16 @@ def check_and_reset_daily_transfers(user_data):
             "date": today,
             "coins": 0,
             "weapons": {w_key: 0 for w_key in WEAPONS}
+        }
+
+def check_and_reset_daily_coin_loot(user_data):
+    """ریست روزانه شمارنده غنیمت سکه از حملات (سقف ۳۰ بار در روز)"""
+    today = get_today_str()
+    loot_info = user_data.get("daily_coin_loot")
+    if not isinstance(loot_info, dict) or loot_info.get("date") != today:
+        user_data["daily_coin_loot"] = {
+            "date": today,
+            "count": 0
         }
 
 def find_user_by_custom_id(custom_id_str):
@@ -1060,8 +1075,17 @@ def handle_text_messages(message):
                 c_info["pop"] -= actual_damage
                 user_data["total_damage"] += actual_damage
 
-                coin_loot = random.randint(40, 150) + (actual_damage // 400)
-                user_data["coins"] += coin_loot
+                # بررسی سقف روزانه دریافت غنیمت سکه (حداکثر ۳۰ بار در روز)
+                check_and_reset_daily_coin_loot(user_data)
+                loot_count_today = user_data["daily_coin_loot"]["count"]
+                if loot_count_today < DAILY_LOOT_COIN_LIMIT:
+                    coin_loot = random.randint(40, 150) + (actual_damage // 400)
+                    user_data["coins"] += coin_loot
+                    user_data["daily_coin_loot"]["count"] = loot_count_today + 1
+                    loot_status_text = f"+{format_num(coin_loot)} ({loot_count_today + 1}/{DAILY_LOOT_COIN_LIMIT} امروز)"
+                else:
+                    coin_loot = 0
+                    loot_status_text = f"0 (سقف {DAILY_LOOT_COIN_LIMIT} بار امروز پر شده است)"
 
                 random_loot_msg = ""
                 if random.random() < 0.30:
@@ -1097,7 +1121,7 @@ def handle_text_messages(message):
                     f"🚀 سلاح: {count}× {w_info['name']}\n"
                     f"💀 تلفات وارد شده: **{format_num(actual_damage)}** نفر\n"
                     f"👥 جمعیت باقی‌مانده هدف: **{format_num(c_info['pop'])}** نفر\n"
-                    f"💰 غنیمت کوین: +{format_num(coin_loot)}"
+                    f"💰 غنیمت کوین: {loot_status_text}"
                     f"{' | ☠️ نابودی کامل کشور!' if c_info['destroyed'] else ''}\n"
                     f"🕒 {datetime.utcnow().strftime('%Y-%m-%d %H:%M')} UTC"
                 )
@@ -1147,7 +1171,7 @@ def handle_text_messages(message):
                 f"🚀 تسلیحات شلیک‌شده: {count} عدد {w_info['name']}\n"
                 f"💀 تلفات دشمن: **{format_num(actual_damage)}** نفر\n"
                 f"👥 جمعیت باقی‌مانده هدف: **{format_num(c_info['pop'])}** نفر\n"
-                f"💰 غنیمت جنگی: **+{format_num(coin_loot)}** کوین"
+                f"💰 غنیمت جنگی: **{loot_status_text}** کوین"
                 f"{random_loot_msg}"
                 f"{destroyed_msg}"
             )
@@ -1160,19 +1184,7 @@ def handle_text_messages(message):
                 return
 
             with db_lock:
-                now_ts = time.time()
-                if now_ts - user_data.get("last_statement_ts", 0) < STATEMENT_COOLDOWN:
-                    rem = int(STATEMENT_COOLDOWN - (now_ts - user_data["last_statement_ts"]))
-                    user_states.pop(tg_id, None)
-                    bot.send_message(
-                        message.chat.id,
-                        f"⏳ برای جلوگیری از اسپم، باید **{rem} ثانیه** دیگر صبر کنید تا بیانیه جدید بدهید.",
-                        parse_mode="Markdown",
-                        reply_markup=get_main_menu()
-                    )
-                    return
-
-                user_data["last_statement_ts"] = now_ts
+                # محدودیت زمانی صدور بیانیه برداشته شده است
                 user_data["coins"] += STATEMENT_REWARD_COINS
                 c_title = user_data["country"] if user_data["country"] else f"فرمانده {user_data['name']}"
 
