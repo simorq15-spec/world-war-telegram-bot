@@ -7,7 +7,7 @@ import random
 import threading
 from datetime import datetime, timezone, timedelta
 import requests
-from flask import Flask
+from flask import Flask, request, abort
 import telebot
 from telebot import types, apihelper
 
@@ -26,16 +26,16 @@ RENDER_EXTERNAL_URL = os.environ.get("RENDER_EXTERNAL_URL", "").strip()
 # منطقه زمانی رسمی ایران: GMT+3:30
 IRAN_TZ = timezone(timedelta(hours=3, minutes=30))
 
-# جلوگیری از گیر افتادن درخواست‌های تلگرام در زمان نوسان شبکه یا ری‌استارت سرور
-apihelper.CONNECT_TIMEOUT = 10
-apihelper.READ_TIMEOUT = 25
-apihelper.RETRY_ON_ERROR = True
+# تنظیم تایم‌اوت استاندارد و کوتاه برای جلوگیری از قفل شدن سوکت‌ها در Render
+apihelper.CONNECT_TIMEOUT = 8
+apihelper.READ_TIMEOUT = 15
 
-bot = telebot.TeleBot(BOT_TOKEN, threaded=True, num_threads=8)
+# استفاده از threaded=False تا هیچ‌گاه با db_lock تداخل و بن‌بست (Deadlock) ایجاد نشود
+bot = telebot.TeleBot(BOT_TOKEN, threaded=False)
 app = Flask(__name__)
 
-# قفل همزمانی برای جلوگیری از تداخل در خواندن و نوشتن دیتابیس
-db_lock = threading.Lock()
+# قفل همزمانی بازگشتی (RLock) برای جلوگیری کامل از بن‌بست در تردهای پس‌زمینه
+db_lock = threading.RLock()
 github_api_lock = threading.Lock()
 user_states = {}  # ذخیره وضعیت فعلی کاربر در مراحل مختلف منوها
 
@@ -310,7 +310,7 @@ def push_db_to_github(force=False):
     return False
 
 def trigger_save(immediate=False):
-    """علامت‌گذاری نیاز به ذخیره یا ارسال فوری بکاپ"""
+    """علامت‌گذاری نیاز به ذخیره در چرخه ۵ دقیقه‌ای یا ارسال فوری توسط ادمین"""
     global save_pending
     save_local_backup()
     save_pending = True
@@ -318,30 +318,28 @@ def trigger_save(immediate=False):
         threading.Thread(target=push_db_to_github, kwargs={"force": True}, daemon=True).start()
 
 def background_sync_worker():
-    """هر ۵ ثانیه در صورت تغییر اطلاعات، بکاپ را به گیت‌هاب می‌فرستد و هر ۴ دقیقه بکاپ دوره‌ای اجباری می‌گیرد"""
-    global save_pending, last_github_push_ts
+    """هر ۵ دقیقه (۳۰۰ ثانیه) یک‌بار در صورت تغییر اطلاعات، بکاپ را به گیت‌هاب ارسال می‌کند"""
+    global save_pending
     while True:
-        time.sleep(5)
-        now_ts = time.time()
-        periodic_due = (now_ts - last_github_push_ts) >= 240
-        if save_pending or periodic_due:
+        time.sleep(300)
+        if save_pending:
             save_pending = False
-            push_db_to_github(force=periodic_due)
+            push_db_to_github(force=False)
 
 def keep_alive_worker():
     """ارسال درخواست دوره‌ای به آدرس وب‌سرور Render تا سرویس در پلن رایگان خاموش نشود"""
     port = int(os.environ.get("PORT", 10000))
-    local_url = f"http://127.0.0.1:{port}/"
-    external_url = RENDER_EXTERNAL_URL.rstrip("/") + "/" if RENDER_EXTERNAL_URL else ""
+    local_url = f"http://127.0.0.1:{port}/health"
+    external_url = RENDER_EXTERNAL_URL.rstrip("/") + "/health" if RENDER_EXTERNAL_URL else ""
     while True:
-        time.sleep(180)  # هر ۳ دقیقه یک‌بار برای جلوگیری از خوابیدن سرویس
+        time.sleep(240)  # هر ۴ دقیقه یک‌بار
         try:
-            requests.get(local_url, timeout=8)
+            requests.get(local_url, timeout=5)
         except Exception:
             pass
         if external_url:
             try:
-                requests.get(external_url, timeout=10)
+                requests.get(external_url, timeout=8)
             except Exception:
                 pass
 
@@ -3430,40 +3428,65 @@ def run_flask():
 # ==============================================================================
 # ۱۱. نقطه شروع اجرای برنامه
 # ==============================================================================
+# ۱۰. وب‌سرور Flask و دریافت فوق‌سریع آپدیت‌های تلگرام (Webhook / Health)
+# ==============================================================================
+WEBHOOK_PATH = f"/webhook/{BOT_TOKEN}"
+
+@app.route("/")
+def health_check():
+    return f"World War Telegram Bot is Running! (Iran Time: {get_iran_time_str()})", 200
+
+@app.route("/health")
+def deep_health_check():
+    return {"status": "ok", "iran_time": get_iran_time_str(), "users_count": len(db.get("users", {}))}, 200
+
+@app.route(WEBHOOK_PATH, methods=["POST"])
+def telegram_webhook():
+    if request.headers.get("content-type") == "application/json":
+        json_string = request.get_data().decode("utf-8")
+        update = telebot.types.Update.de_json(json_string)
+        threading.Thread(target=bot.process_new_updates, args=([update],), daemon=True).start()
+        return "", 200
+    abort(403)
+
+def run_flask():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port, use_reloader=False, threaded=True)
+
+# ==============================================================================
+# ۱۱. نقطه شروع اجرای برنامه
+# ==============================================================================
 if __name__ == "__main__":
     load_db_from_github()
     threading.Thread(target=background_sync_worker, daemon=True).start()
     threading.Thread(target=quarter_hour_business_worker, daemon=True).start()
     threading.Thread(target=keep_alive_worker, daemon=True).start()
-    threading.Thread(target=run_flask, daemon=True).start()
-
-    # تلاش برای ذخیره بکاپ اولیه هنگام راه‌اندازی
-    threading.Thread(target=push_db_to_github, kwargs={"force": True}, daemon=True).start()
 
     print("🚀 ربات بازی جنگ جهانی با موفقیت روشن شد!")
-    try:
-        bot.remove_webhook()
-        time.sleep(1)
-    except Exception:
-        pass
 
-    consecutive_errors = 0
-    while True:
+    # اگر آدرس بیرونی Render تنظیم شده باشد از Webhook استفاده می‌شود (بدون هیچ‌گونه قطعی و تداخل 409)
+    if RENDER_EXTERNAL_URL.startswith("http"):
+        webhook_full_url = RENDER_EXTERNAL_URL.rstrip("/") + WEBHOOK_PATH
         try:
-            bot.infinity_polling(
-                skip_pending=True,
-                timeout=20,
-                long_polling_timeout=15,
-                restart_on_change=False
-            )
-            consecutive_errors = 0
+            bot.remove_webhook()
+            time.sleep(0.5)
+            bot.set_webhook(url=webhook_full_url, drop_pending_updates=True)
+            print(f"🌐 حالت Webhook روی {RENDER_EXTERNAL_URL} فعال شد.")
         except Exception as e:
-            consecutive_errors += 1
-            err_msg = str(e)
-            if "409" in err_msg:
-                print("⚠️ تداخل موقت 409 در تلگرام (در انتظار بسته شدن نمونه قبلی)...")
-                time.sleep(6)
-            else:
-                backoff = min(15, 2 + consecutive_errors)
-                print(f"⚠️ خطا در polling (تلاش {consecutive_errors}): {e} | بازراه‌اندازی پس از {backoff} ثانیه")
-                time.sleep(backoff)
+            print(f"⚠️ خطا در ثبت Webhook: {e}")
+        run_flask()
+    else:
+        # در صورت نبود RENDER_EXTERNAL_URL، اجرای وب‌سرور در پس‌زمینه و Polling پایدار
+        threading.Thread(target=run_flask, daemon=True).start()
+        try:
+            bot.remove_webhook()
+            time.sleep(1)
+        except Exception:
+            pass
+
+        while True:
+            try:
+                bot.polling(none_stop=True, interval=0.5, timeout=15, long_polling_timeout=10)
+            except Exception as e:
+                print(f"⚠️ خطای موقت در polling: {e}")
+                time.sleep(3)
