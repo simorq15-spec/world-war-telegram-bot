@@ -14,7 +14,8 @@
         "w5": 0,
         "w6": 0,
         "w7": 0,
-        "w8": 0
+        "w8": 0,
+        "w10": 1
       },
       "kills": 0,
       "total_damage": 504500,
@@ -1129,7 +1130,9 @@
       "weapon": "w10",
       "weapon_qty": 1,
       "max_uses": 1,
-      "used_by": []
+      "used_by": [
+        "6058245005"
+      ]
     }
   },
   "next_uid": 1005
