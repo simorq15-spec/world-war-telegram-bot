@@ -287,7 +287,7 @@
       "custom_id": "USR-1008",
       "name": "Raef Torang",
       "username": "ندارد",
-      "country": null,
+      "country": "🇦🇪 امارات متحده عربی",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -520,7 +520,7 @@
       "destroyed": false
     },
     "🇦🇪 امارات متحده عربی": {
-      "owner": null,
+      "owner": "7858582389",
       "pop": 4000000,
       "destroyed": false
     },
