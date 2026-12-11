@@ -1311,7 +1311,7 @@
       "custom_id": "USR-1031",
       "name": "P A R H A M",
       "username": "@Parhammmammm",
-      "country": null,
+      "country": "🇵🇸 فلسطین",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -1439,7 +1439,7 @@
       "destroyed": false
     },
     "🇵🇸 فلسطین": {
-      "owner": null,
+      "owner": "6434357191",
       "pop": 4000000,
       "destroyed": false
     },
