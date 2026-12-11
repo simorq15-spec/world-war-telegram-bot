@@ -93,6 +93,8 @@ INITIAL_POPULATION = 4000000      # جمعیت اولیه هر کشور: ۴ می
 INITIAL_COINS = 1000              # موجودی اولیه بازیکن: ۱۰۰۰ کوین
 DAILY_REWARD_COINS = 90           # پاداش روزانه (کمی کمتر از ارزان‌ترین سلاح ۱۲۰ کوینی)
 STATEMENT_REWARD_COINS = 25       # پاداش صدور بیانیه (بسیار کمتر از قیمت سلاح‌ها)
+REBUILD_COST_COINS = 100          # هزینه هر بار بازسازی کشور: ۱۰۰ کوین
+REBUILD_POP_GAIN = 100000         # افزایش جمعیت در هر بار بازسازی: ۱۰۰,۰۰۰ نفر
 DAILY_LOOT_COIN_LIMIT = 30        # حداکثر دفعات دریافت غنیمت سکه روزانه از حملات
 DAILY_COIN_TRANSFER_LIMIT = 5000  # سقف انتقال سکه در روز
 
@@ -325,6 +327,7 @@ def get_main_menu():
         types.KeyboardButton("🌍 کشورگیری"),
         types.KeyboardButton("🗺 کشورهای ثبت‌شده"),
         types.KeyboardButton("⚔️ حمله"),
+        types.KeyboardButton("🏥 بازسازی کشور"),
         types.KeyboardButton("👤 پروفایل کاربر"),
         types.KeyboardButton("🛒 خرید تجهیزات"),
         types.KeyboardButton("📢 صدور بیانیه"),
@@ -1224,6 +1227,76 @@ def handle_text_messages(message):
             )
             return
 
+        elif action == "rebuild_count":
+            if not text.isdigit() or int(text) <= 0:
+                bot.send_message(message.chat.id, "❌ لطفاً یک عدد صحیح و مثبت وارد کنید:", reply_markup=get_back_menu())
+                return
+
+            batches = int(text)
+            with db_lock:
+                c_name = user_data.get("country")
+                if not c_name or c_name not in db["countries"]:
+                    user_states.pop(tg_id, None)
+                    bot.send_message(message.chat.id, "❌ شما کشور فعالی برای بازسازی ندارید!", reply_markup=get_main_menu())
+                    return
+
+                c_info = db["countries"][c_name]
+                current_pop = c_info.get("pop", 0)
+                missing_pop = max(0, INITIAL_POPULATION - current_pop)
+                max_batches_by_pop = (missing_pop + REBUILD_POP_GAIN - 1) // REBUILD_POP_GAIN if missing_pop > 0 else 0
+
+                if max_batches_by_pop <= 0:
+                    user_states.pop(tg_id, None)
+                    bot.send_message(
+                        message.chat.id,
+                        f"✅ جمعیت کشور **{c_name}** هم‌اکنون در حداکثر ظرفیت ({format_num(INITIAL_POPULATION)} نفر) است و نیازی به بازسازی ندارد!",
+                        parse_mode="Markdown",
+                        reply_markup=get_main_menu()
+                    )
+                    return
+
+                if batches > max_batches_by_pop:
+                    bot.send_message(
+                        message.chat.id,
+                        f"❌ برای رسیدن به جمعیت کامل ({format_num(INITIAL_POPULATION)} نفر) حداکثر **{max_batches_by_pop}** بار بازسازی نیاز است! عدد کمتری وارد کنید:",
+                        parse_mode="Markdown",
+                        reply_markup=get_back_menu()
+                    )
+                    return
+
+                total_cost = batches * REBUILD_COST_COINS
+                if user_data["coins"] < total_cost:
+                    bot.send_message(
+                        message.chat.id,
+                        f"❌ موجودی شما کافی نیست!\n"
+                        f"💸 هزینه {batches} بار بازسازی: **{format_num(total_cost)}** کوین\n"
+                        f"💰 موجودی شما: **{format_num(user_data['coins'])}** کوین",
+                        parse_mode="Markdown",
+                        reply_markup=get_back_menu()
+                    )
+                    return
+
+                added_pop = min(missing_pop, batches * REBUILD_POP_GAIN)
+                user_data["coins"] -= total_cost
+                c_info["pop"] = current_pop + added_pop
+                c_info["destroyed"] = False
+                trigger_save()
+
+            user_states.pop(tg_id, None)
+            bot.send_message(
+                message.chat.id,
+                f"🏥 **بازسازی کشور با موفقیت انجام شد!**\n"
+                f"➖➖➖➖➖➖➖➖➖➖\n"
+                f"🏴 کشور: **{c_name}**\n"
+                f"👥 جمعیت بازگشته: **+{format_num(added_pop)}** نفر\n"
+                f"📊 جمعیت جدید کشور: **{format_num(c_info['pop'])}** نفر\n"
+                f"💸 هزینه پرداختی: **{format_num(total_cost)}** کوین\n"
+                f"💰 موجودی باقی‌مانده: **{format_num(user_data['coins'])}** کوین",
+                parse_mode="Markdown",
+                reply_markup=get_main_menu()
+            )
+            return
+
         elif action == "enter_promo":
             code = text.upper()
             with db_lock:
@@ -1489,6 +1562,40 @@ def handle_text_messages(message):
             "🎯 **اتاق جنگ**\nکشورهای دارای مالک را از لیست زیر انتخاب کنید:",
             parse_mode="Markdown",
             reply_markup=markup
+        )
+
+    elif text == "🏥 بازسازی کشور":
+        c_name = user_data.get("country")
+        c_info = db["countries"].get(c_name, {"pop": INITIAL_POPULATION, "destroyed": False})
+        current_pop = c_info.get("pop", 0)
+        missing_pop = max(0, INITIAL_POPULATION - current_pop)
+
+        if missing_pop <= 0:
+            bot.send_message(
+                message.chat.id,
+                f"✅ جمعیت کشور **{c_name}** کامل است ({format_num(current_pop)} نفر) و نیازی به بازسازی ندارد!",
+                parse_mode="Markdown",
+                reply_markup=get_main_menu()
+            )
+            return
+
+        max_batches_by_pop = (missing_pop + REBUILD_POP_GAIN - 1) // REBUILD_POP_GAIN
+        max_batches_by_coins = user_data["coins"] // REBUILD_COST_COINS
+        max_possible = min(max_batches_by_pop, max_batches_by_coins)
+
+        user_states[tg_id] = {"action": "rebuild_count"}
+        bot.send_message(
+            message.chat.id,
+            f"🏥 **بخش بازسازی کشور ({c_name})**\n"
+            f"➖➖➖➖➖➖➖➖➖➖\n"
+            f"👥 جمعیت فعلی: **{format_num(current_pop)}** نفر\n"
+            f"📉 کمبود تا ظرفیت کامل: **{format_num(missing_pop)}** نفر\n"
+            f"⚖️ نرخ بازسازی: هر **{format_num(REBUILD_COST_COINS)} کوین** = **+{format_num(REBUILD_POP_GAIN)} نفر**\n"
+            f"💰 موجودی شما: **{format_num(user_data['coins'])}** کوین\n"
+            f"🔢 حداکثر بار قابل بازسازی الان: **{max_possible}** بار\n\n"
+            f"چند بار بازسازی انجام شود؟ (عدد وارد کنید):",
+            parse_mode="Markdown",
+            reply_markup=get_back_menu()
         )
 
     elif text == "👤 پروفایل کاربر":
