@@ -231,6 +231,8 @@ def ensure_user(tg_user):
                 "total_damage": 0,
                 "last_daily": "",
                 "last_statement_ts": 0,
+                "banned_until": None,  # None = آزاد، 0 یا -1 = بن دائمی، timestamp = بن موقت تا آن زمان
+                "ban_reason": "",
                 "daily_transfers": {
                     "date": get_today_str(),
                     "coins": 0,
@@ -239,7 +241,50 @@ def ensure_user(tg_user):
             }
             trigger_save()
             return db["users"][uid], True
+        if "banned_until" not in db["users"][uid]:
+            db["users"][uid]["banned_until"] = None
+            db["users"][uid]["ban_reason"] = ""
         return db["users"][uid], False
+
+def is_user_banned(user_data):
+    """بررسی وضعیت بن دائمی یا موقت بازیکن و آزادسازی خودکار پس از پایان زمان بن موقت"""
+    banned_until = user_data.get("banned_until")
+    if banned_until is None:
+        return False, None
+    # بن دائمی
+    if banned_until == 0 or banned_until == -1:
+        return True, "دائمی"
+    now_ts = time.time()
+    if now_ts < banned_until:
+        rem_sec = int(banned_until - now_ts)
+        rem_mins = max(1, (rem_sec + 59) // 60)
+        return True, f"{rem_mins} دقیقه باقی‌مانده"
+    # زمان بن موقت به پایان رسیده است
+    user_data["banned_until"] = None
+    user_data["ban_reason"] = ""
+    trigger_save()
+    return False, None
+
+def parse_ban_duration(duration_str):
+    """تبدیل رشته مدت زمان (مثل 10m، 2h، 1d یا perm/permanent) به ثانیه یا None برای دائمی"""
+    s = duration_str.strip().lower()
+    if s in ["perm", "permanent", "forever", "inf", "0", "دایم", "دائمی"]:
+        return None
+    if len(s) >= 2 and s[-1] in ["m", "h", "d"] and s[:-1].isdigit():
+        val = int(s[:-1])
+        if val <= 0:
+            return None
+        unit = s[-1]
+        if unit == "m":
+            return val * 60
+        if unit == "h":
+            return val * 3600
+        if unit == "d":
+            return val * 86400
+    if s.isdigit() and int(s) > 0:
+        # پیش‌فرض عدد خالی: دقیقه
+        return int(s) * 60
+    return "INVALID"
 
 def check_and_reset_daily_transfers(user_data):
     today = get_today_str()
@@ -464,6 +509,117 @@ def admin_announce_promo(message):
         parse_mode="Markdown"
     )
 
+@bot.message_handler(commands=['ban'])
+def admin_ban_user(message):
+    """بن دائمی یا موقت کاربر با شناسه اختصاصی (USR-1002) یا آیدی عددی"""
+    if message.from_user.id != ADMIN_ID:
+        return
+
+    # فرمت‌ها:
+    # /ban USR-1002 perm [دلیل]
+    # /ban USR-1002 30m [دلیل]
+    # /ban USR-1002 2h [دلیل]
+    # /ban USR-1002 1d [دلیل]
+    # /ban USR-1002 [دلیل] -> پیش‌فرض بن دائمی
+    parts = message.text.split(maxsplit=3)
+    if len(parts) < 2:
+        bot.reply_to(
+            message,
+            "⚠️ **فرمت صحیح دستور /ban:**\n"
+            "• بن دائمی:\n`/ban USR-1002 perm دلیل_اختیاری`\n"
+            "• بن موقت (دقیقه `m`، ساعت `h`، روز `d`):\n`/ban USR-1002 30m دلیل_اختیاری`\n"
+            "`/ban USR-1002 2h دلیل_اختیاری`\n"
+            "`/ban USR-1002 1d دلیل_اختیاری`",
+            parse_mode="Markdown"
+        )
+        return
+
+    target_raw = parts[1].strip()
+    target_uid, target_data = find_user_by_custom_id(target_raw)
+    if not target_data and target_raw.isdigit() and target_raw in db["users"]:
+        target_uid = target_raw
+        target_data = db["users"][target_uid]
+
+    if not target_data or not target_uid:
+        bot.reply_to(message, "❌ کاربری با این شناسه یا آیدی عددی یافت نشد.")
+        return
+
+    if int(target_uid) == ADMIN_ID:
+        bot.reply_to(message, "❌ نمی‌توانید حساب ادمین را بن کنید.")
+        return
+
+    duration_arg = parts[2] if len(parts) >= 3 else "perm"
+    parsed_sec = parse_ban_duration(duration_arg)
+
+    if parsed_sec == "INVALID":
+        # اگر آرگومان سوم مدت زمان نبود، آن را به عنوان دلیل بن دائمی در نظر می‌گیریم
+        reason = " ".join(parts[2:]).strip() if len(parts) >= 3 else "تخلف از قوانین بازی"
+        until_ts = 0
+        duration_label = "دائمی"
+    elif parsed_sec is None:
+        reason = parts[3].strip() if len(parts) >= 4 else "تخلف از قوانین بازی"
+        until_ts = 0
+        duration_label = "دائمی"
+    else:
+        reason = parts[3].strip() if len(parts) >= 4 else "تخلف از قوانین بازی"
+        until_ts = time.time() + parsed_sec
+        duration_label = duration_arg.lower()
+
+    with db_lock:
+        target_data["banned_until"] = until_ts
+        target_data["ban_reason"] = reason
+        trigger_save()
+
+    bot.reply_to(
+        message,
+        f"🔨 کاربر **{target_data['name']}** (`{target_data['custom_id']}`) بن شد!\n"
+        f"⏳ مدت بن: **{duration_label}**\n"
+        f"📝 دلیل: {reason}",
+        parse_mode="Markdown"
+    )
+
+    try:
+        bot.send_message(
+            int(target_uid),
+            f"🚫 **حساب شما در بازی مسدود شد!**\n"
+            f"⏳ مدت مسدودیت: **{duration_label}**\n"
+            f"📝 دلیل: {reason}",
+            parse_mode="Markdown"
+        )
+    except Exception:
+        pass
+
+@bot.message_handler(commands=['unban'])
+def admin_unban_user(message):
+    """رفع بن کاربر با شناسه اختصاصی یا آیدی عددی"""
+    if message.from_user.id != ADMIN_ID:
+        return
+    parts = message.text.split(maxsplit=1)
+    if len(parts) < 2:
+        bot.reply_to(message, "⚠️ فرمت صحیح: `/unban USR-1002`", parse_mode="Markdown")
+        return
+
+    target_raw = parts[1].strip()
+    target_uid, target_data = find_user_by_custom_id(target_raw)
+    if not target_data and target_raw.isdigit() and target_raw in db["users"]:
+        target_uid = target_raw
+        target_data = db["users"][target_uid]
+
+    if not target_data:
+        bot.reply_to(message, "❌ کاربر یافت نشد.")
+        return
+
+    with db_lock:
+        target_data["banned_until"] = None
+        target_data["ban_reason"] = ""
+        trigger_save()
+
+    bot.reply_to(
+        message,
+        f"✅ مسدودیت کاربر **{target_data['name']}** (`{target_data['custom_id']}`) برداشته شد.",
+        parse_mode="Markdown"
+    )
+
 # ==============================================================================
 # ۷. صفحه‌بندی انتخاب کشور (برای کشورگیری و انتخاب هدف حمله)
 # ==============================================================================
@@ -475,12 +631,10 @@ def build_country_keyboard(page, mode="claim", exclude_country=None):
             if c_info["owner"] is None and not c_info["destroyed"]:
                 filtered.append(c_name)
         elif mode == "attack":
-            # فقط کشورهای دارای مالک فعال (صاحب کشور) که نابود نشده‌اند و کشور خود فرد نیستند
+            # فقط کشورهای دارای مالک فعال که نابود نشده‌اند و کشور خود فرد نیستند (فقط نام کشور)
             owner_id = c_info.get("owner")
             if owner_id and not c_info.get("destroyed") and c_name != exclude_country:
-                owner_user = db["users"].get(owner_id, {})
-                owner_tag = owner_user.get("custom_id", "فرمانده")
-                filtered.append((c_name, f"👤 {c_name} | {owner_tag} ({c_info['pop'] // 1000}K)"))
+                filtered.append((c_name, c_name))
 
     per_page = 18
     total_pages = max(1, (len(filtered) + per_page - 1) // per_page)
@@ -523,6 +677,11 @@ def build_country_keyboard(page, mode="claim", exclude_country=None):
 def handle_callbacks(call):
     uid = str(call.from_user.id)
     user_data, _ = ensure_user(call.from_user)
+    if call.from_user.id != ADMIN_ID:
+        banned, ban_info = is_user_banned(user_data)
+        if banned:
+            bot.answer_callback_query(call.id, f"🚫 حساب شما مسدود است ({ban_info}).", show_alert=True)
+            return
     data = call.data
 
     if data == "noop":
@@ -810,6 +969,19 @@ def handle_text_messages(message):
     uid = str(tg_id)
     text = (message.text or "").strip()
     user_data, _ = ensure_user(message.from_user)
+
+    if tg_id != ADMIN_ID:
+        banned, ban_info = is_user_banned(user_data)
+        if banned:
+            reason_txt = user_data.get("ban_reason") or "تخلف از قوانین بازی"
+            bot.send_message(
+                message.chat.id,
+                f"🚫 **شما از بازی مسدود شده‌اید!**\n"
+                f"⏳ وضعیت: **{ban_info}**\n"
+                f"📝 دلیل: {reason_txt}",
+                parse_mode="Markdown"
+            )
+            return
 
     if text == "🔙 بازگشت به منوی اصلی":
         user_states.pop(tg_id, None)
@@ -1273,11 +1445,7 @@ def handle_text_messages(message):
             c_info = db["countries"].get(c_name, {})
             owner_uid = c_info.get("owner")
             if owner_uid and not c_info.get("destroyed"):
-                owner_info = db["users"].get(owner_uid, {})
-                owner_name = owner_info.get("name", "فرمانده")
-                owner_cid = owner_info.get("custom_id", "نامشخص")
-                pop_val = format_num(c_info.get("pop", INITIAL_POPULATION))
-                claimed_lines.append(f"🏴 **{c_name}** — 👤 {owner_name} (`{owner_cid}`) | 👥 {pop_val}")
+                claimed_lines.append(f"🏴 {c_name}")
 
         if not claimed_lines:
             bot.send_message(
@@ -1288,8 +1456,8 @@ def handle_text_messages(message):
             )
             return
 
-        header = f"🗺 **کشورهای ثبت‌شده در جهان ({len(claimed_lines)} کشور فعال):**\n➖➖➖➖➖➖➖➖➖➖\n"
-        chunk_size = 35
+        header = f"🗺 **کشورهای ثبت‌شده در جهان ({len(claimed_lines)} کشور):**\n➖➖➖➖➖➖➖➖➖➖\n"
+        chunk_size = 45
         for start_idx in range(0, len(claimed_lines), chunk_size):
             part = "\n".join(claimed_lines[start_idx:start_idx + chunk_size])
             msg_text = (header if start_idx == 0 else "") + part
