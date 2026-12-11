@@ -359,7 +359,7 @@
       "custom_id": "USR-1010",
       "name": "یک بنده خدا",
       "username": "@Abolistamboli",
-      "country": null,
+      "country": "🇰🇵 کره شمالی",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -447,7 +447,7 @@
       "destroyed": false
     },
     "🇰🇵 کره شمالی": {
-      "owner": null,
+      "owner": "9262328931",
       "pop": 4000000,
       "destroyed": false
     },
