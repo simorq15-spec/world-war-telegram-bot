@@ -1499,7 +1499,7 @@
       "custom_id": "USR-1035",
       "name": ".",
       "username": "ندارد",
-      "country": null,
+      "country": "🇾🇪 یمن",
       "coins": 3757,
       "inventory": {
         "w1": 0,
@@ -1753,7 +1753,7 @@
       "destroyed": false
     },
     "🇾🇪 یمن": {
-      "owner": null,
+      "owner": "6781259137",
       "pop": 4000000,
       "destroyed": false
     },
