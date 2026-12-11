@@ -788,7 +788,7 @@
       "custom_id": "USR-1017",
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
-      "country": null,
+      "country": "🇺🇦 اوکراین",
       "coins": 1746,
       "inventory": {
         "w1": 0,
@@ -2423,7 +2423,7 @@
       "destroyed": false
     },
     "🇺🇦 اوکراین": {
-      "owner": null,
+      "owner": "901775085",
       "pop": 4000000,
       "destroyed": false
     },
