@@ -305,6 +305,47 @@
           "w10": 0
         }
       }
+    },
+    "6331064361": {
+      "custom_id": "USR-1009",
+      "name": "M",
+      "username": "ندارد",
+      "country": null,
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "last_statement_ts": 0,
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-11",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0
+        }
+      }
     }
   },
   "countries": {
@@ -1327,5 +1368,5 @@
       ]
     }
   },
-  "next_uid": 1009
+  "next_uid": 1010
 }
