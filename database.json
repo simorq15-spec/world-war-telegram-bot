@@ -1,7 +1,1009 @@
 {
-  "users": {},
-  "countries": {},
+  "users": {
+    "6058245005": {
+      "custom_id": "USR-1001",
+      "name": "Ťàĥà",
+      "username": "@thetaha19",
+      "country": null,
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "last_statement_ts": 0,
+      "daily_transfers": {
+        "date": "2026-12-11",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0
+        }
+      }
+    }
+  },
+  "countries": {
+    "🇮🇷 ایران": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇺🇸 ایالات متحده آمریکا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇷🇺 روسیه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇳 چین": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇧 بریتانیا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇫🇷 فرانسه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇩🇪 آلمان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇯🇵 ژاپن": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇰🇷 کره جنوبی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇰🇵 کره شمالی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇷 ترکیه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇦 عربستان سعودی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇦🇪 امارات متحده عربی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇮🇶 عراق": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇾 سوریه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇱🇧 لبنان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇯🇴 اردن": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇵🇸 فلسطین": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇮🇱 اسرائیل": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇪🇬 مصر": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇶🇦 قطر": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇰🇼 کویت": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇭 بحرین": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇴🇲 عمان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇾🇪 یمن": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇦🇫 افغانستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇵🇰 پاکستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇮🇳 هند": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇩 بنگلادش": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇱🇰 سری‌لانکا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇳🇵 نپال": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇹 بوتان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇻 مالدیو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇲 میانمار": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇭 تایلند": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇻🇳 ویتنام": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇱🇦 لائوس": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇰🇭 کامبوج": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇾 مالزی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇬 سنگاپور": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇮🇩 اندونزی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇵🇭 فیلیپین": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇳 برونئی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇱 تیمور شرقی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇳 مغولستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇰🇿 قزاقستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇺🇿 ازبکستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇲 ترکمنستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇯 تاجیکستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇰🇬 قرقیزستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇦🇿 آذربایجان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇦🇲 ارمنستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇪 گرجستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇺🇦 اوکراین": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇾 بلاروس": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇵🇱 لهستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇷🇴 رومانی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇳🇱 هلند": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇪 بلژیک": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇿 جمهوری چک": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇷 یونان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇵🇹 پرتغال": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇪 سوئد": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇭🇺 مجارستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇦🇹 اتریش": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇭 سوئیس": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇬 بلغارستان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇩🇰 دانمارک": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇫🇮 فنلاند": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇰 اسلواکی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇳🇴 نروژ": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇮🇪 ایرلند": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇭🇷 کرواسی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇩 مولداوی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇦 بوسنی و هرزگوین": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇦🇱 آلبانی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇱🇹 لیتوانی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇰 مقدونیه شمالی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇮 اسلوونی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇱🇻 لتونی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇪🇪 استونی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇪 مونته‌نگرو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇱🇺 لوکزامبورگ": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇹 مالت": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇮🇸 ایسلند": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇦🇩 آندورا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇨 موناکو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇱🇮 لیختن‌شتاین": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇲 سن‌مارینو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇻🇦 واتیکان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇮🇹 ایتالیا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇪🇸 اسپانیا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇦 کانادا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇽 مکزیک": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇷 برزیل": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇦🇷 آرژانتین": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇴 کلمبیا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇱 شیلی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇵🇪 پرو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇻🇪 ونزوئلا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇪🇨 اکوادور": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇴 بولیوی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇵🇾 پاراگوئه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇺🇾 اروگوئه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇾 گویان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇷 سورینام": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇺 کوبا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇭🇹 هائیتی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇩🇴 جمهوری دومینیکن": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇯🇲 جامائیکا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇹 ترینیداد و توباگو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇸 باهاما": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇧 باربادوس": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇱🇨 سنت لوسیا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇩 گرنادا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇻🇨 سنت وینسنت": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇦🇬 آنتیگوا و باربودا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇩🇲 دومینیکا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇰🇳 سنت کیتس و نویس": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇹 گواتمالا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇭🇳 هندوراس": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇻 السالوادور": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇳🇮 نیکاراگوئه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇷 کاستاریکا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇵🇦 پاناما": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇿 بلیز": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇳🇬 نیجریه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇪🇹 اتیوپی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇩 جمهوری دموکراتیک کنگو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇿 تانزانیا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇿🇦 آفریقای جنوبی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇰🇪 کنیا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇺🇬 اوگاندا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇩 سودان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇩🇿 الجزایر": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇦 مراکش": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇦🇴 آنگولا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇭 غنا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇿 موزامبیک": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇬 ماداگاسکار": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇮 ساحل عاج": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇲 کامرون": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇳🇪 نیجر": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇱 مالی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇫 بورکینافاسو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇼 مالاوی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇿🇲 زامبیا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇳 سنگال": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇩 چاد": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇴 سومالی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇿🇼 زیمبابوه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇳 گینه": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇷🇼 رواندا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇯 بنین": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇮 بوروندی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇳 تونس": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇸 سودان جنوبی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇬 توگو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇱 سیرالئون": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇱🇾 لیبی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇬 جمهوری کنگو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇱🇷 لیبریا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇫 آفریقای مرکزی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇷 موریتانی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇪🇷 اریتره": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇳🇦 نامیبیا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇲 گامبیا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇧🇼 بوتسوانا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇦 گابن": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇱🇸 لسوتو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇼 گینه بیسائو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇬🇶 گینه استوایی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇺 موریس": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇿 اسواتینی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇩🇯 جیبوتی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇰🇲 کومور": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇨🇻 کیپ ورد": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇹 سائوتومه و پرنسیپ": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇨 سیشل": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇦🇺 استرالیا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇳🇿 نیوزیلند": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇵🇬 پاپوآ گینه نو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇫🇯 فیجی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇸🇧 جزایر سلیمان": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇻🇺 وانواتو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇼🇸 ساموآ": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇰🇮 کیریباتی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇴 تونگا": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇫🇲 میکرونزی": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇵🇼 پالائو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇲🇭 جزایر مارشال": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇹🇻 تووالو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    },
+    "🇳🇷 نائورو": {
+      "owner": null,
+      "pop": 4000000,
+      "destroyed": false
+    }
+  },
   "war_logs": [],
   "promo_codes": {},
-  "next_uid": 1001
+  "next_uid": 1002
 }
