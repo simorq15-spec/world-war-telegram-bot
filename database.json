@@ -867,7 +867,7 @@
       "custom_id": "USR-1021",
       "name": "Lol",
       "username": "@One_5556",
-      "country": null,
+      "country": "🇹🇷 ترکیه",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -960,7 +960,7 @@
       "destroyed": false
     },
     "🇹🇷 ترکیه": {
-      "owner": null,
+      "owner": "6676736574",
       "pop": 4000000,
       "destroyed": false
     },
