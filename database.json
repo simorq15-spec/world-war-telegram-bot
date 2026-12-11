@@ -824,11 +824,11 @@
       "name": "الو",
       "username": "ندارد",
       "country": "🇦🇷 آرژانتین",
-      "coins": 300,
+      "coins": 1050,
       "inventory": {
         "w1": 0,
         "w2": 0,
-        "w3": 1,
+        "w3": 0,
         "w4": 0,
         "w5": 0,
         "w6": 0,
@@ -1087,7 +1087,7 @@
       "custom_id": "USR-1026",
       "name": "Hesam",
       "username": "ندارد",
-      "country": "🇵🇰 پاکستان",
+      "country": null,
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -1348,7 +1348,7 @@
       "destroyed": false
     },
     "🇵🇰 پاکستان": {
-      "owner": "8856081070",
+      "owner": null,
       "pop": 4000000,
       "destroyed": false
     },
