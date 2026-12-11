@@ -287,7 +287,11 @@
         }
       },
       "banned_until": null,
-      "ban_reason": ""
+      "ban_reason": "",
+      "daily_coin_loot": {
+        "date": "2026-12-11",
+        "count": 0
+      }
     },
     "7858582389": {
       "custom_id": "USR-1008",
@@ -1132,7 +1136,7 @@
       "name": "ℵ",
       "username": "@XAMR01",
       "country": "🇧🇷 برزیل",
-      "coins": 1000,
+      "coins": 1090,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -1147,7 +1151,7 @@
       },
       "kills": 0,
       "total_damage": 0,
-      "last_daily": "",
+      "last_daily": "2026-12-11",
       "daily_coin_loot": {
         "date": "2026-12-11",
         "count": 0
