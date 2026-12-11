@@ -471,7 +471,7 @@
       "custom_id": "USR-1012",
       "name": "IP",
       "username": "@IP_amirrrr",
-      "country": null,
+      "country": "🇸🇾 سوریه",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -936,7 +936,7 @@
       "destroyed": false
     },
     "🇸🇾 سوریه": {
-      "owner": null,
+      "owner": "496263040",
       "pop": 4000000,
       "destroyed": false
     },
