@@ -547,7 +547,14 @@
           "w10": 0
         }
       },
-      "alliance_id": null
+      "alliance_id": "ALL-1",
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797005262.7580602
     },
     "8633215671": {
       "custom_id": "USR-1013",
@@ -879,7 +886,7 @@
       "custom_id": "USR-1020",
       "name": "الو",
       "username": "ندارد",
-      "country": null,
+      "country": "🇰🇮 کیریباتی",
       "coins": 3142,
       "inventory": {
         "w1": 0,
@@ -1685,6 +1692,58 @@
           "w8": 0,
           "w9": 0,
           "w10": 1
+        }
+      }
+    },
+    "9205491428": {
+      "custom_id": "USR-1038",
+      "name": "Me Mahan",
+      "username": "@Mahanramok",
+      "country": null,
+      "alliance_id": null,
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797005262.9213953,
+      "daily_coin_loot": {
+        "date": "2026-12-11",
+        "count": 0
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-11",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0
         }
       }
     }
@@ -2621,7 +2680,7 @@
       "destroyed": false
     },
     "🇰🇮 کیریباتی": {
-      "owner": null,
+      "owner": "8710391238",
       "pop": 4000000,
       "destroyed": false
     },
@@ -2762,16 +2821,16 @@
       "name": "قدرت های منطقه",
       "leader": "901775085",
       "members": [
-        "901775085"
+        "901775085",
+        "496263040"
       ],
       "invites": [
-        "1055575205",
-        "496263040"
+        "1055575205"
       ],
       "treasury": 0
     }
   },
   "un_resolutions": [],
-  "next_uid": 1038,
+  "next_uid": 1039,
   "next_ally_id": 2
 }
