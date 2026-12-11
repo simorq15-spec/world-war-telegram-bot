@@ -69,23 +69,16 @@ ALL_COUNTRIES = [
     "🇻🇨 سنت وینسنت", "🇦🇬 آنتیگوا و باربودا", "🇩🇲 دومینیکا", "🇰🇳 سنت کیتس و نویس", "🇬🇹 گواتمالا",
     "🇭🇳 هندوراس", "🇸🇻 السالوادور", "🇳🇮 نیکاراگوئه", "🇨🇷 کاستاریکا", "🇵🇦 پاناما",
     "🇧🇿 بلیز", "🇳🇬 نیجریه", "🇪🇹 اتیوپی", "🇨🇩 جمهوری دموکراتیک کنگو", "🇹🇿 تانزانیا",
-    "🇿🇦 آفریقای جنوبی", "🇰🇪 کنیا", "🇺🇬 اوگاندا", "🇸🇩 سودان", "🇩🇿 الجزایر",
-    "🇲🇦 مراکش", "🇦🇴 آنگولا", "🇬🇭 غنا", "🇲🇿 موزامبیک", "🇲🇬 ماداگاسکار",
-    "🇨🇮 ساحل عاج", "🇨🇲 کامرون", "🇳🇪 نیجر", "🇲🇱 مالی", "🇧🇫 بورکینافاسو",
-    "🇲🇼 مالاوی", "🇿🇲 زامبیا", "🇸🇳 سنگال", "🇹🇩 چاد", "🇸🇴 سومالی",
-    "🇿🇼 زیمبابوه", "🇬🇳 گینه", "🇷🇼 رواندا", "🇧🇯 بنین", "🇧🇮 بوروندی",
-    "🇹🇳 تونس", "🇸🇸 سودان جنوبی", "🇹🇬 توگو", "🇸🇱 سیرالئون", "🇱🇾 لیبی",
-    "🇨🇬 جمهوری کنگو", "🇱🇷 لیبریا", "🇨🇫 آفریقای مرکزی", "🇲🇷 موریتانی", "🇪🇷 اریتره",
-    "🇳🇦 نامیبیا", "🇬🇲 گامبیا", "🇧🇼 بوتسوانا", "🇬🇦 گابن", "🇱🇸 لسوتو",
-    "🇬🇼 گینه بیسائو", "🇬🇶 گینه استوایی", "🇲🇺 موریس", "🇸🇿 اسواتینی", "🇩🇯 جیبوتی",
-    "🇰🇲 کومور", "🇨🇻 کیپ ورد", "🇸🇹 سائوتومه و پرنسیپ", "🇸🇨 سیشل", "🇦🇺 استرالیا",
-    "🇳🇿 نیوزیلند", "🇵🇬 پاپوآ گینه نو", "🇫🇯 فیجی", "🇸🇧 جزایر سلیمان", "🇻🇺 وانواتو",
-    "🇼🇸 ساموآ", "🇰🇮 کیریباتی", "🇹🇴 تونگا", "🇫🇲 میکرونزی", "🇵🇼 پالائو",
-    "🇲🇭 جزایر مارشال", "🇹🇻 تووالو", "🇳🇷 نائورو"
+    "🇲🇭 جزایر مارشال", "🇹🇻 تووالو", "🇳🇷 نائورو",
+    # حکومت‌های تاریخی و باستانی جهان (حکومت‌های قدیمی)
+    "🏛️ امپراتوری هخامنشی", "🏺 امپراتوری ساسانی", "⚔️ خلافت راشدین و اموی", "🕌 خلافت عباسی",
+    "👑 امپراتوری عثمانی", "🦅 امپراتوری روم", "🏛️ یونان باستان و اسپارت", "🐎 امپراتوری مغول",
+    "🔺 مصر باستان و فراعنه", "📜 تمدن بابل و سومر", "🐉 سلسله تانگ و هان چین", "☀️ امپراتوری اینکا",
+    "🗿 تمدن مایا و آزتک", "🛡️ امپراتوری بیزانس", "🏰 امپراتوری تیموری", "🕌 امپراتوری صفویه"
 ]
 
 # ==============================================================================
-# ۳. مشخصات زرادخانه و سلاح‌ها (از ضعیف‌ترین تا قوی‌ترین)
+# ۳. مشخصات زرادخانه و سلاح‌ها (از ضعیف‌ترین تا قوی‌ترین + موشک‌های ایرانی)
 # ==============================================================================
 WEAPONS = {
     "w1": {"name": "💣 خمپاره ۶۰ میلی‌متری M224", "price": 120, "damage": 650, "daily_limit": 25},
@@ -98,6 +91,13 @@ WEAPONS = {
     "w8": {"name": "🚢 زیردریایی هسته‌ای کلاس اوهایو", "price": 6200, "damage": 39500, "daily_limit": 2},
     "w9": {"name": "⚡ جنگ‌افزار لیزری مداری و هایپرسونیک", "price": 7200, "damage": 45000, "daily_limit": 2},
     "w10": {"name": "☢️ کلاهک هیدروشیمی فوق‌سنگین TSAR-X", "price": 8500, "damage": 54000, "daily_limit": 1},
+    # موشک‌های ایرانی
+    "ir1": {"name": "🇮🇷🚀 موشک بالستیک فاتح-۱۱۰ / ذوالفقار", "price": 1950, "damage": 12200, "daily_limit": 8},
+    "ir2": {"name": "🇮🇷🚀 موشک بالستیک قدر و عماد", "price": 3600, "damage": 23500, "daily_limit": 5},
+    "ir3": {"name": "🇮🇷🚀 موشک بالستیک نقطه‌زن حاج‌قاسم", "price": 5100, "damage": 33000, "daily_limit": 3},
+    "ir4": {"name": "🇮🇷🚀 موشک بالستیک سجیل دو‌مرحله‌ای", "price": 6600, "damage": 42000, "daily_limit": 2},
+    "ir5": {"name": "🇮🇷⚡ موشک هایپرسونیک فتاح", "price": 7900, "damage": 51000, "daily_limit": 2},
+    "ir6": {"name": "🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)", "price": 9200, "damage": 59500, "daily_limit": 1},
 }
 
 INITIAL_POPULATION = 4000000      # جمعیت اولیه هر کشور: ۴ میلیون نفر
@@ -500,8 +500,8 @@ def admin_new_code(message):
             "⚠️ **فرمت صحیح دستور:**\n"
             "• کد سکه‌ای:\n`/newcode نام_کد مقدار_کوین سقف_نفرات`\n"
             "• کد سکه و سلاح:\n`/newcode نام_کد مقدار_کوین سقف_نفرات کد_سلاح تعداد_سلاح`\n\n"
-            "مثال:\n`/newcode WARPACK 1000 30 w4 2`\n\n"
-            f"📌 **کد سلاح‌ها:**\n{weapons_help}",
+            "مثال:\n`/newcode WARPACK 1000 30 ir5 2`\n\n"
+            f"📌 **کد سلاح‌ها و موشک‌های ایرانی:**\n{weapons_help}",
             parse_mode="Markdown"
         )
         return
@@ -523,7 +523,7 @@ def admin_new_code(message):
         if w_candidate not in WEAPONS:
             bot.reply_to(
                 message,
-                f"❌ کد سلاح `{parts[4]}` معتبر نیست! از کدهای `w1` تا `w10` استفاده کنید.",
+                f"❌ کد سلاح `{parts[4]}` معتبر نیست! از کدهای موجود مثل `w1` تا `w10` یا `ir1` تا `ir6` استفاده کنید.",
                 parse_mode="Markdown"
             )
             return
@@ -720,6 +720,79 @@ def admin_unban_user(message):
         f"✅ مسدودیت کاربر **{target_data['name']}** (`{target_data['custom_id']}`) برداشته شد.",
         parse_mode="Markdown"
     )
+
+@bot.message_handler(commands=['givem'])
+def admin_give_missile(message):
+    """دستور ادمین برای دادن تعداد مشخصی موشک یا سلاح به یک کاربر"""
+    if message.from_user.id != ADMIN_ID:
+        return
+
+    parts = message.text.split()
+    if len(parts) != 4:
+        weapons_list = "\n".join([f"`{k}` ⬅️ {v['name']}" for k, v in WEAPONS.items()])
+        bot.reply_to(
+            message,
+            "⚠️ **فرمت صحیح دستور /givem:**\n"
+            "`/givem شناسه_کاربر کد_موشک_یا_سلاح تعداد`\n\n"
+            "**مثال:**\n"
+            "`/givem USR-1002 ir5 3`\n"
+            "`/givem USR-1002 ir6 2`\n\n"
+            f"📌 **لیست کد موشک‌ها و سلاح‌ها:**\n{weapons_list}",
+            parse_mode="Markdown"
+        )
+        return
+
+    target_raw = parts[1].strip()
+    w_key = parts[2].strip().lower()
+    try:
+        qty = int(parts[3].strip())
+        if qty <= 0:
+            raise ValueError()
+    except ValueError:
+        bot.reply_to(message, "❌ تعداد موشک باید عدد صحیح و بزرگ‌تر از صفر باشد.")
+        return
+
+    if w_key not in WEAPONS:
+        bot.reply_to(
+            message,
+            f"❌ کد موشک/سلاح `{parts[2]}` نامعتبر است! (مثال موشک ایرانی: `ir1` تا `ir6`)",
+            parse_mode="Markdown"
+        )
+        return
+
+    target_uid, target_data = find_user_by_custom_id(target_raw)
+    if not target_data and target_raw.isdigit() and target_raw in db["users"]:
+        target_uid = target_raw
+        target_data = db["users"][target_uid]
+
+    if not target_data or not target_uid:
+        bot.reply_to(message, "❌ کاربری با این شناسه (`USR-...`) یا آیدی عددی یافت نشد.", parse_mode="Markdown")
+        return
+
+    w_info = WEAPONS[w_key]
+    with db_lock:
+        inv = target_data.setdefault("inventory", {k: 0 for k in WEAPONS})
+        inv[w_key] = inv.get(w_key, 0) + qty
+        new_total = inv[w_key]
+        trigger_save()
+
+    bot.reply_to(
+        message,
+        f"✅ **{qty} عدد {w_info['name']}** (`{w_key}`) به **{target_data['name']}** (`{target_data['custom_id']}`) داده شد!\n"
+        f"📦 موجودی فعلی این سلاح نزد کاربر: **{new_total}** عدد",
+        parse_mode="Markdown"
+    )
+
+    try:
+        bot.send_message(
+            int(target_uid),
+            f"🚀 **محموله ویژه از طرف فرماندهی کل!**\n"
+            f"تعداد **{qty} عدد {w_info['name']}** به زرادخانه شما اضافه شد.\n"
+            f"📦 موجودی فعلی شما از این سلاح: **{new_total}** عدد",
+            parse_mode="Markdown"
+        )
+    except Exception:
+        pass
 
 @bot.message_handler(commands=['message', 'msg'])
 def admin_command_message(message):
@@ -1559,7 +1632,7 @@ def handle_text_messages(message):
 
                 random_loot_msg = ""
                 if random.random() < 0.30:
-                    rand_w_key = random.choice(["w1", "w2", "w3", "w4", "w5"])
+                    rand_w_key = random.choice(["w1", "w2", "w3", "w4", "w5", "ir1", "ir2"])
                     rand_qty = random.randint(1, 3)
                     user_data["inventory"][rand_w_key] = user_data["inventory"].get(rand_w_key, 0) + rand_qty
                     random_loot_msg = f"\n🎁 **غنیمت ویژه نبرد:** {rand_qty} عدد {WEAPONS[rand_w_key]['name']} به دست آوردید!"
