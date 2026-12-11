@@ -194,7 +194,7 @@
       "name": "Ismaeil Zamani",
       "username": "@SIZ212",
       "country": "🇬🇧 بریتانیا",
-      "coins": 505,
+      "coins": 100505,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -228,7 +228,11 @@
         }
       },
       "banned_until": null,
-      "ban_reason": ""
+      "ban_reason": "",
+      "daily_coin_loot": {
+        "date": "2026-12-11",
+        "count": 0
+      }
     },
     "6887063710": {
       "custom_id": "USR-1007",
@@ -1349,7 +1353,8 @@
       "coins": 100000,
       "max_uses": 10,
       "used_by": [
-        "6058245005"
+        "6058245005",
+        "7128433524"
       ]
     },
     "TSAR_X": {
