@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import time
 import base64
@@ -479,6 +480,35 @@ def send_country_required_msg(chat_id):
 
 def format_num(n):
     return f"{int(n):,}"
+
+LINK_PATTERN = re.compile(
+    r"(https?://|http?://|www\.|t\.me/|telegram\.me/|telegram\.dog/|[a-zA-Z0-9.-]+\.(?:ir|com|net|org|io|me|gg|tv|co|xyz|info|biz|online|site|app|link|pro|ru)(?:/|\b|$))",
+    re.IGNORECASE
+)
+
+def contains_link(message, text_content=""):
+    """بررسی وجود لینک در متن، کپشن یا entities پیام تلگرام"""
+    if text_content and LINK_PATTERN.search(text_content):
+        return True
+    entities = []
+    if getattr(message, "entities", None):
+        entities.extend(message.entities)
+    if getattr(message, "caption_entities", None):
+        entities.extend(message.caption_entities)
+    for ent in entities:
+        if ent.type in ("url", "text_link"):
+            return True
+    return False
+
+def send_no_link_warning(chat_id, reply_markup=None):
+    """ارسال پیام هشدار یکپارچه هنگام تلاش کاربر برای ارسال لینک"""
+    bot.send_message(
+        chat_id,
+        "🚫 **ارسال هرگونه لینک در ربات ممنوع است!**\n"
+        "لطفاً پیام خود را بدون لینک و آدرس اینترنتی ارسال کنید.",
+        parse_mode="Markdown",
+        reply_markup=reply_markup or get_back_menu()
+    )
 
 def cleanup_expired_sanctions(user_data):
     """حذف خودکار تحریم‌های منقضی‌شده برای یک بازیکن"""
@@ -1865,6 +1895,11 @@ def handle_text_messages(message):
     uid = str(tg_id)
     text = (message.text or message.caption or "").strip()
     user_data, _ = ensure_user(message.from_user)
+
+    if tg_id != ADMIN_ID and contains_link(message, text):
+        in_state = tg_id in user_states
+        send_no_link_warning(message.chat.id, get_back_menu() if in_state else get_main_menu())
+        return
 
     if tg_id != ADMIN_ID:
         banned, ban_info = is_user_banned(user_data)
