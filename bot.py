@@ -101,22 +101,23 @@ db = {
     "users": {},        # اطلاعات بازیکنان: {str(user_id): {...}}
     "countries": {},    # وضعیت کشورها: {"🇮🇷 ایران": {"owner": user_id, "pop": 4000000, "destroyed": False}}
     "war_logs": [],     # تاریخچه جنگ‌ها
-    "promo_codes": {},  # کدهای جایزه: {"NORUZ": {"coins": 500, "max_uses": 50, "used_by": []}}
+    "promo_codes": {},  # کدهای جایزه: {"NORUZ": {"coins": 500, "weapon": "w1", "weapon_qty": 2, "max_uses": 50, "used_by": []}}
     "next_uid": 1001    # شمارنده شناسه اختصاصی
 }
 
 github_file_sha = None
-save_pending = False
-
-def init_default_countries():
-    """مقداردهی اولیه همه کشورها در صورت عدم وجود در دیتابیس"""
-    for c in ALL_COUNTRIES:
-        if c not in db["countries"]:
-            db["countries"][c] = {
-                "owner": None,
-                "pop": INITIAL_POPULATION,
-                "destroyed": False
-            }
+WEAPONS = {
+    "w1": {"name": "💣 خمپاره ۶۰ میلی‌متری M224", "price": 120, "damage": 650, "daily_limit": 25},
+    "w2": {"name": "💥 بمب خوشه‌ای MK-20 راکای", "price": 320, "damage": 1750, "daily_limit": 18},
+    "w3": {"name": "🚀 موشک تاکتیکی MGM-140 ATACMS", "price": 750, "damage": 4400, "daily_limit": 12},
+    "w4": {"name": "🛩 پهپاد رزمی MQ-9 ریپر", "price": 1350, "damage": 8200, "daily_limit": 10},
+    "w5": {"name": "🛡️ سامانه توپخانه خودکششی PzH 2000", "price": 2100, "damage": 13000, "daily_limit": 7},
+    "w6": {"name": "✈️ بمب‌افکن راهبردی B-2 Spirit", "price": 3200, "damage": 20500, "daily_limit": 5},
+    "w7": {"name": "☄️ موشک بالستیک قاره‌پیما RS-28 سرمات", "price": 4600, "damage": 29500, "daily_limit": 3},
+    "w8": {"name": "🚢 زیردریایی هسته‌ای کلاس اوهایو", "price": 6200, "damage": 39500, "daily_limit": 2},
+    "w9": {"name": "⚡ جنگ‌افزار لیزری مداری و هایپرسونیک", "price": 7200, "damage": 45000, "daily_limit": 2},
+    "w10": {"name": "☢️ کلاهک هیدروشیمی فوق‌سنگین TSAR-X", "price": 8500, "damage": 54000, "daily_limit": 1},
+}
 
 def load_db_from_github():
     """بارگذاری اطلاعات ذخیره شده از فایل database.json در مخزن گیت‌هاب"""
@@ -265,20 +266,20 @@ def get_main_menu():
         types.KeyboardButton("⚔️ حمله"),
         types.KeyboardButton("👤 پروفایل کاربر"),
         types.KeyboardButton("🛒 خرید تجهیزات"),
-        types.KeyboardButton("📢 صدور بیانیه"),
-        types.KeyboardButton("🏆 رتبه‌بندی"),
-        types.KeyboardButton("🎁 پاداش روزانه"),
-        types.KeyboardButton("📰 گزارش جنگ‌ها"),
-        types.KeyboardButton("🎟 کد جایزه"),
-        types.KeyboardButton("🤝 انتقال سکه و سلاح"),
-        types.KeyboardButton("🏳️ خروج از کشور / تسلیم")
-    )
-    return markup
+def requires_country(user_data):
+    """بررسی اینکه آیا بازیکن کشوری را به عنوان حاکم ثبت کرده است یا خیر"""
+    return bool(user_data.get("country"))
 
-def get_back_menu():
-    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    markup.add(types.KeyboardButton("🔙 بازگشت به منوی اصلی"))
-    return markup
+def send_country_required_msg(chat_id):
+    """ارسال پیام هشدار یکپارچه برای بازیکنانی که هنوز کشوری نگرفته‌اند"""
+    bot.send_message(
+        chat_id,
+        "🚫 **دسترسی محدود شده است!**\n"
+        "تا زمانی که کشوری انتخاب نکرده‌اید، امکان استفاده از این بخش را ندارید.\n"
+        "ابتدا از منوی اصلی روی **«🌍 کشورگیری»** بزنید و کشور خود را ثبت کنید.",
+        parse_mode="Markdown",
+        reply_markup=get_main_menu()
+    )
 
 def format_num(n):
     return f"{int(n):,}"
@@ -319,32 +320,76 @@ def admin_new_code(message):
     if message.from_user.id != ADMIN_ID:
         return
     parts = message.text.split()
-    if len(parts) != 4:
+    # پشتیبانی از دو حالت:
+    # 1) /newcode نام_کد مقدار_کوین سقف_نفرات
+    # 2) /newcode نام_کد مقدار_کوین سقف_نفرات کد_سلاح تعداد_سلاح (مثلاً /newcode GIFT1 500 20 w3 2 یا /newcode GIFT1 0 20 w3 2)
+    if len(parts) not in [4, 6]:
+        weapons_help = "\n".join([f"`{k}` = {v['name']}" for k, v in WEAPONS.items()])
         bot.reply_to(
             message,
-            "⚠️ فرمت صحیح دستور:\n`/newcode نام_کد مقدار_کوین سقف_نفرات`\nمثال:\n`/newcode NORUZ 500 50`",
+            "⚠️ **فرمت صحیح دستور:**\n"
+            "• کد سکه‌ای:\n`/newcode نام_کد مقدار_کوین سقف_نفرات`\n"
+            "• کد سکه و سلاح:\n`/newcode نام_کد مقدار_کوین سقف_نفرات کد_سلاح تعداد_سلاح`\n\n"
+            "مثال:\n`/newcode WARPACK 1000 30 w4 2`\n\n"
+            f"📌 **کد سلاح‌ها:**\n{weapons_help}",
             parse_mode="Markdown"
         )
         return
+
     code_name = parts[1].upper()
     try:
         coins = int(parts[2])
         max_uses = int(parts[3])
+        if coins < 0 or max_uses <= 0:
+            raise ValueError()
     except ValueError:
-        bot.reply_to(message, "❌ مقدار کوین و سقف نفرات باید عدد باشند.")
+        bot.reply_to(message, "❌ مقدار کوین (۰ یا بیشتر) و سقف نفرات (بزرگ‌تر از ۰) باید عدد صحیح باشند.")
         return
+
+    weapon_key = None
+    weapon_qty = 0
+    if len(parts) == 6:
+        w_candidate = parts[4].lower()
+        if w_candidate not in WEAPONS:
+            bot.reply_to(
+                message,
+                f"❌ کد سلاح `{parts[4]}` معتبر نیست! از کدهای `w1` تا `w10` استفاده کنید.",
+                parse_mode="Markdown"
+            )
+            return
+        try:
+            weapon_qty = int(parts[5])
+            if weapon_qty <= 0:
+                raise ValueError()
+        except ValueError:
+            bot.reply_to(message, "❌ تعداد سلاح باید عدد صحیح و مثبت باشد.")
+            return
+        weapon_key = w_candidate
 
     with db_lock:
         db["promo_codes"][code_name] = {
             "coins": coins,
+            "weapon": weapon_key,
+            "weapon_qty": weapon_qty,
             "max_uses": max_uses,
             "used_by": []
         }
         trigger_save()
 
+    reward_lines = []
+    if coins > 0:
+        reward_lines.append(f"💰 سکه: **{format_num(coins)}** کوین")
+    if weapon_key and weapon_qty > 0:
+        reward_lines.append(f"🚀 سلاح: **{weapon_qty} عدد {WEAPONS[weapon_key]['name']}**")
+    if not reward_lines:
+        reward_lines.append("🎁 جایزه ویژه")
+
     bot.reply_to(
         message,
-        f"✅ کد جایزه ساخته شد!\n🎟 کد: `{code_name}`\n💰 جایزه: {format_num(coins)} کوین\n👥 ظرفیت: {max_uses} نفر",
+        "✅ **کد جایزه ساخته شد!**\n"
+        f"🎟 کد: `{code_name}`\n" +
+        "\n".join(reward_lines) +
+        f"\n👥 ظرفیت: {max_uses} نفر",
         parse_mode="Markdown"
     )
 
@@ -418,12 +463,9 @@ def handle_callbacks(call):
         bot.send_message(call.message.chat.id, "🏠 به منوی اصلی بازگشتید:", reply_markup=get_main_menu())
         return
 
-    if data.startswith("c_page:"):
-        _, mode, page_str = data.split(":")
-        page = int(page_str)
-        markup = build_country_keyboard(page, mode=mode, exclude_country=user_data["country"])
-        bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=markup)
-        bot.answer_callback_query(call.id)
+    # هر کسی کشور نگرفته باشد (جز در زمان claim کردن کشور یا بازگشت به منو) اجازه اقدام ندارد
+    if not requires_country(user_data) and not (data.startswith("c_sel:") and data.split(":")[1] == "claim") and not (data.startswith("c_page:") and data.split(":")[1] == "claim"):
+        bot.answer_callback_query(call.id, "❌ ابتدا باید یک کشور انتخاب کنید!", show_alert=True)
         return
 
     if data.startswith("c_sel:"):
@@ -757,7 +799,7 @@ def handle_text_messages(message):
 
                 random_loot_msg = ""
                 if random.random() < 0.30:
-                    rand_w_key = random.choice(["w1", "w2", "w3", "w4"])
+                    rand_w_key = random.choice(["w1", "w2", "w3", "w4", "w5"])
                     rand_qty = random.randint(1, 3)
                     user_data["inventory"][rand_w_key] = user_data["inventory"].get(rand_w_key, 0) + rand_qty
                     random_loot_msg = f"\n🎁 **غنیمت ویژه نبرد:** {rand_qty} عدد {WEAPONS[rand_w_key]['name']} به دست آوردید!"
@@ -770,10 +812,11 @@ def handle_text_messages(message):
                     c_info["owner"] = None
                     user_data["kills"] += 1
 
-                    user_data["inventory"]["w8"] = user_data["inventory"].get("w8", 0) + 10
+                    # جایزه فتح کشور: قوی‌ترین سلاح فعلی (w10)
+                    user_data["inventory"]["w10"] = user_data["inventory"].get("w10", 0) + 10
                     destroyed_msg = (
                         f"\n\n💥☠️ **کشور {target_c} به طور کامل نابود شد و از نقشه محو گردید!**\n"
-                        f"🏆 **جایزه فتح:** **۱۰ عدد ☢️ بمب هیدروشیمی** به زرادخانه شما اضافه شد!"
+                        f"🏆 **جایزه فتح:** **۱۰ عدد {WEAPONS['w10']['name']}** به زرادخانه شما اضافه شد!"
                     )
 
                     if defender_uid and defender_uid in db["users"]:
@@ -901,14 +944,27 @@ def handle_text_messages(message):
                     return
 
                 promo["used_by"].append(uid)
-                user_data["coins"] += promo["coins"]
+                earned_coins = promo.get("coins", 0)
+                w_key = promo.get("weapon")
+                w_qty = promo.get("weapon_qty", 0)
+
+                if earned_coins > 0:
+                    user_data["coins"] += earned_coins
+
+                earned_weapon_text = ""
+                if w_key and w_key in WEAPONS and w_qty > 0:
+                    user_data["inventory"][w_key] = user_data["inventory"].get(w_key, 0) + w_qty
+                    earned_weapon_text = f"\n🚀 سلاح دریافتی: **{w_qty} عدد {WEAPONS[w_key]['name']}**"
+
                 trigger_save()
 
             user_states.pop(tg_id, None)
+            coins_line = f"\n💰 مبلغ **{format_num(earned_coins)} کوین** به حساب شما واریز گردید." if earned_coins > 0 else ""
             bot.send_message(
                 message.chat.id,
-                f"🎉 کد جایزه `{code}` با موفقیت فعال شد!\n"
-                f"💰 مبلغ **{format_num(promo['coins'])} کوین** به حساب شما واریز گردید.",
+                f"🎉 کد جایزه `{code}` با موفقیت فعال شد!"
+                f"{coins_line}"
+                f"{earned_weapon_text}",
                 parse_mode="Markdown",
                 reply_markup=get_main_menu()
             )
@@ -1091,14 +1147,14 @@ def handle_text_messages(message):
             parse_mode="Markdown",
             reply_markup=markup
         )
+        return
 
-    elif text == "🗺 کشورهای ثبت‌شده":
-        # فقط کشورهایی که توسط بازیکنان ثبت (اشغال) شده‌اند و نابود نشده‌اند نمایش داده می‌شوند
-        claimed_lines = []
-        for c_name in ALL_COUNTRIES:
-            c_info = db["countries"].get(c_name, {})
-            owner_uid = c_info.get("owner")
-            if owner_uid and not c_info.get("destroyed"):
+    # برای تمامی دکمه‌های دیگر، داشتن کشور الزامی است
+    if not requires_country(user_data):
+        send_country_required_msg(message.chat.id)
+        return
+
+    if text == "🗺 کشورهای ثبت‌شده":
                 owner_info = db["users"].get(owner_uid, {})
                 owner_name = owner_info.get("name", "فرمانده")
                 owner_cid = owner_info.get("custom_id", "نامشخص")
