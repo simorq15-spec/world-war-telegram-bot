@@ -472,7 +472,8 @@
           "w9": 0,
           "w10": 0
         }
-      }
+      },
+      "alliance_id": null
     },
     "496263040": {
       "custom_id": "USR-1012",
@@ -1539,6 +1540,51 @@
       "custom_id": "USR-1036",
       "name": "nima",
       "username": "@nmk1592",
+      "country": null,
+      "alliance_id": null,
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "daily_coin_loot": {
+        "date": "2026-12-11",
+        "count": 0
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-11",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0
+        }
+      }
+    },
+    "370362931": {
+      "custom_id": "USR-1037",
+      "name": "💜Horia sama💜",
+      "username": "@Horiazamani",
       "country": null,
       "alliance_id": null,
       "coins": 1000,
@@ -2648,6 +2694,6 @@
   },
   "alliances": {},
   "un_resolutions": [],
-  "next_uid": 1037,
+  "next_uid": 1038,
   "next_ally_id": 1
 }
