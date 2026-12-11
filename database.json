@@ -478,7 +478,7 @@
       "name": "Sam",
       "username": "@Sam_138777",
       "country": "🇺🇸 ایالات متحده آمریکا",
-      "coins": 144,
+      "coins": 234,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -493,7 +493,7 @@
       },
       "kills": 0,
       "total_damage": 1769750,
-      "last_daily": "",
+      "last_daily": "2026-12-11",
       "daily_coin_loot": {
         "date": "2026-12-11",
         "count": 14
