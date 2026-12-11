@@ -691,8 +691,8 @@
       "custom_id": "USR-1017",
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
-      "country": null,
-      "coins": 1000,
+      "country": "🇸🇦 عربستان سعودی",
+      "coins": 1090,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -707,7 +707,7 @@
       },
       "kills": 0,
       "total_damage": 0,
-      "last_daily": "",
+      "last_daily": "2026-12-11",
       "daily_coin_loot": {
         "date": "2026-12-11",
         "count": 0
@@ -833,7 +833,7 @@
       "destroyed": false
     },
     "🇸🇦 عربستان سعودی": {
-      "owner": null,
+      "owner": "901775085",
       "pop": 4000000,
       "destroyed": false
     },
