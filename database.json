@@ -1520,7 +1520,14 @@
           "w10": 0
         }
       },
-      "alliance_id": null
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797005631.9325957
     },
     "8819348952": {
       "custom_id": "USR-1034",
@@ -2943,7 +2950,9 @@
       "members": [
         "7128433524"
       ],
-      "invites": [],
+      "invites": [
+        "9205491428"
+      ],
       "treasury": 0
     }
   },
