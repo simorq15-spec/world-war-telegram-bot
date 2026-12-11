@@ -78,6 +78,12 @@
           "w7": 0,
           "w8": 0
         }
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_coin_loot": {
+        "date": "2026-12-11",
+        "count": 0
       }
     },
     "7623630780": {
@@ -510,9 +516,9 @@
       "name": "𝑯𝒐𝒔𝒆𝒊𝒏",
       "username": "@Mr_hosein13",
       "country": "🇷🇺 روسیه",
-      "coins": 490,
+      "coins": 10,
       "inventory": {
-        "w1": 5,
+        "w1": 9,
         "w2": 0,
         "w3": 0,
         "w4": 0,
