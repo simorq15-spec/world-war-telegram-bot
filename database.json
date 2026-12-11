@@ -187,7 +187,7 @@
       "custom_id": "USR-1006",
       "name": "Ismaeil Zamani",
       "username": "@SIZ212",
-      "country": null,
+      "country": "🇬🇧 بریتانیا",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -284,7 +284,7 @@
       "destroyed": false
     },
     "🇬🇧 بریتانیا": {
-      "owner": null,
+      "owner": "7128433524",
       "pop": 4000000,
       "destroyed": false
     },
