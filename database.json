@@ -222,7 +222,7 @@
       "name": "Ismaeil Zamani",
       "username": "@SIZ212",
       "country": "🇬🇧 بریتانیا",
-      "coins": 10672,
+      "coins": 1472,
       "inventory": {
         "w1": 4,
         "w2": 0,
@@ -233,7 +233,8 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir6": 1
       },
       "kills": 0,
       "total_damage": 1736150,
