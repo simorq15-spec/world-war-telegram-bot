@@ -9,7 +9,7 @@ from datetime import datetime, timezone, timedelta
 import requests
 from flask import Flask
 import telebot
-from telebot import types
+from telebot import types, apihelper
 
 # ==============================================================================
 # ۱. تنظیمات و متغیرهای محیطی (Render Environment Variables)
@@ -26,7 +26,12 @@ RENDER_EXTERNAL_URL = os.environ.get("RENDER_EXTERNAL_URL", "").strip()
 # منطقه زمانی رسمی ایران: GMT+3:30
 IRAN_TZ = timezone(timedelta(hours=3, minutes=30))
 
-bot = telebot.TeleBot(BOT_TOKEN)
+# جلوگیری از گیر افتادن درخواست‌های تلگرام در زمان نوسان شبکه یا ری‌استارت سرور
+apihelper.CONNECT_TIMEOUT = 10
+apihelper.READ_TIMEOUT = 25
+apihelper.RETRY_ON_ERROR = True
+
+bot = telebot.TeleBot(BOT_TOKEN, threaded=True, num_threads=8)
 app = Flask(__name__)
 
 # قفل همزمانی برای جلوگیری از تداخل در خواندن و نوشتن دیتابیس
@@ -326,13 +331,19 @@ def background_sync_worker():
 def keep_alive_worker():
     """ارسال درخواست دوره‌ای به آدرس وب‌سرور Render تا سرویس در پلن رایگان خاموش نشود"""
     port = int(os.environ.get("PORT", 10000))
-    target_url = RENDER_EXTERNAL_URL.rstrip("/") + "/" if RENDER_EXTERNAL_URL else f"http://127.0.0.1:{port}/"
+    local_url = f"http://127.0.0.1:{port}/"
+    external_url = RENDER_EXTERNAL_URL.rstrip("/") + "/" if RENDER_EXTERNAL_URL else ""
     while True:
-        time.sleep(240)  # هر ۴ دقیقه یک‌بار
+        time.sleep(180)  # هر ۳ دقیقه یک‌بار برای جلوگیری از خوابیدن سرویس
         try:
-            requests.get(target_url, timeout=10)
+            requests.get(local_url, timeout=8)
         except Exception:
             pass
+        if external_url:
+            try:
+                requests.get(external_url, timeout=10)
+            except Exception:
+                pass
 
 def quarter_hour_business_worker():
     """هر ۱۵ دقیقه (یک ربع) درآمد کسب‌وکارها را به صورت خودکار محاسبه و اقساط وام را کسر می‌کند"""
@@ -3408,6 +3419,10 @@ def handle_text_messages(message):
 def health_check():
     return f"World War Telegram Bot is Running! (Iran Time: {get_iran_time_str()})", 200
 
+@app.route("/health")
+def deep_health_check():
+    return {"status": "ok", "iran_time": get_iran_time_str(), "users_count": len(db.get("users", {}))}, 200
+
 def run_flask():
     port = int(os.environ.get("PORT", 10000))
     app.run(host="0.0.0.0", port=port, use_reloader=False)
@@ -3432,14 +3447,23 @@ if __name__ == "__main__":
     except Exception:
         pass
 
+    consecutive_errors = 0
     while True:
         try:
-            bot.infinity_polling(skip_pending=True, timeout=30, long_polling_timeout=25)
+            bot.infinity_polling(
+                skip_pending=True,
+                timeout=20,
+                long_polling_timeout=15,
+                restart_on_change=False
+            )
+            consecutive_errors = 0
         except Exception as e:
+            consecutive_errors += 1
             err_msg = str(e)
             if "409" in err_msg:
                 print("⚠️ تداخل موقت 409 در تلگرام (در انتظار بسته شدن نمونه قبلی)...")
                 time.sleep(6)
             else:
-                print(f"⚠️ خطا در polling: {e}")
-                time.sleep(3)
+                backoff = min(15, 2 + consecutive_errors)
+                print(f"⚠️ خطا در polling (تلاش {consecutive_errors}): {e} | بازراه‌اندازی پس از {backoff} ثانیه")
+                time.sleep(backoff)
