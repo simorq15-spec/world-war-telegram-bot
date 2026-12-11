@@ -1989,6 +1989,70 @@
           "ir6": 0
         }
       }
+    },
+    "6161707878": {
+      "custom_id": "USR-1042",
+      "name": "Karamazov",
+      "username": "@Gnichiro_N",
+      "country": null,
+      "alliance_id": null,
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797007371.8366778,
+      "daily_coin_loot": {
+        "date": "2026-12-11",
+        "count": 0
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-11",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
+        }
+      }
     }
   },
   "countries": {
@@ -3195,6 +3259,6 @@
     }
   },
   "un_resolutions": [],
-  "next_uid": 1042,
+  "next_uid": 1043,
   "next_ally_id": 3
 }
