@@ -471,7 +471,7 @@
       "custom_id": "USR-1012",
       "name": "IP",
       "username": "@IP_amirrrr",
-      "country": null,
+      "country": "🇭🇺 مجارستان",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -604,9 +604,9 @@
       "name": "𓆩𓆩Ep𓆪𓆪",
       "username": "ندارد",
       "country": "🇱🇰 سری‌لانکا",
-      "coins": 1000,
+      "coins": 760,
       "inventory": {
-        "w1": 0,
+        "w1": 2,
         "w2": 0,
         "w3": 0,
         "w4": 0,
@@ -735,7 +735,7 @@
       "custom_id": "USR-1018",
       "name": "Samaneh",
       "username": "@Samaneh_jows",
-      "country": null,
+      "country": "🇰🇵 کره شمالی",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -823,7 +823,7 @@
       "destroyed": false
     },
     "🇰🇵 کره شمالی": {
-      "owner": null,
+      "owner": "5896858877",
       "pop": 4000000,
       "destroyed": false
     },
@@ -1093,7 +1093,7 @@
       "destroyed": false
     },
     "🇭🇺 مجارستان": {
-      "owner": null,
+      "owner": "496263040",
       "pop": 4000000,
       "destroyed": false
     },
