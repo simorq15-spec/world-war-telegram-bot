@@ -647,7 +647,7 @@
       "custom_id": "USR-1016",
       "name": "sana",
       "username": "@Sp597538",
-      "country": null,
+      "country": "🇮🇹 ایتالیا",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -1228,7 +1228,7 @@
       "destroyed": false
     },
     "🇮🇹 ایتالیا": {
-      "owner": null,
+      "owner": "1055575205",
       "pop": 4000000,
       "destroyed": false
     },
