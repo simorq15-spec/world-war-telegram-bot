@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇸🇬 سنگاپور",
-      "coins": 157990,
+      "coins": 158253,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -55,12 +55,12 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797009995.0361562,
+      "last_income_ts": 1797013191.4110105,
       "infra_loan": {
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 4690
+        "remaining": 4428
       },
       "sanctions": {}
     },
@@ -537,7 +537,7 @@
       "name": "IP",
       "username": "@IP_amirrrr",
       "country": "🇸🇾 سوریه",
-      "coins": 2298,
+      "coins": 2598,
       "inventory": {
         "w1": 7,
         "w2": 3,
@@ -582,7 +582,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005451.2058742,
+      "last_income_ts": 1797013191.4110374,
       "sanctions": {}
     },
     "8633215671": {
@@ -782,7 +782,8 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005152.6725426
+      "last_income_ts": 1797005152.6725426,
+      "sanctions": {}
     },
     "901775085": {
       "custom_id": "USR-1017",
