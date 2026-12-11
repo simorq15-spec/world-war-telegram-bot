@@ -307,7 +307,15 @@
       "daily_coin_loot": {
         "date": "2026-12-11",
         "count": 0
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797005192.5557888
     },
     "7858582389": {
       "custom_id": "USR-1008",
@@ -2748,7 +2756,9 @@
       "members": [
         "901775085"
       ],
-      "invites": [],
+      "invites": [
+        "1055575205"
+      ],
       "treasury": 0
     }
   },
