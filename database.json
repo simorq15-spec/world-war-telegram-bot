@@ -1994,7 +1994,7 @@
       "custom_id": "USR-1042",
       "name": "Karamazov",
       "username": "@Gnichiro_N",
-      "country": null,
+      "country": "🇬🇧 بریتانیا",
       "alliance_id": null,
       "coins": 1000,
       "inventory": {
@@ -2077,7 +2077,7 @@
       "destroyed": false
     },
     "🇬🇧 بریتانیا": {
-      "owner": null,
+      "owner": "6161707878",
       "pop": 4000000,
       "destroyed": false
     },
