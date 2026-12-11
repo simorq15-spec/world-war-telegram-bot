@@ -22,7 +22,7 @@
         "ir3": 0,
         "ir4": 0,
         "ir5": 0,
-        "ir6": 0
+        "ir6": 4000
       },
       "kills": 3,
       "total_damage": 13229650,
@@ -61,7 +61,8 @@
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
         "remaining": 5040
-      }
+      },
+      "sanctions": {}
     },
     "8306268329": {
       "custom_id": "USR-1002",
