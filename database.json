@@ -1004,6 +1004,12 @@
     }
   },
   "war_logs": [],
-  "promo_codes": {},
+  "promo_codes": {
+    "START": {
+      "coins": 100000,
+      "max_uses": 1,
+      "used_by": []
+    }
+  },
   "next_uid": 1002
 }
