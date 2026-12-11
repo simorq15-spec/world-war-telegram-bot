@@ -1380,4 +1380,22 @@ if __name__ == "__main__":
     threading.Thread(target=background_sync_worker, daemon=True).start()
     threading.Thread(target=run_flask, daemon=True).start()
     print("🚀 ربات بازی جنگ جهانی با موفقیت روشن شد!")
-    bot.infinity_polling(skip_pending=True)
+
+    # پاک‌سازی احتمالی Webhook قبلی تا تداخلی با getUpdates ایجاد نشود
+    try:
+        bot.remove_webhook()
+    except Exception:
+        pass
+
+    # حلقه مقاوم در برابر خطای 409 (تداخل موقت نمونه قبلی هنگام ری‌دیپلوی)
+    while True:
+        try:
+            bot.infinity_polling(skip_pending=True, timeout=20, long_polling_timeout=20)
+        except Exception as err:
+            err_str = str(err)
+            if "409" in err_str or "Conflict" in err_str:
+                print("⚠️ تداخل موقت 409 با نمونه قبلی ربات؛ ۱۵ ثانیه صبر و تلاش مجدد...")
+                time.sleep(15)
+            else:
+                print(f"⚠️ خطای موقت در Polling: {err}؛ تلاش مجدد پس از ۵ ثانیه...")
+                time.sleep(5)
