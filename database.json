@@ -41,7 +41,8 @@
       "daily_coin_loot": {
         "date": "2026-12-11",
         "count": 0
-      }
+      },
+      "alliance_id": null
     },
     "8306268329": {
       "custom_id": "USR-1002",
@@ -246,7 +247,8 @@
       "daily_coin_loot": {
         "date": "2026-12-11",
         "count": 8
-      }
+      },
+      "alliance_id": null
     },
     "6887063710": {
       "custom_id": "USR-1007",
@@ -513,7 +515,8 @@
           "w9": 0,
           "w10": 0
         }
-      }
+      },
+      "alliance_id": null
     },
     "8633215671": {
       "custom_id": "USR-1013",
@@ -557,7 +560,8 @@
           "w9": 0,
           "w10": 0
         }
-      }
+      },
+      "alliance_id": null
     },
     "115453648": {
       "custom_id": "USR-1014",
@@ -733,7 +737,8 @@
           "w9": 0,
           "w10": 0
         }
-      }
+      },
+      "alliance_id": null
     },
     "5896858877": {
       "custom_id": "USR-1018",
@@ -1487,7 +1492,53 @@
       "custom_id": "USR-1035",
       "name": ".",
       "username": "ندارد",
+      "country": "🇰🇷 کره جنوبی",
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "daily_coin_loot": {
+        "date": "2026-12-11",
+        "count": 0
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-11",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0
+        }
+      },
+      "alliance_id": null
+    },
+    "1899111635": {
+      "custom_id": "USR-1036",
+      "name": "nima",
+      "username": "@nmk1592",
       "country": null,
+      "alliance_id": null,
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -1570,7 +1621,7 @@
       "destroyed": false
     },
     "🇰🇷 کره جنوبی": {
-      "owner": null,
+      "owner": "6781259137",
       "pop": 4000000,
       "destroyed": false
     },
@@ -2593,5 +2644,8 @@
       ]
     }
   },
-  "next_uid": 1036
+  "alliances": {},
+  "un_resolutions": [],
+  "next_uid": 1037,
+  "next_ally_id": 1
 }
