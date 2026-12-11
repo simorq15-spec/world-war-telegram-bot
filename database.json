@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇸🇬 سنگاپور",
-      "coins": 153429,
+      "coins": 153517,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -55,12 +55,12 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797015703.7965128,
+      "last_income_ts": 1797017336.3253427,
       "infra_loan": {
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 4254
+        "remaining": 4167
       },
       "sanctions": {}
     },
@@ -105,7 +105,15 @@
       "daily_coin_loot": {
         "date": "2026-12-11",
         "count": 0
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797016740.7782333
     },
     "7623630780": {
       "custom_id": "USR-1003",
@@ -229,7 +237,7 @@
       "name": "Ismaeil Zamani",
       "username": "@SIZ212",
       "country": "👑 امپراتوری عثمانی",
-      "coins": 377,
+      "coins": 414,
       "inventory": {
         "w1": 1,
         "w2": 0,
@@ -281,7 +289,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797015916.8020713,
+      "last_income_ts": 1797017336.3253593,
       "sanctions": {}
     },
     "6887063710": {
@@ -538,7 +546,7 @@
       "name": "IP",
       "username": "@IP_amirrrr",
       "country": "🇸🇾 سوریه",
-      "coins": 2672,
+      "coins": 2709,
       "inventory": {
         "w1": 7,
         "w2": 3,
@@ -583,7 +591,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797015703.7965345,
+      "last_income_ts": 1797017336.3253686,
       "sanctions": {}
     },
     "8633215671": {
@@ -791,7 +799,7 @@
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
       "country": "🇺🇦 اوکراین",
-      "coins": 6765,
+      "coins": 6784,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -842,13 +850,13 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797015703.7965481,
+      "last_income_ts": 1797017336.3253777,
       "sanctions": {},
       "infra_loan": {
         "building_key": "b1",
         "building_name": "🏭 کارخانه تولید قطعات صنعتی",
         "principal": 1000,
-        "remaining": 1182
+        "remaining": 1164
       }
     },
     "5896858877": {
