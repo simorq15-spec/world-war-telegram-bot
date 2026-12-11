@@ -603,7 +603,7 @@
       "custom_id": "USR-1015",
       "name": "𓆩𓆩Ep𓆪𓆪",
       "username": "ندارد",
-      "country": null,
+      "country": "🇱🇰 سری‌لانکا",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -923,7 +923,7 @@
       "destroyed": false
     },
     "🇱🇰 سری‌لانکا": {
-      "owner": null,
+      "owner": "8661488423",
       "pop": 4000000,
       "destroyed": false
     },
