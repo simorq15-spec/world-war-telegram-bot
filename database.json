@@ -955,7 +955,7 @@
       "custom_id": "USR-1023",
       "name": "𝙄𝙋",
       "username": "@THATSMYNAMEIP",
-      "country": null,
+      "country": "🇬🇷 یونان",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -1298,7 +1298,7 @@
       "destroyed": false
     },
     "🇬🇷 یونان": {
-      "owner": null,
+      "owner": "6687925003",
       "pop": 4000000,
       "destroyed": false
     },
