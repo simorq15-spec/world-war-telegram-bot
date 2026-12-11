@@ -261,6 +261,7 @@ def get_main_menu():
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width=2)
     markup.add(
         types.KeyboardButton("🌍 کشورگیری"),
+        types.KeyboardButton("🗺 کشورهای ثبت‌شده"),
         types.KeyboardButton("⚔️ حمله"),
         types.KeyboardButton("👤 پروفایل کاربر"),
         types.KeyboardButton("🛒 خرید تجهیزات"),
@@ -431,13 +432,23 @@ def handle_callbacks(call):
 
         if mode == "claim":
             with db_lock:
+                # بررسی اینکه کاربر هم‌اکنون کشوری در اختیار دارد یا خیر
                 if user_data["country"] is not None:
                     bot.answer_callback_query(call.id, "❌ شما هم‌اکنون یک کشور دارید!", show_alert=True)
                     return
+
                 c_info = db["countries"][c_name]
-                if c_info["owner"] is not None or c_info["destroyed"]:
-                    bot.answer_callback_query(call.id, "❌ این کشور دیگر در دسترس نیست!", show_alert=True)
+                # اطمینان از اینکه این کشور قبلاً توسط هیچ بازیکن دیگری ثبت نشده است
+                existing_owner = c_info.get("owner")
+                if existing_owner is not None or c_info.get("destroyed"):
+                    bot.answer_callback_query(call.id, "❌ این کشور قبلاً توسط بازیکن دیگری ثبت شده است!", show_alert=True)
+                    try:
+                        refreshed_markup = build_country_keyboard(0, mode="claim")
+                        bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=refreshed_markup)
+                    except Exception:
+                        pass
                     return
+
                 c_info["owner"] = uid
                 user_data["country"] = c_name
                 trigger_save()
@@ -466,6 +477,12 @@ def handle_callbacks(call):
                 bot.answer_callback_query(call.id, "❌ این کشور قبلاً نابود شده است!", show_alert=True)
                 return
 
+            # نمایش نام و شناسه مالک کشور در صورت داشتن بازیکن
+            owner_text = "🏳 بی‌طرف (بدون بازیکن)"
+            if c_info.get("owner") and c_info["owner"] in db["users"]:
+                owner_u = db["users"][c_info["owner"]]
+                owner_text = f"👤 {owner_u['name']} (`{owner_u['custom_id']}`)"
+
             markup = types.InlineKeyboardMarkup(row_width=1)
             has_weapon = False
             for w_key, w_info in WEAPONS.items():
@@ -482,6 +499,7 @@ def handle_callbacks(call):
             markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
             bot.edit_message_text(
                 f"🎯 هدف انتخاب شده: **{c_name}**\n"
+                f"🏴 حاکم فعلی: {owner_text}\n"
                 f"👥 جمعیت فعلی هدف: **{format_num(c_info['pop'])}** نفر\n\n"
                 f"🚀 سلاح مورد نظر برای حمله را انتخاب کنید:",
                 call.message.chat.id,
@@ -837,7 +855,24 @@ def handle_text_messages(message):
                 )
                 db["war_logs"].insert(0, statement_log)
                 db["war_logs"] = db["war_logs"][:30]
+                recipient_ids = [uid_str for uid_str in db["users"].keys() if uid_str != uid]
                 trigger_save()
+
+            def broadcast_statement(targets, msg_text):
+                """ارسال همگانی بیانیه در پس‌زمینه تا سرعت پاسخ‌گویی ربات حفظ شود"""
+                for target_uid_str in targets:
+                    try:
+                        bot.send_message(int(target_uid_str), msg_text, parse_mode="Markdown")
+                        time.sleep(0.05)
+                    except Exception:
+                        pass
+
+            if recipient_ids:
+                threading.Thread(
+                    target=broadcast_statement,
+                    args=(recipient_ids, statement_log),
+                    daemon=True
+                ).start()
 
             user_states.pop(tg_id, None)
             bot.send_message(
@@ -1044,7 +1079,7 @@ def handle_text_messages(message):
             bot.send_message(
                 message.chat.id,
                 f"⚠️ شما هم‌اکنون حاکم کشور **{user_data['country']}** هستید!\n"
-                f"طبق قوانین بازی، هر فرمانده همزمان فقط می‌تواند **یک کشور** داشته باشد.",
+                f"طبق قوانین بازی، هر فرمانده همزمان فقط می‌تواند **یک کشور** داشته باشد و هر کشور فقط متعلق به **یک نفر** است.",
                 parse_mode="Markdown",
                 reply_markup=get_main_menu()
             )
@@ -1052,10 +1087,40 @@ def handle_text_messages(message):
         markup = build_country_keyboard(0, mode="claim")
         bot.send_message(
             message.chat.id,
-            "🌍 **لیست کشورهای آزاد جهان**\nکشور مورد نظر خود را برای تصرف انتخاب کنید:",
+            "🌍 **لیست کشورهای آزاد جهان**\nکشور مورد نظر خود را برای تصرف انتخاب کنید (هر کشور فقط به یک بازیکن تعلق می‌گیرد):",
             parse_mode="Markdown",
             reply_markup=markup
         )
+
+    elif text == "🗺 کشورهای ثبت‌شده":
+        # فقط کشورهایی که توسط بازیکنان ثبت (اشغال) شده‌اند و نابود نشده‌اند نمایش داده می‌شوند
+        claimed_lines = []
+        for c_name in ALL_COUNTRIES:
+            c_info = db["countries"].get(c_name, {})
+            owner_uid = c_info.get("owner")
+            if owner_uid and not c_info.get("destroyed"):
+                owner_info = db["users"].get(owner_uid, {})
+                owner_name = owner_info.get("name", "فرمانده")
+                owner_cid = owner_info.get("custom_id", "نامشخص")
+                pop_val = format_num(c_info.get("pop", INITIAL_POPULATION))
+                claimed_lines.append(f"🏴 **{c_name}** — 👤 {owner_name} (`{owner_cid}`) | 👥 {pop_val}")
+
+        if not claimed_lines:
+            bot.send_message(
+                message.chat.id,
+                "🗺 **وضعیت کشورهای ثبت‌شده**\n\nهنوز هیچ کشوری توسط بازیکنان ثبت نشده است؛ اولین نفر باشید و از بخش «🌍 کشورگیری» کشور خود را انتخاب کنید!",
+                parse_mode="Markdown",
+                reply_markup=get_main_menu()
+            )
+            return
+
+        header = f"🗺 **کشورهای ثبت‌شده در جهان ({len(claimed_lines)} کشور فعال):**\n➖➖➖➖➖➖➖➖➖➖\n"
+        # جلوگیری از طولانی شدن بیش از حد پیام تلگرام با صفحه‌بندی متنی در صورت زیاد بودن کشورها
+        chunk_size = 35
+        for start_idx in range(0, len(claimed_lines), chunk_size):
+            part = "\n".join(claimed_lines[start_idx:start_idx + chunk_size])
+            msg_text = (header if start_idx == 0 else "") + part
+            bot.send_message(message.chat.id, msg_text, parse_mode="Markdown", reply_markup=get_main_menu())
 
     elif text == "⚔️ حمله":
         if user_data["country"] is None:
