@@ -147,7 +147,7 @@
       "custom_id": "USR-1005",
       "name": "Mohammad yb",
       "username": "@Mohmmad_yb",
-      "country": null,
+      "country": "🇨🇳 چین",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -200,7 +200,7 @@
       "destroyed": false
     },
     "🇨🇳 چین": {
-      "owner": null,
+      "owner": "1322162374",
       "pop": 4000000,
       "destroyed": false
     },
