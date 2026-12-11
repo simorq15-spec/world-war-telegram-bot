@@ -390,14 +390,14 @@
       "name": "یک بنده خدا",
       "username": "@Abolistamboli",
       "country": "🇮🇷 ایران",
-      "coins": 3224,
+      "coins": 24,
       "inventory": {
         "w1": 1,
         "w2": 0,
         "w3": 0,
         "w4": 0,
         "w5": 0,
-        "w6": 0,
+        "w6": 1,
         "w7": 0,
         "w8": 0,
         "w9": 0,
@@ -658,9 +658,9 @@
       "name": "sana",
       "username": "@Sp597538",
       "country": "🇮🇹 ایتالیا",
-      "coins": 583,
+      "coins": 103,
       "inventory": {
-        "w1": 0,
+        "w1": 4,
         "w2": 5,
         "w3": 0,
         "w4": 0,
@@ -1585,7 +1585,7 @@
       "custom_id": "USR-1037",
       "name": "💜Horia sama💜",
       "username": "@Horiazamani",
-      "country": null,
+      "country": "🇵🇸 فلسطین",
       "alliance_id": null,
       "coins": 1000,
       "inventory": {
@@ -1714,7 +1714,7 @@
       "destroyed": false
     },
     "🇵🇸 فلسطین": {
-      "owner": null,
+      "owner": "370362931",
       "pop": 4000000,
       "destroyed": false
     },
