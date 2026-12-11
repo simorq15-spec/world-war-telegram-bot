@@ -456,7 +456,7 @@
           "w10": 0
         }
       },
-      "alliance_id": "ALL-2",
+      "alliance_id": null,
       "buildings": {
         "b1": 0,
         "b2": 0,
@@ -1936,7 +1936,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005918.541731,
+      "last_income_ts": 1797005952.7383587,
       "daily_coin_loot": {
         "date": "2026-12-11",
         "count": 0
@@ -3148,10 +3148,11 @@
       "leader": "7128433524",
       "members": [
         "7128433524",
-        "9205491428",
+        "9205491428"
+      ],
+      "invites": [
         "9262328931"
       ],
-      "invites": [],
       "treasury": 0
     }
   },
