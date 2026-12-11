@@ -409,6 +409,61 @@ def admin_new_code(message):
         parse_mode="Markdown"
     )
 
+@bot.message_handler(commands=['sendcode', 'announcecode', 'promomsg'])
+def admin_announce_promo(message):
+    """ارسال عمومی اطلاعیه کد جایزه/تخفیف همراه با توضیحات برای تمام بازیکنان"""
+    if message.from_user.id != ADMIN_ID:
+        return
+
+    # فرمت مورد انتظار:
+    # /sendcode KODE_TAKHFIF توضیحات کد تخفیف
+    parts = message.text.split(maxsplit=2)
+    if len(parts) < 3:
+        bot.reply_to(
+            message,
+            "⚠️ **فرمت صحیح دستور:**\n"
+            "`/sendcode نام_کد توضیحات کد تخفیف`\n\n"
+            "مثال:\n"
+            "`/sendcode TSAR2026 ویژه ۲۰ نفر اول؛ شامل ۱۰۰۰ کوین و ۲ بمب هیدروشیمی!`",
+            parse_mode="Markdown"
+        )
+        return
+
+    code_name = parts[1].strip().upper()
+    description = parts[2].strip()
+
+    announcement_text = (
+        "🎟 **اطلاعیه ویژه کد جایزه / تخفیف!**\n"
+        "➖➖➖➖➖➖➖➖➖➖\n"
+        f"🔑 **کد:** `{code_name}`\n"
+        f"📝 **توضیحات:** {description}\n\n"
+        "برای دریافت جایزه، از منوی اصلی روی **«🎟 کد جایزه»** بزنید و کد را وارد نمایید."
+    )
+
+    with db_lock:
+        recipient_ids = list(db["users"].keys())
+
+    def send_promo_broadcast(targets, msg_body):
+        for target_uid_str in targets:
+            try:
+                bot.send_message(int(target_uid_str), msg_body, parse_mode="Markdown")
+                time.sleep(0.05)
+            except Exception:
+                pass
+
+    if recipient_ids:
+        threading.Thread(
+            target=send_promo_broadcast,
+            args=(recipient_ids, announcement_text),
+            daemon=True
+        ).start()
+
+    bot.reply_to(
+        message,
+        f"✅ اطلاعیه کد `{code_name}` در حال ارسال برای **{len(recipient_ids)}** بازیکن است.",
+        parse_mode="Markdown"
+    )
+
 # ==============================================================================
 # ۷. صفحه‌بندی انتخاب کشور (برای کشورگیری و انتخاب هدف حمله)
 # ==============================================================================
@@ -420,9 +475,12 @@ def build_country_keyboard(page, mode="claim", exclude_country=None):
             if c_info["owner"] is None and not c_info["destroyed"]:
                 filtered.append(c_name)
         elif mode == "attack":
-            if not c_info["destroyed"] and c_name != exclude_country:
-                status_icon = "👤" if c_info["owner"] else "🏳"
-                filtered.append((c_name, f"{status_icon} {c_name} ({c_info['pop'] // 1000}K)"))
+            # فقط کشورهای دارای مالک فعال (صاحب کشور) که نابود نشده‌اند و کشور خود فرد نیستند
+            owner_id = c_info.get("owner")
+            if owner_id and not c_info.get("destroyed") and c_name != exclude_country:
+                owner_user = db["users"].get(owner_id, {})
+                owner_tag = owner_user.get("custom_id", "فرمانده")
+                filtered.append((c_name, f"👤 {c_name} | {owner_tag} ({c_info['pop'] // 1000}K)"))
 
     per_page = 18
     total_pages = max(1, (len(filtered) + per_page - 1) // per_page)
@@ -444,7 +502,8 @@ def build_country_keyboard(page, mode="claim", exclude_country=None):
             idx = ALL_COUNTRIES.index(c_name)
             buttons.append(types.InlineKeyboardButton(label, callback_data=f"c_sel:{mode}:{idx}"))
 
-    markup.add(*buttons)
+    if buttons:
+        markup.add(*buttons)
 
     nav_buttons = []
     if page > 0:
@@ -482,6 +541,25 @@ def handle_callbacks(call):
     # هر کسی کشور نگرفته باشد (جز در زمان claim کردن کشور یا بازگشت به منو) اجازه اقدام ندارد
     if not requires_country(user_data) and not (data.startswith("c_sel:") and data.split(":")[1] == "claim") and not (data.startswith("c_page:") and data.split(":")[1] == "claim"):
         bot.answer_callback_query(call.id, "❌ ابتدا باید یک کشور انتخاب کنید!", show_alert=True)
+        return
+
+    # مدیریت جابه‌جایی بین صفحات لیست کشورها (رفع باگ صفحه قبل / صفحه بعد)
+    if data.startswith("c_page:"):
+        _, mode, page_str = data.split(":")
+        page = int(page_str)
+        markup = build_country_keyboard(page, mode=mode, exclude_country=user_data.get("country"))
+        try:
+            bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=markup)
+        except Exception:
+            try:
+                bot.send_message(
+                    call.message.chat.id,
+                    "🌍 لیست کشورها به‌روزرسانی شد:",
+                    reply_markup=markup
+                )
+            except Exception:
+                pass
+        bot.answer_callback_query(call.id)
         return
 
     if data.startswith("c_sel:"):
@@ -853,7 +931,26 @@ def handle_text_messages(message):
                 )
                 db["war_logs"].insert(0, war_report)
                 db["war_logs"] = db["war_logs"][:30]
+                all_player_ids = [uid_str for uid_str in db["users"].keys() if uid_str != uid]
                 trigger_save()
+
+            def broadcast_war_report(targets, report_msg, exclude_defender_id):
+                """ارسال گزارش حمله به تمام بازیکنان در پس‌زمینه"""
+                for target_uid_str in targets:
+                    if exclude_defender_id and target_uid_str == exclude_defender_id:
+                        continue
+                    try:
+                        bot.send_message(int(target_uid_str), report_msg, parse_mode="Markdown")
+                        time.sleep(0.05)
+                    except Exception:
+                        pass
+
+            if all_player_ids:
+                threading.Thread(
+                    target=broadcast_war_report,
+                    args=(all_player_ids, war_report, defender_uid),
+                    daemon=True
+                ).start()
 
             if defender_uid and defender_uid != uid:
                 try:
@@ -1209,7 +1306,7 @@ def handle_text_messages(message):
         markup = build_country_keyboard(0, mode="attack", exclude_country=user_data["country"])
         bot.send_message(
             message.chat.id,
-            "🎯 **اتاق جنگ**\nکشور هدف را از لیست زیر انتخاب کنید (👤 = دارای بازیکن | 🏳 = بی‌طرف):",
+            "🎯 **اتاق جنگ**\nکشورهای دارای مالک را از لیست زیر انتخاب کنید:",
             parse_mode="Markdown",
             reply_markup=markup
         )
