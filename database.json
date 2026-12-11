@@ -516,7 +516,7 @@
       "name": "IP",
       "username": "@IP_amirrrr",
       "country": "🇸🇾 سوریه",
-      "coins": 3273,
+      "coins": 2273,
       "inventory": {
         "w1": 7,
         "w2": 3,
@@ -556,12 +556,12 @@
       },
       "alliance_id": "ALL-1",
       "buildings": {
-        "b1": 0,
+        "b1": 1,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005262.7580602
+      "last_income_ts": 1797005451.2058742
     },
     "8633215671": {
       "custom_id": "USR-1013",
