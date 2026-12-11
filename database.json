@@ -648,7 +648,7 @@
       "name": "sana",
       "username": "@Sp597538",
       "country": "🇮🇹 ایتالیا",
-      "coins": 443,
+      "coins": 533,
       "inventory": {
         "w1": 0,
         "w2": 5,
@@ -663,7 +663,7 @@
       },
       "kills": 0,
       "total_damage": 5050,
-      "last_daily": "",
+      "last_daily": "2026-12-11",
       "daily_coin_loot": {
         "date": "2026-12-11",
         "count": 2
