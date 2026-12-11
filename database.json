@@ -824,11 +824,11 @@
       "name": "الو",
       "username": "ندارد",
       "country": "🇦🇷 آرژانتین",
-      "coins": 1050,
+      "coins": 300,
       "inventory": {
         "w1": 0,
         "w2": 0,
-        "w3": 0,
+        "w3": 1,
         "w4": 0,
         "w5": 0,
         "w6": 0,
@@ -1087,7 +1087,7 @@
       "custom_id": "USR-1026",
       "name": "Hesam",
       "username": "ندارد",
-      "country": null,
+      "country": "🇵🇰 پاکستان",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -1131,6 +1131,50 @@
       "custom_id": "USR-1027",
       "name": "ℵ",
       "username": "@XAMR01",
+      "country": null,
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "daily_coin_loot": {
+        "date": "2026-12-11",
+        "count": 0
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-11",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0
+        }
+      }
+    },
+    "1705265227": {
+      "custom_id": "USR-1028",
+      "name": "Mahdi",
+      "username": "@MahdiNoMis",
       "country": null,
       "coins": 1000,
       "inventory": {
@@ -1304,7 +1348,7 @@
       "destroyed": false
     },
     "🇵🇰 پاکستان": {
-      "owner": null,
+      "owner": "8856081070",
       "pop": 4000000,
       "destroyed": false
     },
@@ -2217,5 +2261,5 @@
       "used_by": []
     }
   },
-  "next_uid": 1028
+  "next_uid": 1029
 }
