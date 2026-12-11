@@ -47,7 +47,7 @@
       "custom_id": "USR-1002",
       "name": "S•√®",
       "username": "ندارد",
-      "country": null,
+      "country": "🇫🇷 فرانسه",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -583,7 +583,7 @@
       "destroyed": false
     },
     "🇫🇷 فرانسه": {
-      "owner": null,
+      "owner": "8306268329",
       "pop": 4000000,
       "destroyed": false
     },
