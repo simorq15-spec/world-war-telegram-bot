@@ -559,7 +559,7 @@
       "custom_id": "USR-1014",
       "name": "Sys",
       "username": "@Arvinsystem2026",
-      "country": null,
+      "country": "🇯🇵 ژاپن",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -637,7 +637,7 @@
       "destroyed": true
     },
     "🇯🇵 ژاپن": {
-      "owner": null,
+      "owner": "115453648",
       "pop": 4000000,
       "destroyed": false
     },
