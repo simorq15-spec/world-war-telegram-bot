@@ -112,6 +112,8 @@ DAILY_COIN_TRANSFER_LIMIT = 5000  # سقف انتقال سکه در روز
 ALLIANCE_CREATE_COST = 500        # هزینه تأسیس اتحاد جدید: ۵۰۰ کوین
 ALLIANCE_MAX_MEMBERS = 8          # حداکثر اعضای هر اتحاد
 UN_RESOLUTION_COST = 300          # هزینه ثبت قطعنامه در سازمان ملل: ۳۰۰ کوین
+SANCTION_WEAPON_COST = 30000      # هزینه تحریم یک سلاح برای حریف: ۳۰,۰۰۰ کوین (۳۰ کا)
+SANCTION_DURATION_SEC = 86400     # مدت زمان تحریم سلاح: ۲۴ ساعت (۸۶,۴۰۰ ثانیه)
 
 # ==============================================================================
 # ۳.۵. مشخصات زیرساخت‌های دولتی و اقتصادی (درآمد ساعتی در حد سلاح متوسط)
@@ -416,6 +418,7 @@ def get_main_menu():
         types.KeyboardButton("🌍 کشورگیری"),
         types.KeyboardButton("🗺 کشورهای ثبت‌شده"),
         types.KeyboardButton("⚔️ حمله"),
+        types.KeyboardButton("🚫 تحریم سلاح"),
         types.KeyboardButton("🏥 بازسازی کشور"),
         types.KeyboardButton("🏛 دولت و اقتصاد"),
         types.KeyboardButton("🤝 اتحادها"),
@@ -455,8 +458,27 @@ def send_country_required_msg(chat_id):
 def format_num(n):
     return f"{int(n):,}"
 
-# ==============================================================================
-# ۶. دستور /start و پنل ادمین
+def cleanup_expired_sanctions(user_data):
+    """حذف خودکار تحریم‌های منقضی‌شده برای یک بازیکن"""
+    sanctions = user_data.get("sanctions")
+    if not isinstance(sanctions, dict):
+        user_data["sanctions"] = {}
+        return {}
+    now_ts = time.time()
+    expired_keys = [w_k for w_k, exp_ts in sanctions.items() if exp_ts <= now_ts]
+    for w_k in expired_keys:
+        del sanctions[w_k]
+    return sanctions
+
+def is_weapon_sanctioned(user_data, weapon_key):
+    """بررسی اینکه آیا سلاح مشخص‌شده برای این بازیکن در تحریم فعال است یا خیر"""
+    sanctions = cleanup_expired_sanctions(user_data)
+    exp_ts = sanctions.get(weapon_key, 0)
+    if exp_ts > time.time():
+        rem_hours = max(1, int((exp_ts - time.time() + 3599) // 3600))
+        return True, rem_hours
+    return False, 0
+
 # ==============================================================================
 @bot.message_handler(commands=['start'])
 def handle_start(message):
@@ -1050,10 +1072,147 @@ def handle_callbacks(call):
             )
             return
 
+    if data.startswith("sanc_t:"):
+        """انتخاب کشور/بازیکن هدف برای تحریم یکی از سلاح‌هایش"""
+        _, idx_str = data.split(":")
+        target_c = ALL_COUNTRIES[int(idx_str)]
+        c_info = db["countries"].get(target_c, {})
+        target_uid = c_info.get("owner")
+
+        if not target_uid or target_uid not in db["users"]:
+            bot.answer_callback_query(call.id, "❌ این کشور حاکم فعالی ندارد!", show_alert=True)
+            return
+
+        if target_uid == uid:
+            bot.answer_callback_query(call.id, "❌ نمی‌توانید کشور خودتان را تحریم کنید!", show_alert=True)
+            return
+
+        target_user = db["users"][target_uid]
+        cleanup_expired_sanctions(target_user)
+
+        markup = types.InlineKeyboardMarkup(row_width=1)
+        for w_key, w_info in WEAPONS.items():
+            is_sanc, rem_h = is_weapon_sanctioned(target_user, w_key)
+            if is_sanc:
+                btn_txt = f"🔒 {w_info['name']} (تحریم‌شده - {rem_h} ساعت باقی)"
+                markup.add(types.InlineKeyboardButton(btn_txt, callback_data="noop"))
+            else:
+                btn_txt = f"🚫 تحریم {w_info['name']} ({format_num(SANCTION_WEAPON_COST)} کوین)"
+                markup.add(types.InlineKeyboardButton(btn_txt, callback_data=f"sanc_w:{idx_str}:{w_key}"))
+
+        markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
+        bot.edit_message_text(
+            f"🚫 **اعمال تحریم تسلیحاتی علیه {target_c}**\n"
+            f"👤 فرمانده هدف: **{target_user['name']}** (`{target_user['custom_id']}`)\n"
+            f"💸 هزینه هر تحریم (۲۴ ساعت): **{format_num(SANCTION_WEAPON_COST)}** کوین\n"
+            f"💰 موجودی شما: **{format_num(user_data['coins'])}** کوین\n\n"
+            f"سلاح مورد نظر برای تحریم را انتخاب کنید:",
+            call.message.chat.id,
+            call.message.message_id,
+            parse_mode="Markdown",
+            reply_markup=markup
+        )
+        return
+
+    if data.startswith("sanc_w:"):
+        """اجرای نهایی تحریم سلاح انتخاب‌شده علیه حریف در ازای ۳۰,۰۰۰ کوین"""
+        _, idx_str, w_key = data.split(":")
+        target_c = ALL_COUNTRIES[int(idx_str)]
+
+        if w_key not in WEAPONS:
+            bot.answer_callback_query(call.id, "❌ سلاح نامعتبر است!", show_alert=True)
+            return
+
+        w_info = WEAPONS[w_key]
+        with db_lock:
+            c_info = db["countries"].get(target_c, {})
+            target_uid = c_info.get("owner")
+            if not target_uid or target_uid not in db["users"]:
+                bot.answer_callback_query(call.id, "❌ این کشور حاکم فعالی ندارد!", show_alert=True)
+                return
+
+            if target_uid == uid:
+                bot.answer_callback_query(call.id, "❌ امکان تحریم خودتان وجود ندارد!", show_alert=True)
+                return
+
+            if user_data["coins"] < SANCTION_WEAPON_COST:
+                bot.answer_callback_query(
+                    call.id,
+                    f"❌ سکه کافی ندارید! تحریم سلاح {format_num(SANCTION_WEAPON_COST)} کوین هزینه دارد.",
+                    show_alert=True
+                )
+                return
+
+            target_user = db["users"][target_uid]
+            already_sanc, rem_h = is_weapon_sanctioned(target_user, w_key)
+            if already_sanc:
+                bot.answer_callback_query(
+                    call.id,
+                    f"⚠️ این سلاح هم‌اکنون تا {rem_h} ساعت دیگر برای این حریف تحریم است!",
+                    show_alert=True
+                )
+                return
+
+            user_data["coins"] -= SANCTION_WEAPON_COST
+            target_user.setdefault("sanctions", {})[w_key] = time.time() + SANCTION_DURATION_SEC
+
+            sanctioner_label = user_data.get("country") or user_data["name"]
+            log_msg = (
+                f"🚫 **تحریم تسلیحاتی بین‌المللی!**\n"
+                f"**{sanctioner_label}** (`{user_data['custom_id']}`) سلاح **{w_info['name']}** را علیه **{target_c}** (`{target_user['custom_id']}`) به مدت ۲۴ ساعت تحریم کرد!\n"
+                f"🕒 {get_iran_time_str()}"
+            )
+            db["war_logs"].insert(0, log_msg)
+            db["war_logs"] = db["war_logs"][:30]
+            trigger_save()
+
+        bot.answer_callback_query(
+            call.id,
+            f"✅ سلاح {w_info['name']} برای {target_c} به مدت ۲۴ ساعت تحریم شد!",
+            show_alert=True
+        )
+        try:
+            bot.delete_message(call.message.chat.id, call.message.message_id)
+        except Exception:
+            pass
+        bot.send_message(
+            call.message.chat.id,
+            f"🚫 **تحریم تسلیحاتی با موفقیت اعمال شد!**\n"
+            f"➖➖➖➖➖➖➖➖➖➖\n"
+            f"🎯 هدف تحریم: **{target_c}** (`{target_user['custom_id']}`)\n"
+            f"🚀 سلاح تحریم‌شده: **{w_info['name']}**\n"
+            f"⏳ مدت تحریم: **۲۴ ساعت**\n"
+            f"💸 هزینه پرداختی: **{format_num(SANCTION_WEAPON_COST)}** کوین\n"
+            f"💰 موجودی باقی‌مانده: **{format_num(user_data['coins'])}** کوین",
+            parse_mode="Markdown",
+            reply_markup=get_main_menu()
+        )
+        try:
+            bot.send_message(
+                int(target_uid),
+                f"🚫 **هشدار تحریم تسلیحاتی!**\n"
+                f"از سوی **{sanctioner_label}** (`{user_data['custom_id']}`) سلاح **{w_info['name']}** به مدت **۲۴ ساعت** برای کشور شما (**{target_c}**) تحریم شد!\n"
+                f"در طول مدت تحریم، امکان استفاده، خرید یا دریافت این سلاح برای شما مسدود است.",
+                parse_mode="Markdown"
+            )
+        except Exception:
+            pass
+        return
+
     if data.startswith("atk_w:"):
         _, idx_str, w_key = data.split(":")
         c_name = ALL_COUNTRIES[int(idx_str)]
         w_info = WEAPONS[w_key]
+
+        is_sanc, rem_h = is_weapon_sanctioned(user_data, w_key)
+        if is_sanc:
+            bot.answer_callback_query(
+                call.id,
+                f"🚫 این سلاح برای شما تحریم است! ({rem_h} ساعت تا پایان تحریم باقی است)",
+                show_alert=True
+            )
+            return
+
         available = user_data["inventory"].get(w_key, 0)
 
         if available <= 0:
@@ -1084,6 +1243,16 @@ def handle_callbacks(call):
     if data.startswith("buy_w:"):
         _, w_key = data.split(":")
         w_info = WEAPONS[w_key]
+
+        is_sanc, rem_h = is_weapon_sanctioned(user_data, w_key)
+        if is_sanc:
+            bot.answer_callback_query(
+                call.id,
+                f"🚫 امکان خرید {w_info['name']} به دلیل تحریم فعال ({rem_h} ساعت باقی‌مانده) وجود ندارد!",
+                show_alert=True
+            )
+            return
+
         max_can_buy = user_data["coins"] // w_info["price"]
 
         if max_can_buy <= 0:
@@ -1610,6 +1779,17 @@ def handle_text_messages(message):
                     )
                     return
 
+                is_sanc, rem_h = is_weapon_sanctioned(user_data, w_key)
+                if is_sanc:
+                    user_states.pop(tg_id, None)
+                    bot.send_message(
+                        message.chat.id,
+                        f"🚫 **حمله لغو شد!** سلاح **{w_info['name']}** برای شما تحریم است ({rem_h} ساعت باقی‌مانده).",
+                        parse_mode="Markdown",
+                        reply_markup=get_main_menu()
+                    )
+                    return
+
                 user_data["inventory"][w_key] -= count
 
                 raw_damage = count * w_info["damage"]
@@ -2012,8 +2192,18 @@ def handle_text_messages(message):
             w_key = state["weapon_key"]
             w_info = WEAPONS[w_key]
 
-            with db_lock:
-                check_and_reset_daily_transfers(user_data)
+            is_sanc, rem_h = is_weapon_sanctioned(user_data, w_key)
+            if is_sanc:
+                user_states.pop(tg_id, None)
+                bot.send_message(
+                    message.chat.id,
+                    f"🚫 امکان انتقال **{w_info['name']}** به دلیل تحریم فعال ({rem_h} ساعت باقی‌مانده) وجود ندارد!",
+                    parse_mode="Markdown",
+                    reply_markup=get_main_menu()
+                )
+                return
+
+            check_and_reset_daily_transfers(user_data)
                 used_today = user_data["daily_transfers"]["weapons"].get(w_key, 0)
                 rem_limit = w_info["daily_limit"] - used_today
 
@@ -2030,6 +2220,17 @@ def handle_text_messages(message):
                     return
 
                 target_data = db["users"][target_uid]
+                target_sanc, t_rem_h = is_weapon_sanctioned(target_data, w_key)
+                if target_sanc:
+                    user_states.pop(tg_id, None)
+                    bot.send_message(
+                        message.chat.id,
+                        f"🚫 انتقال لغو شد! سلاح **{w_info['name']}** برای گیرنده (`{target_data['custom_id']}`) به مدت {t_rem_h} ساعت تحریم است.",
+                        parse_mode="Markdown",
+                        reply_markup=get_main_menu()
+                    )
+                    return
+
                 user_data["inventory"][w_key] -= qty
                 target_data["inventory"][w_key] = target_data["inventory"].get(w_key, 0) + qty
                 user_data["daily_transfers"]["weapons"][w_key] = used_today + qty
@@ -2329,6 +2530,41 @@ def handle_text_messages(message):
             reply_markup=markup
         )
 
+    elif text == "🚫 تحریم سلاح":
+        sanc_targets = []
+        for c_name in ALL_COUNTRIES:
+            c_info = db["countries"].get(c_name, {})
+            owner_id = c_info.get("owner")
+            if owner_id and owner_id != uid and owner_id in db["users"] and not c_info.get("destroyed"):
+                sanc_targets.append(c_name)
+
+        if not sanc_targets:
+            bot.send_message(
+                message.chat.id,
+                "🏳️ در حال حاضر حریف فعالی برای اعمال تحریم تسلیحاتی وجود ندارد!",
+                reply_markup=get_main_menu()
+            )
+            return
+
+        markup = types.InlineKeyboardMarkup(row_width=2)
+        btns = []
+        for c_name in sanc_targets[:36]:
+            idx = ALL_COUNTRIES.index(c_name)
+            btns.append(types.InlineKeyboardButton(c_name, callback_data=f"sanc_t:{idx}"))
+        markup.add(*btns)
+        markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
+
+        bot.send_message(
+            message.chat.id,
+            f"🚫 **سامانه تحریم تسلیحاتی حریفان**\n"
+            f"➖➖➖➖➖➖➖➖➖➖\n"
+            f"💸 هزینه تحریم هر سلاح به مدت ۲۴ ساعت: **{format_num(SANCTION_WEAPON_COST)}** کوین (۳۰ کا)\n"
+            f"💰 موجودی شما: **{format_num(user_data['coins'])}** کوین\n\n"
+            f"کشور/بازیکن حریف را برای انتخاب سلاح تحریمی برگزینید:",
+            parse_mode="Markdown",
+            reply_markup=markup
+        )
+
     elif text == "🏥 بازسازی کشور":
         c_name = user_data["country"]
         c_info = db["countries"][c_name]
@@ -2516,6 +2752,14 @@ def handle_text_messages(message):
         loot_used = user_data["daily_coin_loot"]["count"]
         hourly_income = calc_hourly_income(user_data)
 
+        active_sanctions = cleanup_expired_sanctions(user_data)
+        sanc_lines = []
+        for w_k, exp_ts in active_sanctions.items():
+            if exp_ts > time.time() and w_k in WEAPONS:
+                rem_h = max(1, int((exp_ts - time.time() + 3599) // 3600))
+                sanc_lines.append(f"  🚫 {WEAPONS[w_k]['name']} ({rem_h} ساعت باقی)")
+        sanc_text = "\n".join(sanc_lines) if sanc_lines else "  ✅ بدون تحریم فعال"
+
         profile_msg = (
             f"👤 **پرونده فرماندهی**\n"
             f"➖➖➖➖➖➖➖➖➖➖\n"
@@ -2529,6 +2773,7 @@ def handle_text_messages(message):
             f"☠️ کشورهای فتح/نابود شده: **{user_data['kills']}**\n"
             f"💥 کل تلفات واردشده به دشمنان: **{format_num(user_data['total_damage'])}** نفر\n"
             f"🕒 زمان سرور: {get_iran_time_str()}\n\n"
+            f"🚫 **وضعیت تحریم‌های شما:**\n{sanc_text}\n\n"
             f"🚀 **زرادخانه تسلیحات:**\n{inv_text}"
         )
         bot.send_message(message.chat.id, profile_msg, parse_mode="Markdown", reply_markup=get_main_menu())
