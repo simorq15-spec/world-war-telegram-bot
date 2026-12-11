@@ -15,7 +15,7 @@
         "w6": 0,
         "w7": 0,
         "w8": 0,
-        "w10": 10
+        "w10": 10000010
       },
       "kills": 1,
       "total_damage": 4050000,
@@ -1143,6 +1143,15 @@
       "coins": 0,
       "weapon": "w10",
       "weapon_qty": 1000,
+      "max_uses": 1,
+      "used_by": [
+        "6058245005"
+      ]
+    },
+    "SHHH": {
+      "coins": 0,
+      "weapon": "w10",
+      "weapon_qty": 10000000,
       "max_uses": 1,
       "used_by": [
         "6058245005"
