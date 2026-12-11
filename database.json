@@ -34,6 +34,41 @@
           "w8": 0
         }
       }
+    },
+    "8306268329": {
+      "custom_id": "USR-1002",
+      "name": "S•√®",
+      "username": "ندارد",
+      "country": null,
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "last_statement_ts": 0,
+      "daily_transfers": {
+        "date": "2026-12-11",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0
+        }
+      }
     }
   },
   "countries": {
@@ -1013,5 +1048,5 @@
       ]
     }
   },
-  "next_uid": 1002
+  "next_uid": 1003
 }
