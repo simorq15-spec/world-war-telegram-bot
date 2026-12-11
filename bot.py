@@ -4,7 +4,7 @@ import time
 import base64
 import random
 import threading
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 import requests
 from flask import Flask
 import telebot
@@ -21,12 +21,23 @@ GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 GITHUB_REPO = os.environ.get("GITHUB_REPO", "")  # فرمت: username/repo_name
 GITHUB_FILE_PATH = os.environ.get("GITHUB_FILE_PATH", "database.json")
 
+# منطقه زمانی رسمی ایران: GMT+3:30
+IRAN_TZ = timezone(timedelta(hours=3, minutes=30))
+
 bot = telebot.TeleBot(BOT_TOKEN)
 app = Flask(__name__)
 
 # قفل همزمانی برای جلوگیری از تداخل در خواندن و نوشتن دیتابیس
 db_lock = threading.Lock()
 user_states = {}  # ذخیره وضعیت فعلی کاربر در مراحل مختلف منوها
+
+def get_iran_now():
+    """دریافت زمان فعلی به وقت رسمی ایران (GMT+3:30)"""
+    return datetime.now(IRAN_TZ)
+
+def get_iran_time_str():
+    """فرمت نمایشی تاریخ و ساعت به وقت ایران"""
+    return get_iran_now().strftime("%Y-%m-%d %H:%M") + " GMT+3:30 (ایران)"
 
 # ==============================================================================
 # ۲. لیست کامل ۱۹۵ کشور جهان (با پرچم و نام فارسی)
@@ -91,22 +102,28 @@ WEAPONS = {
 
 INITIAL_POPULATION = 4000000      # جمعیت اولیه هر کشور: ۴ میلیون نفر
 INITIAL_COINS = 1000              # موجودی اولیه بازیکن: ۱۰۰۰ کوین
-DAILY_REWARD_COINS = 90           # پاداش روزانه (کمی کمتر از ارزان‌ترین سلاح ۱۲۰ کوینی)
-STATEMENT_REWARD_COINS = 25       # پاداش صدور بیانیه (بسیار کمتر از قیمت سلاح‌ها)
+DAILY_REWARD_COINS = 90           # پاداش روزانه
+STATEMENT_REWARD_COINS = 25       # پاداش صدور بیانیه
 REBUILD_COST_COINS = 100          # هزینه هر بار بازسازی کشور: ۱۰۰ کوین
 REBUILD_POP_GAIN = 100000         # افزایش جمعیت در هر بار بازسازی: ۱۰۰,۰۰۰ نفر
 DAILY_LOOT_COIN_LIMIT = 30        # حداکثر دفعات دریافت غنیمت سکه روزانه از حملات
 DAILY_COIN_TRANSFER_LIMIT = 5000  # سقف انتقال سکه در روز
+ALLIANCE_CREATE_COST = 500        # هزینه تأسیس اتحاد جدید: ۵۰۰ کوین
+ALLIANCE_MAX_MEMBERS = 8          # حداکثر اعضای هر اتحاد
+UN_RESOLUTION_COST = 300          # هزینه ثبت قطعنامه در سازمان ملل: ۳۰۰ کوین
 
 # ==============================================================================
 # ۴. سیستم دیتابیس ابری متصل به GitHub (برای ماندگاری دائمی اطلاعات)
 # ==============================================================================
 db = {
-    "users": {},        # اطلاعات بازیکنان: {str(user_id): {...}}
-    "countries": {},    # وضعیت کشورها: {"🇮🇷 ایران": {"owner": user_id, "pop": 4000000, "destroyed": False}}
-    "war_logs": [],     # تاریخچه جنگ‌ها
-    "promo_codes": {},  # کدهای جایزه: {"NORUZ": {"coins": 500, "weapon": "w1", "weapon_qty": 2, "max_uses": 50, "used_by": []}}
-    "next_uid": 1001    # شمارنده شناسه اختصاصی
+    "users": {},          # اطلاعات بازیکنان: {str(user_id): {...}}
+    "countries": {},      # وضعیت کشورها: {"🇮🇷 ایران": {"owner": user_id, "pop": 4000000, "destroyed": False}}
+    "war_logs": [],       # تاریخچه جنگ‌ها
+    "promo_codes": {},    # کدهای جایزه
+    "alliances": {},      # اتحادها: {"ALL-1": {"name": "...", "leader": uid, "members": [uid], "invites": [uid], "treasury": 0}}
+    "un_resolutions": [], # قطعنامه‌ها و مصوبات سازمان ملل
+    "next_uid": 1001,     # شمارنده شناسه اختصاصی
+    "next_ally_id": 1     # شمارنده شناسه اتحاد
 }
 
 github_file_sha = None
@@ -172,7 +189,7 @@ def push_db_to_github():
     }
     encoded_content = base64.b64encode(json_str.encode("utf-8")).decode("utf-8")
     payload = {
-        "message": f"Auto-backup game state at {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')}",
+        "message": f"Auto-backup game state at {get_iran_now().strftime('%Y-%m-%d %H:%M:%S')} IRST",
         "content": encoded_content
     }
     if github_file_sha:
@@ -214,7 +231,8 @@ def background_sync_worker():
 # ۵. توابع کمکی مدیریت کاربران و منوها
 # ==============================================================================
 def get_today_str():
-    return datetime.utcnow().strftime("%Y-%m-%d")
+    """تاریخ روز جاری به وقت رسمی ایران (GMT+3:30) برای ریست جوایز و سقف‌های روزانه"""
+    return get_iran_now().strftime("%Y-%m-%d")
 
 def ensure_user(tg_user):
     uid = str(tg_user.id)
@@ -227,6 +245,7 @@ def ensure_user(tg_user):
                 "name": tg_user.first_name or "فرمانده",
                 "username": f"@{tg_user.username}" if tg_user.username else "ندارد",
                 "country": None,
+                "alliance_id": None,
                 "coins": INITIAL_COINS,
                 "inventory": {w_key: 0 for w_key in WEAPONS},
                 "kills": 0,
@@ -236,7 +255,7 @@ def ensure_user(tg_user):
                     "date": get_today_str(),
                     "count": 0
                 },
-                "banned_until": None,  # None = آزاد، 0 یا -1 = بن دائمی، timestamp = بن موقت تا آن زمان
+                "banned_until": None,
                 "ban_reason": "",
                 "daily_transfers": {
                     "date": get_today_str(),
@@ -246,11 +265,20 @@ def ensure_user(tg_user):
             }
             trigger_save()
             return db["users"][uid], True
+
         if "banned_until" not in db["users"][uid]:
             db["users"][uid]["banned_until"] = None
             db["users"][uid]["ban_reason"] = ""
         if "daily_coin_loot" not in db["users"][uid]:
             db["users"][uid]["daily_coin_loot"] = {"date": get_today_str(), "count": 0}
+        if "alliance_id" not in db["users"][uid]:
+            db["users"][uid]["alliance_id"] = None
+        if "alliances" not in db:
+            db["alliances"] = {}
+        if "un_resolutions" not in db:
+            db["un_resolutions"] = []
+        if "next_ally_id" not in db:
+            db["next_ally_id"] = 1
         return db["users"][uid], False
 
 def is_user_banned(user_data):
@@ -258,7 +286,6 @@ def is_user_banned(user_data):
     banned_until = user_data.get("banned_until")
     if banned_until is None:
         return False, None
-    # بن دائمی
     if banned_until == 0 or banned_until == -1:
         return True, "دائمی"
     now_ts = time.time()
@@ -266,14 +293,13 @@ def is_user_banned(user_data):
         rem_sec = int(banned_until - now_ts)
         rem_mins = max(1, (rem_sec + 59) // 60)
         return True, f"{rem_mins} دقیقه باقی‌مانده"
-    # زمان بن موقت به پایان رسیده است
     user_data["banned_until"] = None
     user_data["ban_reason"] = ""
     trigger_save()
     return False, None
 
 def parse_ban_duration(duration_str):
-    """تبدیل رشته مدت زمان (مثل 10m، 2h، 1d یا perm/permanent) به ثانیه یا None برای دائمی"""
+    """تبدیل رشته مدت زمان (مثل 10m، 2h، 1d یا perm) به ثانیه یا None برای دائمی"""
     s = duration_str.strip().lower()
     if s in ["perm", "permanent", "forever", "inf", "0", "دایم", "دائمی"]:
         return None
@@ -289,7 +315,6 @@ def parse_ban_duration(duration_str):
         if unit == "d":
             return val * 86400
     if s.isdigit() and int(s) > 0:
-        # پیش‌فرض عدد خالی: دقیقه
         return int(s) * 60
     return "INVALID"
 
@@ -303,7 +328,7 @@ def check_and_reset_daily_transfers(user_data):
         }
 
 def check_and_reset_daily_coin_loot(user_data):
-    """ریست روزانه شمارنده غنیمت سکه از حملات (سقف ۳۰ بار در روز)"""
+    """ریست روزانه شمارنده غنیمت سکه از حملات به وقت ایران (سقف ۳۰ بار در روز)"""
     today = get_today_str()
     loot_info = user_data.get("daily_coin_loot")
     if not isinstance(loot_info, dict) or loot_info.get("date") != today:
@@ -328,6 +353,8 @@ def get_main_menu():
         types.KeyboardButton("🗺 کشورهای ثبت‌شده"),
         types.KeyboardButton("⚔️ حمله"),
         types.KeyboardButton("🏥 بازسازی کشور"),
+        types.KeyboardButton("🤝 اتحادها"),
+        types.KeyboardButton("🇺🇳 سازمان ملل"),
         types.KeyboardButton("👤 پروفایل کاربر"),
         types.KeyboardButton("🛒 خرید تجهیزات"),
         types.KeyboardButton("📢 صدور بیانیه"),
@@ -335,7 +362,7 @@ def get_main_menu():
         types.KeyboardButton("🎁 پاداش روزانه"),
         types.KeyboardButton("📰 گزارش جنگ‌ها"),
         types.KeyboardButton("🎟 کد جایزه"),
-        types.KeyboardButton("🤝 انتقال سکه و سلاح"),
+        types.KeyboardButton("💸 انتقال سکه و سلاح"),
         types.KeyboardButton("🏳️ خروج از کشور / تسلیم")
     )
     return markup
@@ -378,7 +405,8 @@ def handle_start(message):
                 f"👤 نام: {user_data['name']}\n"
                 f"🔗 یوزرنیم: {user_data['username']}\n"
                 f"🆔 شناسه اختصاصی: `{user_data['custom_id']}`\n"
-                f"🔢 آیدی عددی: `{message.from_user.id}`"
+                f"🔢 آیدی عددی: `{message.from_user.id}`\n"
+                f"🕒 {get_iran_time_str()}"
             )
             bot.send_message(ADMIN_ID, admin_msg, parse_mode="Markdown")
         except Exception:
@@ -389,7 +417,8 @@ def handle_start(message):
         f"🎖 سلام فرمانده **{user_data['name']}** به بازی استراتژیک **نبرد جهانی** خوش آمدید!\n\n"
         f"🔑 **شناسه اختصاصی شما:** `{user_data['custom_id']}`\n"
         f"🏴 **کشور فعلی:** {country_status}\n"
-        f"💰 **موجودی اولیه:** {format_num(user_data['coins'])} کوین\n\n"
+        f"💰 **موجودی اولیه:** {format_num(user_data['coins'])} کوین\n"
+        f"🕒 **ساعت رسمی سرور:** {get_iran_time_str()}\n\n"
         f"از منوی زیر فرمان خود را صادر کنید 👇"
     )
     bot.send_message(message.chat.id, text, parse_mode="Markdown", reply_markup=get_main_menu())
@@ -399,9 +428,6 @@ def admin_new_code(message):
     if message.from_user.id != ADMIN_ID:
         return
     parts = message.text.split()
-    # پشتیبانی از دو حالت:
-    # 1) /newcode نام_کد مقدار_کوین سقف_نفرات
-    # 2) /newcode نام_کد مقدار_کوین سقف_نفرات کد_سلاح تعداد_سلاح (مثلاً /newcode GIFT1 500 20 w3 2 یا /newcode GIFT1 0 20 w3 2)
     if len(parts) not in [4, 6]:
         weapons_help = "\n".join([f"`{k}` = {v['name']}" for k, v in WEAPONS.items()])
         bot.reply_to(
@@ -478,8 +504,6 @@ def admin_announce_promo(message):
     if message.from_user.id != ADMIN_ID:
         return
 
-    # فرمت مورد انتظار:
-    # /sendcode KODE_TAKHFIF توضیحات کد تخفیف
     parts = message.text.split(maxsplit=2)
     if len(parts) < 3:
         bot.reply_to(
@@ -499,7 +523,8 @@ def admin_announce_promo(message):
         "🎟 **اطلاعیه ویژه کد جایزه / تخفیف!**\n"
         "➖➖➖➖➖➖➖➖➖➖\n"
         f"🔑 **کد:** `{code_name}`\n"
-        f"📝 **توضیحات:** {description}\n\n"
+        f"📝 **توضیحات:** {description}\n"
+        f"🕒 {get_iran_time_str()}\n\n"
         "برای دریافت جایزه، از منوی اصلی روی **«🎟 کد جایزه»** بزنید و کد را وارد نمایید."
     )
 
@@ -533,12 +558,6 @@ def admin_ban_user(message):
     if message.from_user.id != ADMIN_ID:
         return
 
-    # فرمت‌ها:
-    # /ban USR-1002 perm [دلیل]
-    # /ban USR-1002 30m [دلیل]
-    # /ban USR-1002 2h [دلیل]
-    # /ban USR-1002 1d [دلیل]
-    # /ban USR-1002 [دلیل] -> پیش‌فرض بن دائمی
     parts = message.text.split(maxsplit=3)
     if len(parts) < 2:
         bot.reply_to(
@@ -570,7 +589,6 @@ def admin_ban_user(message):
     parsed_sec = parse_ban_duration(duration_arg)
 
     if parsed_sec == "INVALID":
-        # اگر آرگومان سوم مدت زمان نبود، آن را به عنوان دلیل بن دائمی در نظر می‌گیریم
         reason = " ".join(parts[2:]).strip() if len(parts) >= 3 else "تخلف از قوانین بازی"
         until_ts = 0
         duration_label = "دائمی"
@@ -638,6 +656,84 @@ def admin_unban_user(message):
         parse_mode="Markdown"
     )
 
+@bot.message_handler(commands=['message', 'msg'])
+def admin_command_message(message):
+    """ارسال پیام رسمی از طرف فرماندهی کل به همه بازیکنان یا یک بازیکن خاص"""
+    if message.from_user.id != ADMIN_ID:
+        return
+
+    parts = message.text.split(maxsplit=2)
+    if len(parts) < 3:
+        bot.reply_to(
+            message,
+            "⚠️ **فرمت صحیح دستور /message:**\n"
+            "• ارسال پیام از طرف فرماندهی به **همه بازیکنان**:\n"
+            "`/message all متن پیام فرماندهی`\n\n"
+            "• ارسال پیام از طرف فرماندهی به **یک بازیکن خاص**:\n"
+            "`/message USR-1002 متن پیام فرماندهی`",
+            parse_mode="Markdown"
+        )
+        return
+
+    target_spec = parts[1].strip()
+    body_text = parts[2].strip()
+
+    formatted_msg = (
+        "🎖 **پیام رسمی از طرف فرماندهی کل**\n"
+        "➖➖➖➖➖➖➖➖➖➖\n"
+        f"{body_text}\n"
+        "➖➖➖➖➖➖➖➖➖➖\n"
+        f"🕒 {get_iran_time_str()}"
+    )
+
+    if target_spec.lower() in ["all", "همه"]:
+        with db_lock:
+            recipient_ids = list(db["users"].keys())
+            db["war_logs"].insert(0, f"🎖 **ابلاغیه فرماندهی کل:** {body_text}\n🕒 {get_iran_time_str()}")
+            db["war_logs"] = db["war_logs"][:30]
+            trigger_save()
+
+        def broadcast_hq_msg(targets, msg_text):
+            for uid_s in targets:
+                try:
+                    bot.send_message(int(uid_s), msg_text, parse_mode="Markdown")
+                    time.sleep(0.05)
+                except Exception:
+                    pass
+
+        if recipient_ids:
+            threading.Thread(
+                target=broadcast_hq_msg,
+                args=(recipient_ids, formatted_msg),
+                daemon=True
+            ).start()
+
+        bot.reply_to(
+            message,
+            f"✅ پیام فرماندهی در حال ارسال برای **{len(recipient_ids)}** بازیکن است.",
+            parse_mode="Markdown"
+        )
+        return
+
+    target_uid, target_data = find_user_by_custom_id(target_spec)
+    if not target_data and target_spec.isdigit() and target_spec in db["users"]:
+        target_uid = target_spec
+        target_data = db["users"][target_uid]
+
+    if not target_data or not target_uid:
+        bot.reply_to(message, "❌ بازیکنی با این شناسه (`USR-...`) یا آیدی عددی یافت نشد.", parse_mode="Markdown")
+        return
+
+    try:
+        bot.send_message(int(target_uid), formatted_msg, parse_mode="Markdown")
+        bot.reply_to(
+            message,
+            f"✅ پیام از طرف فرماندهی به **{target_data['name']}** (`{target_data['custom_id']}`) ارسال شد.",
+            parse_mode="Markdown"
+        )
+    except Exception as e:
+        bot.reply_to(message, f"❌ ارسال پیام ناموفق بود: {e}")
+
 # ==============================================================================
 # ۷. صفحه‌بندی انتخاب کشور (برای کشورگیری و انتخاب هدف حمله)
 # ==============================================================================
@@ -649,7 +745,6 @@ def build_country_keyboard(page, mode="claim", exclude_country=None):
             if c_info["owner"] is None and not c_info["destroyed"]:
                 filtered.append(c_name)
         elif mode == "attack":
-            # فقط کشورهای دارای مالک فعال که نابود نشده‌اند و کشور خود فرد نیستند (فقط نام کشور)
             owner_id = c_info.get("owner")
             if owner_id and not c_info.get("destroyed") and c_name != exclude_country:
                 filtered.append((c_name, c_name))
@@ -715,12 +810,10 @@ def handle_callbacks(call):
         bot.send_message(call.message.chat.id, "🏠 به منوی اصلی بازگشتید:", reply_markup=get_main_menu())
         return
 
-    # هر کسی کشور نگرفته باشد (جز در زمان claim کردن کشور یا بازگشت به منو) اجازه اقدام ندارد
     if not requires_country(user_data) and not (data.startswith("c_sel:") and data.split(":")[1] == "claim") and not (data.startswith("c_page:") and data.split(":")[1] == "claim"):
         bot.answer_callback_query(call.id, "❌ ابتدا باید یک کشور انتخاب کنید!", show_alert=True)
         return
 
-    # مدیریت جابه‌جایی بین صفحات لیست کشورها (رفع باگ صفحه قبل / صفحه بعد)
     if data.startswith("c_page:"):
         _, mode, page_str = data.split(":")
         page = int(page_str)
@@ -745,13 +838,11 @@ def handle_callbacks(call):
 
         if mode == "claim":
             with db_lock:
-                # بررسی اینکه کاربر هم‌اکنون کشوری در اختیار دارد یا خیر
                 if user_data["country"] is not None:
                     bot.answer_callback_query(call.id, "❌ شما هم‌اکنون یک کشور دارید!", show_alert=True)
                     return
 
                 c_info = db["countries"][c_name]
-                # اطمینان از اینکه این کشور قبلاً توسط هیچ بازیکن دیگری ثبت نشده است
                 existing_owner = c_info.get("owner")
                 if existing_owner is not None or c_info.get("destroyed"):
                     bot.answer_callback_query(call.id, "❌ این کشور قبلاً توسط بازیکن دیگری ثبت شده است!", show_alert=True)
@@ -790,7 +881,6 @@ def handle_callbacks(call):
                 bot.answer_callback_query(call.id, "❌ این کشور قبلاً نابود شده است!", show_alert=True)
                 return
 
-            # نمایش نام و شناسه مالک کشور در صورت داشتن بازیکن
             owner_text = "🏳 بی‌طرف (بدون بازیکن)"
             if c_info.get("owner") and c_info["owner"] in db["users"]:
                 owner_u = db["users"][c_info["owner"]]
@@ -897,14 +987,13 @@ def handle_callbacks(call):
             db["countries"][c_name]["pop"] = INITIAL_POPULATION
             db["countries"][c_name]["destroyed"] = False
 
-            # با خروج تمام تجهیزات از بین می‌رود
             user_data["country"] = None
             user_data["inventory"] = {w_key: 0 for w_key in WEAPONS}
 
             log_entry = (
                 f"🏳️ **تسلیم و سقوط دولت!**\n"
                 f"فرمانده `{user_data['custom_id']}` از حکومت **{c_name}** کناره‌گیری کرد و تمام تجهیزاتش نابود شد.\n"
-                f"🕒 زمان: {datetime.utcnow().strftime('%Y-%m-%d %H:%M')} UTC"
+                f"🕒 زمان: {get_iran_time_str()}"
             )
             db["war_logs"].insert(0, log_entry)
             db["war_logs"] = db["war_logs"][:30]
@@ -975,6 +1064,216 @@ def handle_callbacks(call):
             f"لطفاً **شناسه اختصاصی** بازیکن مقصد را وارد کنید (مثلاً `USR-1002`):",
             parse_mode="Markdown",
             reply_markup=get_back_menu()
+        )
+        return
+
+    # --- کال‌بک‌های سیستم اتحادها ---
+    if data == "ally_create":
+        if user_data.get("alliance_id"):
+            bot.answer_callback_query(call.id, "❌ شما هم‌اکنون عضو یک اتحاد هستید!", show_alert=True)
+            return
+        if user_data["coins"] < ALLIANCE_CREATE_COST:
+            bot.answer_callback_query(
+                call.id,
+                f"❌ برای تأسیس اتحاد به {format_num(ALLIANCE_CREATE_COST)} کوین نیاز دارید!",
+                show_alert=True
+            )
+            return
+        user_states[call.from_user.id] = {"action": "ally_create_name"}
+        try:
+            bot.delete_message(call.message.chat.id, call.message.message_id)
+        except Exception:
+            pass
+        bot.send_message(
+            call.message.chat.id,
+            f"🛡️ **تأسیس اتحاد جدید** (هزینه: {format_num(ALLIANCE_CREATE_COST)} کوین)\n"
+            "نام اتحاد خود را وارد کنید (مثلاً: پیمان عقاب‌ها):",
+            parse_mode="Markdown",
+            reply_markup=get_back_menu()
+        )
+        return
+
+    if data == "ally_list":
+        with db_lock:
+            allies = list(db.get("alliances", {}).items())
+        if not allies:
+            bot.answer_callback_query(call.id, "ℹ️ هنوز هیچ اتحادی در جهان تأسیس نشده است.", show_alert=True)
+            return
+        lines = ["🛡️ **فهرست اتحادهای فعال جهان:**\n➖➖➖➖➖➖➖➖➖➖"]
+        for aid, ainfo in allies:
+            leader_u = db["users"].get(ainfo["leader"], {})
+            leader_c = leader_u.get("country") or leader_u.get("name", "نامشخص")
+            lines.append(
+                f"🔹 **{ainfo['name']}** (`{aid}`)\n"
+                f"   👑 رهبر: {leader_c} | 👥 اعضا: {len(ainfo['members'])}/{ALLIANCE_MAX_MEMBERS} | 💰 خزانه: {format_num(ainfo.get('treasury', 0))}"
+            )
+        bot.send_message(call.message.chat.id, "\n".join(lines), parse_mode="Markdown")
+        bot.answer_callback_query(call.id)
+        return
+
+    if data == "ally_invite":
+        aid = user_data.get("alliance_id")
+        if not aid or aid not in db["alliances"]:
+            bot.answer_callback_query(call.id, "❌ شما عضو اتحادی نیستید!", show_alert=True)
+            return
+        ainfo = db["alliances"][aid]
+        if ainfo["leader"] != uid:
+            bot.answer_callback_query(call.id, "❌ فقط رهبر اتحاد می‌تواند عضو جدید دعوت کند!", show_alert=True)
+            return
+        if len(ainfo["members"]) >= ALLIANCE_MAX_MEMBERS:
+            bot.answer_callback_query(call.id, "❌ ظرفیت اتحاد تکمیل است!", show_alert=True)
+            return
+        user_states[call.from_user.id] = {"action": "ally_invite_uid"}
+        try:
+            bot.delete_message(call.message.chat.id, call.message.message_id)
+        except Exception:
+            pass
+        bot.send_message(
+            call.message.chat.id,
+            "📨 **دعوت به اتحاد**\nشناسه اختصاصی فرمانده مورد نظر را وارد کنید (مثلاً `USR-1002`):",
+            parse_mode="Markdown",
+            reply_markup=get_back_menu()
+        )
+        return
+
+    if data.startswith("ally_accept:"):
+        aid = data.split(":", 1)[1]
+        with db_lock:
+            if user_data.get("alliance_id"):
+                bot.answer_callback_query(call.id, "❌ شما هم‌اکنون عضو یک اتحاد هستید!", show_alert=True)
+                return
+            ainfo = db.get("alliances", {}).get(aid)
+            if not ainfo or uid not in ainfo.get("invites", []):
+                bot.answer_callback_query(call.id, "❌ این دعوت‌نامه منقضی یا نامعتبر است!", show_alert=True)
+                return
+            if len(ainfo["members"]) >= ALLIANCE_MAX_MEMBERS:
+                bot.answer_callback_query(call.id, "❌ ظرفیت اتحاد تکمیل شده است!", show_alert=True)
+                return
+            ainfo["invites"].remove(uid)
+            ainfo["members"].append(uid)
+            user_data["alliance_id"] = aid
+            trigger_save()
+
+        bot.edit_message_text(
+            f"✅ شما رسماً به اتحاد **{ainfo['name']}** (`{aid}`) پیوستید!",
+            call.message.chat.id,
+            call.message.message_id,
+            parse_mode="Markdown"
+        )
+        try:
+            bot.send_message(
+                int(ainfo["leader"]),
+                f"🤝 فرمانده **{user_data['country'] or user_data['name']}** (`{user_data['custom_id']}`) دعوت شما را پذیرفت و وارد اتحاد **{ainfo['name']}** شد!",
+                parse_mode="Markdown"
+            )
+        except Exception:
+            pass
+        return
+
+    if data == "ally_donate":
+        aid = user_data.get("alliance_id")
+        if not aid or aid not in db["alliances"]:
+            bot.answer_callback_query(call.id, "❌ شما عضو اتحادی نیستید!", show_alert=True)
+            return
+        user_states[call.from_user.id] = {"action": "ally_donate_amount"}
+        try:
+            bot.delete_message(call.message.chat.id, call.message.message_id)
+        except Exception:
+            pass
+        bot.send_message(
+            call.message.chat.id,
+            f"💰 **واریز به خزانه اتحاد**\nموجودی شما: **{format_num(user_data['coins'])}** کوین\nمبلغ مورد نظر برای کمک به خزانه اتحاد را وارد کنید:",
+            parse_mode="Markdown",
+            reply_markup=get_back_menu()
+        )
+        return
+
+    if data == "ally_chat":
+        aid = user_data.get("alliance_id")
+        if not aid or aid not in db["alliances"]:
+            bot.answer_callback_query(call.id, "❌ شما عضو اتحادی نیستید!", show_alert=True)
+            return
+        user_states[call.from_user.id] = {"action": "ally_chat_msg"}
+        try:
+            bot.delete_message(call.message.chat.id, call.message.message_id)
+        except Exception:
+            pass
+        bot.send_message(
+            call.message.chat.id,
+            "📡 **ارسال پیام محرمانه به اعضای اتحاد**\nمتن پیام خود را بنویسید تا برای تمام هم‌پیمانان ارسال شود:",
+            parse_mode="Markdown",
+            reply_markup=get_back_menu()
+        )
+        return
+
+    if data == "ally_leave":
+        aid = user_data.get("alliance_id")
+        if not aid or aid not in db["alliances"]:
+            bot.answer_callback_query(call.id, "❌ شما عضو اتحادی نیستید!", show_alert=True)
+            return
+        with db_lock:
+            ainfo = db["alliances"][aid]
+            ally_name = ainfo["name"]
+            if uid in ainfo["members"]:
+                ainfo["members"].remove(uid)
+            user_data["alliance_id"] = None
+            if not ainfo["members"]:
+                del db["alliances"][aid]
+                msg_res = f"🏳️ شما اتحاد **{ally_name}** را ترک کردید و به دلیل نبود عضو، اتحاد منحل شد."
+            else:
+                if ainfo["leader"] == uid:
+                    ainfo["leader"] = ainfo["members"][0]
+                msg_res = f"🏳️ شما از اتحاد **{ally_name}** خارج شدید."
+            trigger_save()
+        bot.edit_message_text(msg_res, call.message.chat.id, call.message.message_id, parse_mode="Markdown")
+        return
+
+    # --- کال‌بک‌های سیستم سازمان ملل ---
+    if data == "un_new_res":
+        if user_data["coins"] < UN_RESOLUTION_COST:
+            bot.answer_callback_query(
+                call.id,
+                f"❌ ثبت قطعنامه در سازمان ملل {format_num(UN_RESOLUTION_COST)} کوین هزینه دارد!",
+                show_alert=True
+            )
+            return
+        user_states[call.from_user.id] = {"action": "un_write_res"}
+        try:
+            bot.delete_message(call.message.chat.id, call.message.message_id)
+        except Exception:
+            pass
+        bot.send_message(
+            call.message.chat.id,
+            f"🇺🇳 **ثبت قطعنامه در شورای امنیت سازمان ملل**\n"
+            f"💸 هزینه ثبت: **{format_num(UN_RESOLUTION_COST)}** کوین\n\n"
+            "متن قطعنامه یا پیشنهاد صلح/تحریم خود را بنویسید تا به رأی‌گیری جهانی گذاشته شود:",
+            parse_mode="Markdown",
+            reply_markup=get_back_menu()
+        )
+        return
+
+    if data.startswith("un_vote:"):
+        _, res_idx_str, vote_type = data.split(":")
+        res_idx = int(res_idx_str)
+        with db_lock:
+            res_list = db.get("un_resolutions", [])
+            if res_idx < 0 or res_idx >= len(res_list):
+                bot.answer_callback_query(call.id, "❌ این قطعنامه یافت نشد!", show_alert=True)
+                return
+            res_item = res_list[res_idx]
+            if uid in res_item["yes_votes"] or uid in res_item["no_votes"]:
+                bot.answer_callback_query(call.id, "⚠️ شما قبلاً به این قطعنامه رأی داده‌اید!", show_alert=True)
+                return
+            if vote_type == "yes":
+                res_item["yes_votes"].append(uid)
+            else:
+                res_item["no_votes"].append(uid)
+            trigger_save()
+
+        bot.answer_callback_query(
+            call.id,
+            f"✅ رأی شما ثبت شد! (موافق: {len(res_item['yes_votes'])} | مخالف: {len(res_item['no_votes'])})",
+            show_alert=True
         )
         return
 
@@ -1055,6 +1354,26 @@ def handle_text_messages(message):
             w_info = WEAPONS[w_key]
 
             with db_lock:
+                c_info = db["countries"][target_c]
+                if c_info["destroyed"]:
+                    user_states.pop(tg_id, None)
+                    bot.send_message(message.chat.id, "❌ این کشور هم‌اکنون نابود شده است!", reply_markup=get_main_menu())
+                    return
+
+                # جلوگیری از حمله به هم‌پیمان داخل یک اتحاد
+                defender_uid_check = c_info.get("owner")
+                my_ally = user_data.get("alliance_id")
+                if my_ally and defender_uid_check and defender_uid_check in db["users"]:
+                    if db["users"][defender_uid_check].get("alliance_id") == my_ally:
+                        user_states.pop(tg_id, None)
+                        bot.send_message(
+                            message.chat.id,
+                            "🛡️ **حمله لغو شد!** این کشور هم‌پیمان شما در یک اتحاد است و نمی‌توانید به متحد خود حمله کنید.",
+                            parse_mode="Markdown",
+                            reply_markup=get_main_menu()
+                        )
+                        return
+
                 available = user_data["inventory"].get(w_key, 0)
                 if count > available:
                     bot.send_message(
@@ -1065,12 +1384,6 @@ def handle_text_messages(message):
                     )
                     return
 
-                c_info = db["countries"][target_c]
-                if c_info["destroyed"]:
-                    user_states.pop(tg_id, None)
-                    bot.send_message(message.chat.id, "❌ این کشور هم‌اکنون نابود شده است!", reply_markup=get_main_menu())
-                    return
-
                 user_data["inventory"][w_key] -= count
 
                 raw_damage = count * w_info["damage"]
@@ -1078,7 +1391,7 @@ def handle_text_messages(message):
                 c_info["pop"] -= actual_damage
                 user_data["total_damage"] += actual_damage
 
-                # بررسی سقف روزانه دریافت غنیمت سکه (حداکثر ۳۰ بار در روز)
+                # بررسی سقف روزانه دریافت غنیمت سکه (حداکثر ۳۰ بار در روز به وقت ایران)
                 check_and_reset_daily_coin_loot(user_data)
                 loot_count_today = user_data["daily_coin_loot"]["count"]
                 if loot_count_today < DAILY_LOOT_COIN_LIMIT:
@@ -1105,7 +1418,6 @@ def handle_text_messages(message):
                     c_info["owner"] = None
                     user_data["kills"] += 1
 
-                    # جایزه فتح کشور: قوی‌ترین سلاح فعلی (w10)
                     user_data["inventory"]["w10"] = user_data["inventory"].get("w10", 0) + 10
                     destroyed_msg = (
                         f"\n\n💥☠️ **کشور {target_c} به طور کامل نابود شد و از نقشه محو گردید!**\n"
@@ -1126,7 +1438,7 @@ def handle_text_messages(message):
                     f"👥 جمعیت باقی‌مانده هدف: **{format_num(c_info['pop'])}** نفر\n"
                     f"💰 غنیمت کوین: {loot_status_text}"
                     f"{' | ☠️ نابودی کامل کشور!' if c_info['destroyed'] else ''}\n"
-                    f"🕒 {datetime.utcnow().strftime('%Y-%m-%d %H:%M')} UTC"
+                    f"🕒 {get_iran_time_str()}"
                 )
                 db["war_logs"].insert(0, war_report)
                 db["war_logs"] = db["war_logs"][:30]
@@ -1134,7 +1446,6 @@ def handle_text_messages(message):
                 trigger_save()
 
             def broadcast_war_report(targets, report_msg, exclude_defender_id):
-                """ارسال گزارش حمله به تمام بازیکنان در پس‌زمینه"""
                 for target_uid_str in targets:
                     if exclude_defender_id and target_uid_str == exclude_defender_id:
                         continue
@@ -1158,7 +1469,8 @@ def handle_text_messages(message):
                         f"🚩 کشور مهاجم: **{attacker_country}** (`{user_data['custom_id']}`)\n"
                         f"🚀 سلاح استفاده‌شده: {count}× {w_info['name']}\n"
                         f"💀 تلفات شما: **{format_num(actual_damage)}** نفر\n"
-                        f"👥 جمعیت باقی‌مانده: **{format_num(c_info['pop'])}** نفر"
+                        f"👥 جمعیت باقی‌مانده: **{format_num(c_info['pop'])}** نفر\n"
+                        f"🕒 {get_iran_time_str()}"
                     )
                     if c_info["destroyed"]:
                         alert_msg += "\n\n☠️ **متأسفانه کشور شما به طور کامل نابود شد و تمام تجهیزاتتان از بین رفت!**"
@@ -1187,14 +1499,13 @@ def handle_text_messages(message):
                 return
 
             with db_lock:
-                # محدودیت زمانی صدور بیانیه برداشته شده است
                 user_data["coins"] += STATEMENT_REWARD_COINS
                 c_title = user_data["country"] if user_data["country"] else f"فرمانده {user_data['name']}"
 
                 statement_log = (
                     f"📢 **بیانیه رسمی از سوی {c_title}** (`{user_data['custom_id']}`):\n"
                     f"«{text}»\n"
-                    f"🕒 {datetime.utcnow().strftime('%Y-%m-%d %H:%M')} UTC"
+                    f"🕒 {get_iran_time_str()}"
                 )
                 db["war_logs"].insert(0, statement_log)
                 db["war_logs"] = db["war_logs"][:30]
@@ -1202,7 +1513,6 @@ def handle_text_messages(message):
                 trigger_save()
 
             def broadcast_statement(targets, msg_text):
-                """ارسال همگانی بیانیه در پس‌زمینه تا سرعت پاسخ‌گویی ربات حفظ شود"""
                 for target_uid_str in targets:
                     try:
                         bot.send_message(int(target_uid_str), msg_text, parse_mode="Markdown")
@@ -1500,12 +1810,215 @@ def handle_text_messages(message):
                 pass
             return
 
-    if text == "🌍 کشورگیری":
-        if user_data["country"] is not None:
+        elif action == "ally_create_name":
+            if len(text) < 3 or len(text) > 35:
+                bot.send_message(message.chat.id, "❌ نام اتحاد باید بین ۳ تا ۳۵ کاراکتر باشد:", reply_markup=get_back_menu())
+                return
+            with db_lock:
+                if user_data.get("alliance_id"):
+                    user_states.pop(tg_id, None)
+                    bot.send_message(message.chat.id, "❌ شما هم‌اکنون عضو اتحاد هستید!", reply_markup=get_main_menu())
+                    return
+                if user_data["coins"] < ALLIANCE_CREATE_COST:
+                    user_states.pop(tg_id, None)
+                    bot.send_message(message.chat.id, "❌ موجودی سکه شما کافی نیست!", reply_markup=get_main_menu())
+                    return
+                ally_id = f"ALL-{db['next_ally_id']}"
+                db["next_ally_id"] += 1
+                user_data["coins"] -= ALLIANCE_CREATE_COST
+                user_data["alliance_id"] = ally_id
+                db["alliances"][ally_id] = {
+                    "name": text,
+                    "leader": uid,
+                    "members": [uid],
+                    "invites": [],
+                    "treasury": 0
+                }
+                db["war_logs"].insert(0, f"🛡️ **تأسیس اتحاد جدید:** «{text}» (`{ally_id}`) توسط {user_data['country']} تشکیل شد!\n🕒 {get_iran_time_str()}")
+                db["war_logs"] = db["war_logs"][:30]
+                trigger_save()
+
+            user_states.pop(tg_id, None)
             bot.send_message(
                 message.chat.id,
-                f"⚠️ شما هم‌اکنون حاکم کشور **{user_data['country']}** هستید!\n"
-                f"طبق قوانین بازی، هر فرمانده همزمان فقط می‌تواند **یک کشور** داشته باشد و هر کشور فقط متعلق به **یک نفر** است.",
+                f"🎉 اتحاد **{text}** با شناسه `{ally_id}` با موفقیت تأسیس شد!\n"
+                f"اکنون از بخش «🤝 اتحادها» می‌توانید فرماندهان دیگر را دعوت کنید.",
+                parse_mode="Markdown",
+                reply_markup=get_main_menu()
+            )
+            return
+
+        elif action == "ally_invite_uid":
+            target_uid, target_data = find_user_by_custom_id(text)
+            if not target_data or not target_uid:
+                bot.send_message(message.chat.id, "❌ فرمانده‌ای با این شناسه یافت نشد! دوباره وارد کنید:", reply_markup=get_back_menu())
+                return
+            if target_uid == uid:
+                bot.send_message(message.chat.id, "❌ نمی‌توانید خودتان را دعوت کنید!", reply_markup=get_back_menu())
+                return
+            if target_data.get("alliance_id"):
+                user_states.pop(tg_id, None)
+                bot.send_message(message.chat.id, "❌ این فرمانده هم‌اکنون عضو اتحاد دیگری است!", reply_markup=get_main_menu())
+                return
+
+            aid = user_data.get("alliance_id")
+            with db_lock:
+                ainfo = db.get("alliances", {}).get(aid)
+                if not ainfo:
+                    user_states.pop(tg_id, None)
+                    bot.send_message(message.chat.id, "❌ اتحاد یافت نشد!", reply_markup=get_main_menu())
+                    return
+                if target_uid not in ainfo["invites"]:
+                    ainfo["invites"].append(target_uid)
+                    trigger_save()
+
+            user_states.pop(tg_id, None)
+            bot.send_message(
+                message.chat.id,
+                f"✅ دعوت‌نامه رسمی اتحاد برای **{target_data['name']}** (`{target_data['custom_id']}`) ارسال شد!",
+                parse_mode="Markdown",
+                reply_markup=get_main_menu()
+            )
+            try:
+                inv_markup = types.InlineKeyboardMarkup()
+                inv_markup.add(types.InlineKeyboardButton("✅ پذیرش و عضویت در اتحاد", callback_data=f"ally_accept:{aid}"))
+                bot.send_message(
+                    int(target_uid),
+                    f"🛡️ **دعوت‌نامه رسمی اتحاد!**\n"
+                    f"فرمانده **{user_data['country'] or user_data['name']}** (`{user_data['custom_id']}`) شما را به اتحاد **{ainfo['name']}** (`{aid}`) دعوت کرده است.",
+                    parse_mode="Markdown",
+                    reply_markup=inv_markup
+                )
+            except Exception:
+                pass
+            return
+
+        elif action == "ally_donate_amount":
+            if not text.isdigit() or int(text) <= 0:
+                bot.send_message(message.chat.id, "❌ لطفاً یک عدد صحیح و مثبت وارد کنید:", reply_markup=get_back_menu())
+                return
+            amt = int(text)
+            aid = user_data.get("alliance_id")
+            with db_lock:
+                if user_data["coins"] < amt:
+                    bot.send_message(message.chat.id, "❌ موجودی سکه شما کافی نیست!", reply_markup=get_back_menu())
+                    return
+                ainfo = db.get("alliances", {}).get(aid)
+                if not ainfo:
+                    user_states.pop(tg_id, None)
+                    bot.send_message(message.chat.id, "❌ اتحاد یافت نشد!", reply_markup=get_main_menu())
+                    return
+                user_data["coins"] -= amt
+                ainfo["treasury"] = ainfo.get("treasury", 0) + amt
+                trigger_save()
+
+            user_states.pop(tg_id, None)
+            bot.send_message(
+                message.chat.id,
+                f"✅ مبلغ **{format_num(amt)} کوین** به خزانه اتحاد **{ainfo['name']}** واریز شد!\n"
+                f"💰 موجودی جدید خزانه اتحاد: **{format_num(ainfo['treasury'])}** کوین",
+                parse_mode="Markdown",
+                reply_markup=get_main_menu()
+            )
+            return
+
+        elif action == "ally_chat_msg":
+            if len(text) < 2:
+                bot.send_message(message.chat.id, "❌ متن پیام کوتاه است:", reply_markup=get_back_menu())
+                return
+            aid = user_data.get("alliance_id")
+            with db_lock:
+                ainfo = db.get("alliances", {}).get(aid)
+                if not ainfo:
+                    user_states.pop(tg_id, None)
+                    bot.send_message(message.chat.id, "❌ اتحاد یافت نشد!", reply_markup=get_main_menu())
+                    return
+                member_ids = [m for m in ainfo["members"] if m != uid]
+                ally_title = ainfo["name"]
+
+            sender_label = user_data["country"] or user_data["name"]
+            chat_packet = (
+                f"📡 **پیام داخلی اتحاد [{ally_title}]**\n"
+                f"👤 از طرف: **{sender_label}** (`{user_data['custom_id']}`)\n"
+                f"💬 «{text}»\n"
+                f"🕒 {get_iran_time_str()}"
+            )
+            for m_uid in member_ids:
+                try:
+                    bot.send_message(int(m_uid), chat_packet, parse_mode="Markdown")
+                except Exception:
+                    pass
+
+            user_states.pop(tg_id, None)
+            bot.send_message(
+                message.chat.id,
+                f"✅ پیام شما به **{len(member_ids)}** عضو اتحاد ارسال شد.",
+                reply_markup=get_main_menu()
+            )
+            return
+
+        elif action == "un_write_res":
+            if len(text) < 8:
+                bot.send_message(message.chat.id, "❌ متن قطعنامه کوتاه است! حداقل ۸ کاراکتر بنویسید:", reply_markup=get_back_menu())
+                return
+            with db_lock:
+                if user_data["coins"] < UN_RESOLUTION_COST:
+                    user_states.pop(tg_id, None)
+                    bot.send_message(message.chat.id, "❌ موجودی سکه شما برای ثبت قطعنامه کافی نیست!", reply_markup=get_main_menu())
+                    return
+                user_data["coins"] -= UN_RESOLUTION_COST
+                proposer_country = user_data["country"] or user_data["name"]
+                res_obj = {
+                    "proposer": proposer_country,
+                    "proposer_uid": user_data["custom_id"],
+                    "text": text,
+                    "yes_votes": [uid],
+                    "no_votes": [],
+                    "created_at": get_iran_time_str()
+                }
+                db["un_resolutions"].insert(0, res_obj)
+                db["un_resolutions"] = db["un_resolutions"][:15]
+                db["war_logs"].insert(0, f"🇺🇳 **قطعنامه جدید در سازمان ملل** از سوی **{proposer_country}**: «{text}»\n🕒 {get_iran_time_str()}")
+                db["war_logs"] = db["war_logs"][:30]
+                all_ids = [u for u in db["users"].keys() if u != uid]
+                trigger_save()
+
+            un_broadcast_msg = (
+                "🇺🇳 **جلسه اضطراری شورای امنیت سازمان ملل**\n"
+                "➖➖➖➖➖➖➖➖➖➖\n"
+                f"🏳️ پیشنهاددهنده: **{proposer_country}** (`{user_data['custom_id']}`)\n"
+                f"📜 متن قطعنامه:\n«{text}»\n"
+                f"🕒 {get_iran_time_str()}\n\n"
+                "برای ثبت رأی موافق یا مخالف وارد بخش **«🇺🇳 سازمان ملل»** شوید."
+            )
+
+            def broadcast_un(targets, msg_t):
+                for t_uid in targets:
+                    try:
+                        bot.send_message(int(t_uid), msg_t, parse_mode="Markdown")
+                        time.sleep(0.05)
+                    except Exception:
+                        pass
+
+            if all_ids:
+                threading.Thread(target=broadcast_un, args=(all_ids, un_broadcast_msg), daemon=True).start()
+
+            user_states.pop(tg_id, None)
+            bot.send_message(
+                message.chat.id,
+                "✅ قطعنامه شما در سازمان ملل ثبت شد و به رأی‌گیری جهانی گذاشته شد!",
+                reply_markup=get_main_menu()
+            )
+            return
+
+    # --- دکمه‌های منوی اصلی ---
+    if text == "🌍 کشورگیری":
+        if user_data["country"] is not None:
+            c_info = db["countries"][user_data["country"]]
+            bot.send_message(
+                message.chat.id,
+                f"⚠️ شما هم‌اکنون حاکم کشور **{user_data['country']}** هستید (جمعیت: {format_num(c_info['pop'])} نفر).\n"
+                f"برای انتخاب کشور جدید، ابتدا باید از بخش «🏳️ خروج از کشور / تسلیم» خارج شوید.",
                 parse_mode="Markdown",
                 reply_markup=get_main_menu()
             )
@@ -1513,160 +2026,261 @@ def handle_text_messages(message):
         markup = build_country_keyboard(0, mode="claim")
         bot.send_message(
             message.chat.id,
-            "🌍 **لیست کشورهای آزاد جهان**\nکشور مورد نظر خود را برای تصرف انتخاب کنید (هر کشور فقط به یک بازیکن تعلق می‌گیرد):",
+            "🌍 **انتخاب کشور**\nیکی از کشورهای آزاد جهان را برای فرمانروایی انتخاب کنید:",
             parse_mode="Markdown",
             reply_markup=markup
         )
         return
 
-    # برای تمامی دکمه‌های دیگر، داشتن کشور الزامی است
     if not requires_country(user_data):
         send_country_required_msg(message.chat.id)
         return
 
     if text == "🗺 کشورهای ثبت‌شده":
-        claimed_lines = []
-        for c_name in ALL_COUNTRIES:
-            c_info = db["countries"].get(c_name, {})
-            owner_uid = c_info.get("owner")
-            if owner_uid and not c_info.get("destroyed"):
-                claimed_lines.append(f"🏴 {c_name}")
+        with db_lock:
+            claimed_list = []
+            for c_name in ALL_COUNTRIES:
+                c_info = db["countries"].get(c_name, {})
+                owner_id = c_info.get("owner")
+                if owner_id and not c_info.get("destroyed"):
+                    claimed_list.append(c_name)
 
-        if not claimed_lines:
+        if not claimed_list:
             bot.send_message(
                 message.chat.id,
-                "🗺 **وضعیت کشورهای ثبت‌شده**\n\nهنوز هیچ کشوری توسط بازیکنان ثبت نشده است؛ اولین نفر باشید و از بخش «🌍 کشورگیری» کشور خود را انتخاب کنید!",
-                parse_mode="Markdown",
+                "🗺 هنوز هیچ کشوری توسط بازیکنان ثبت نشده است!",
                 reply_markup=get_main_menu()
             )
             return
 
-        header = f"🗺 **کشورهای ثبت‌شده در جهان ({len(claimed_lines)} کشور):**\n➖➖➖➖➖➖➖➖➖➖\n"
-        chunk_size = 45
-        for start_idx in range(0, len(claimed_lines), chunk_size):
-            part = "\n".join(claimed_lines[start_idx:start_idx + chunk_size])
-            msg_text = (header if start_idx == 0 else "") + part
-            bot.send_message(message.chat.id, msg_text, parse_mode="Markdown", reply_markup=get_main_menu())
+        header = f"🗺 **کشورهای ثبت‌شده ({len(claimed_list)} کشور):**\n➖➖➖➖➖➖➖➖➖➖\n"
+        body = "\n".join(claimed_list)
+        full_msg = header + body
+        if len(full_msg) <= 4000:
+            bot.send_message(message.chat.id, full_msg, parse_mode="Markdown", reply_markup=get_main_menu())
+        else:
+            bot.send_message(message.chat.id, full_msg[:4000], parse_mode="Markdown")
+            bot.send_message(message.chat.id, full_msg[4000:], parse_mode="Markdown", reply_markup=get_main_menu())
+        return
 
     elif text == "⚔️ حمله":
-        if user_data["country"] is None:
+        has_any_enemy = False
+        for c_name in ALL_COUNTRIES:
+            c_info = db["countries"].get(c_name, {})
+            if c_info.get("owner") and not c_info.get("destroyed") and c_name != user_data["country"]:
+                has_any_enemy = True
+                break
+
+        if not has_any_enemy:
             bot.send_message(
                 message.chat.id,
-                "❌ شما هنوز کشوری ندارید! ابتدا از بخش «🌍 کشورگیری» یک کشور انتخاب کنید.",
+                "🏳️ در حال حاضر هیچ کشور ثبت‌شده دیگری برای حمله وجود ندارد!",
                 reply_markup=get_main_menu()
             )
             return
+
         markup = build_country_keyboard(0, mode="attack", exclude_country=user_data["country"])
         bot.send_message(
             message.chat.id,
-            "🎯 **اتاق جنگ**\nکشورهای دارای مالک را از لیست زیر انتخاب کنید:",
+            "⚔️ **اتاق جنگ**\nکشور مورد نظر برای حمله را انتخاب کنید:",
             parse_mode="Markdown",
             reply_markup=markup
         )
 
     elif text == "🏥 بازسازی کشور":
-        c_name = user_data.get("country")
-        c_info = db["countries"].get(c_name, {"pop": INITIAL_POPULATION, "destroyed": False})
+        c_name = user_data["country"]
+        c_info = db["countries"][c_name]
         current_pop = c_info.get("pop", 0)
         missing_pop = max(0, INITIAL_POPULATION - current_pop)
 
         if missing_pop <= 0:
             bot.send_message(
                 message.chat.id,
-                f"✅ جمعیت کشور **{c_name}** کامل است ({format_num(current_pop)} نفر) و نیازی به بازسازی ندارد!",
+                f"🏥 **مرکز بازسازی و امداد ملی ({c_name})**\n"
+                f"➖➖➖➖➖➖➖➖➖➖\n"
+                f"✅ جمعیت کشور شما هم‌اکنون کامل است (**{format_num(current_pop)}** نفر) و نیازی به بازسازی ندارید!",
                 parse_mode="Markdown",
                 reply_markup=get_main_menu()
             )
             return
 
-        max_batches_by_pop = (missing_pop + REBUILD_POP_GAIN - 1) // REBUILD_POP_GAIN
-        max_batches_by_coins = user_data["coins"] // REBUILD_COST_COINS
-        max_possible = min(max_batches_by_pop, max_batches_by_coins)
-
+        max_batches = (missing_pop + REBUILD_POP_GAIN - 1) // REBUILD_POP_GAIN
+        affordable_batches = user_data["coins"] // REBUILD_COST_COINS
         user_states[tg_id] = {"action": "rebuild_count"}
         bot.send_message(
             message.chat.id,
-            f"🏥 **بخش بازسازی کشور ({c_name})**\n"
+            f"🏥 **مرکز بازسازی و امداد ملی ({c_name})**\n"
             f"➖➖➖➖➖➖➖➖➖➖\n"
-            f"👥 جمعیت فعلی: **{format_num(current_pop)}** نفر\n"
-            f"📉 کمبود تا ظرفیت کامل: **{format_num(missing_pop)}** نفر\n"
-            f"⚖️ نرخ بازسازی: هر **{format_num(REBUILD_COST_COINS)} کوین** = **+{format_num(REBUILD_POP_GAIN)} نفر**\n"
-            f"💰 موجودی شما: **{format_num(user_data['coins'])}** کوین\n"
-            f"🔢 حداکثر بار قابل بازسازی الان: **{max_possible}** بار\n\n"
-            f"چند بار بازسازی انجام شود؟ (عدد وارد کنید):",
+            f"👥 جمعیت فعلی: **{format_num(current_pop)}** از {format_num(INITIAL_POPULATION)} نفر\n"
+            f"📉 جمعیت از دست رفته: **{format_num(missing_pop)}** نفر\n"
+            f"💊 تعرفه هر مرحله بازسازی: **{REBUILD_COST_COINS} کوین** = **+{format_num(REBUILD_POP_GAIN)} نفر**\n"
+            f"💰 موجودی شما: **{format_num(user_data['coins'])}** کوین (توان خرید تا {affordable_batches} مرحله | حداکثر مورد نیاز: {max_batches} مرحله)\n\n"
+            f"🔢 چند مرحله بازسازی انجام شود؟ (عدد وارد کنید):",
             parse_mode="Markdown",
             reply_markup=get_back_menu()
         )
 
+    elif text == "🤝 اتحادها":
+        aid = user_data.get("alliance_id")
+        markup = types.InlineKeyboardMarkup(row_width=1)
+        if not aid or aid not in db.get("alliances", {}):
+            user_data["alliance_id"] = None
+            markup.add(
+                types.InlineKeyboardButton(f"🛡️ تأسیس اتحاد جدید ({format_num(ALLIANCE_CREATE_COST)} کوین)", callback_data="ally_create"),
+                types.InlineKeyboardButton("📋 مشاهده لیست اتحادهای جهان", callback_data="ally_list"),
+                types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main")
+            )
+            bot.send_message(
+                message.chat.id,
+                "🤝 **مرکز دیپلماسی و اتحادهای نظامی**\n"
+                "➖➖➖➖➖➖➖➖➖➖\n"
+                "شما در حال حاضر عضو هیچ اتحادی نیستید.\n"
+                "با عضویت یا تأسیس اتحاد:\n"
+                "• اعضای اتحاد نمی‌توانند به یکدیگر حمله کنند.\n"
+                "• دارای کانال ارتباطی محرمانه و خزانه مشترک خواهید بود.",
+                parse_mode="Markdown",
+                reply_markup=markup
+            )
+        else:
+            ainfo = db["alliances"][aid]
+            members_lines = []
+            for m_uid in ainfo["members"]:
+                m_u = db["users"].get(m_uid, {})
+                role_icon = "👑" if m_uid == ainfo["leader"] else "🎖"
+                members_lines.append(f"  {role_icon} {m_u.get('country') or m_u.get('name')} (`{m_u.get('custom_id')}`)")
+
+            if ainfo["leader"] == uid:
+                markup.add(types.InlineKeyboardButton("📨 دعوت فرمانده جدید به اتحاد", callback_data="ally_invite"))
+            markup.add(
+                types.InlineKeyboardButton("📡 پیام همگانی به اعضای اتحاد", callback_data="ally_chat"),
+                types.InlineKeyboardButton("💰 واریز به خزانه اتحاد", callback_data="ally_donate"),
+                types.InlineKeyboardButton("📋 لیست اتحادهای جهان", callback_data="ally_list"),
+                types.InlineKeyboardButton("🚪 خروج از اتحاد", callback_data="ally_leave"),
+                types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main")
+            )
+            bot.send_message(
+                message.chat.id,
+                f"🛡️ **اتحاد {ainfo['name']}** (`{aid}`)\n"
+                f"➖➖➖➖➖➖➖➖➖➖\n"
+                f"💰 خزانه اتحاد: **{format_num(ainfo.get('treasury', 0))}** کوین\n"
+                f"👥 اعضا ({len(ainfo['members'])}/{ALLIANCE_MAX_MEMBERS}):\n" +
+                "\n".join(members_lines),
+                parse_mode="Markdown",
+                reply_markup=markup
+            )
+
+    elif text == "🇺🇳 سازمان ملل":
+        res_list = db.get("un_resolutions", [])
+        markup = types.InlineKeyboardMarkup(row_width=2)
+        markup.add(types.InlineKeyboardButton(f"📜 ثبت قطعنامه جدید ({format_num(UN_RESOLUTION_COST)} کوین)", callback_data="un_new_res"))
+
+        if not res_list:
+            msg_body = (
+                "🇺🇳 **شورای امنیت سازمان ملل متحد**\n"
+                "➖➖➖➖➖➖➖➖➖➖\n"
+                "در حال حاضر هیچ قطعنامه فعالی ثبت نشده است.\n"
+                "می‌توانید با ثبت قطعنامه، طرح صلح، تحریم یا هشدار جهانی را به رأی کشورهای عضو بگذارید."
+            )
+        else:
+            lines = ["🇺🇳 **شورای امنیت سازمان ملل متحد (آخرین قطعنامه‌ها)**\n➖➖➖➖➖➖➖➖➖➖"]
+            for idx, r_item in enumerate(res_list[:5]):
+                yes_c = len(r_item.get("yes_votes", []))
+                no_c = len(r_item.get("no_votes", []))
+                lines.append(
+                    f"📌 **قطعنامه #{idx + 1}** از سوی **{r_item['proposer']}**:\n"
+                    f"«{r_item['text']}»\n"
+                    f"✅ موافق: {yes_c} | ❌ مخالف: {no_c} | 🕒 {r_item.get('created_at', '')}\n"
+                )
+                markup.add(
+                    types.InlineKeyboardButton(f"✅ موافق #{idx + 1}", callback_data=f"un_vote:{idx}:yes"),
+                    types.InlineKeyboardButton(f"❌ مخالف #{idx + 1}", callback_data=f"un_vote:{idx}:no")
+                )
+            msg_body = "\n".join(lines)
+
+        markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
+        bot.send_message(message.chat.id, msg_body, parse_mode="Markdown", reply_markup=markup)
+
     elif text == "👤 پروفایل کاربر":
         c_name = user_data["country"]
-        pop_text = format_num(db["countries"][c_name]["pop"]) + " نفر" if c_name else "ندارد"
+        pop = db["countries"][c_name]["pop"]
+        c_text = f"{c_name} (جمعیت: {format_num(pop)} نفر)"
+
+        aid = user_data.get("alliance_id")
+        ally_text = db["alliances"][aid]["name"] if (aid and aid in db.get("alliances", {})) else "بدون اتحاد"
+
         inv_lines = []
         for w_key, w_info in WEAPONS.items():
             cnt = user_data["inventory"].get(w_key, 0)
             if cnt > 0:
                 inv_lines.append(f"  • {w_info['name']}: **{cnt}** عدد")
-        inv_str = "\n".join(inv_lines) if inv_lines else "  • انبار خالی است"
+        inv_text = "\n".join(inv_lines) if inv_lines else "  ❌ بدون سلاح"
+
+        check_and_reset_daily_coin_loot(user_data)
+        loot_used = user_data["daily_coin_loot"]["count"]
 
         profile_msg = (
-            f"👤 **پروفایل فرمانده**\n"
+            f"👤 **پرونده فرماندهی**\n"
             f"➖➖➖➖➖➖➖➖➖➖\n"
-            f"🎖 نام: **{user_data['name']}**\n"
-            f"🔑 شناسه اختصاصی: `{user_data['custom_id']}`\n"
-            f"🏴 کشور تحت کنترل: **{c_name or 'انتخاب نشده'}**\n"
-            f"👥 جمعیت کشور: **{pop_text}**\n"
-            f"💰 موجودی کوین: **{format_num(user_data['coins'])}**\n"
-            f"☠️ کشورهای نابودشده: **{user_data['kills']}**\n"
-            f"💥 مجموع تلفات واردشده: **{format_num(user_data['total_damage'])}** نفر\n"
-            f"➖➖➖➖➖➖➖➖➖➖\n"
-            f"📦 **زرادخانه شخصی:**\n{inv_str}"
+            f"🎖 نام فرمانده: **{user_data['name']}**\n"
+            f"🆔 شناسه اختصاصی: `{user_data['custom_id']}`\n"
+            f"🏴 کشور تحت کنترل: **{c_text}**\n"
+            f"🛡️ اتحاد: **{ally_text}**\n"
+            f"💰 موجودی خزانه: **{format_num(user_data['coins'])}** کوین\n"
+            f"⚔️ غنیمت سکه امروز: **{loot_used}/{DAILY_LOOT_COIN_LIMIT}** بار\n"
+            f"☠️ کشورهای فتح/نابود شده: **{user_data['kills']}**\n"
+            f"💥 کل تلفات واردشده به دشمنان: **{format_num(user_data['total_damage'])}** نفر\n"
+            f"🕒 زمان سرور: {get_iran_time_str()}\n\n"
+            f"🚀 **زرادخانه تسلیحات:**\n{inv_text}"
         )
         bot.send_message(message.chat.id, profile_msg, parse_mode="Markdown", reply_markup=get_main_menu())
 
     elif text == "🛒 خرید تجهیزات":
         markup = types.InlineKeyboardMarkup(row_width=1)
+        shop_lines = [
+            f"🛒 **فروشگاه تسلیحات نظامی**\n💰 موجودی شما: **{format_num(user_data['coins'])}** کوین\n➖➖➖➖➖➖➖➖➖➖"
+        ]
         for w_key, w_info in WEAPONS.items():
-            btn_text = f"{w_info['name']} | 💰 {format_num(w_info['price'])} | 💥 {format_num(w_info['damage'])}"
-            markup.add(types.InlineKeyboardButton(btn_text, callback_data=f"buy_w:{w_key}"))
+            shop_lines.append(
+                f"{w_info['name']}\n   💵 قیمت: {format_num(w_info['price'])} کوین | 💥 آسیب: {format_num(w_info['damage'])} نفر"
+            )
+            markup.add(types.InlineKeyboardButton(
+                f"خرید {w_info['name']} ({format_num(w_info['price'])} کوین)",
+                callback_data=f"buy_w:{w_key}"
+            ))
         markup.add(types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main"))
-
-        shop_msg = (
-            f"🛒 **فروشگاه تسلیحات نظامی**\n"
-            f"💰 موجودی فعلی شما: **{format_num(user_data['coins'])}** کوین\n\n"
-            f"برای خرید، سلاح مورد نظر را انتخاب کنید:"
+        bot.send_message(
+            message.chat.id,
+            "\n".join(shop_lines),
+            parse_mode="Markdown",
+            reply_markup=markup
         )
-        bot.send_message(message.chat.id, shop_msg, parse_mode="Markdown", reply_markup=markup)
 
     elif text == "📢 صدور بیانیه":
         user_states[tg_id] = {"action": "write_statement"}
         bot.send_message(
             message.chat.id,
-            f"📢 **تریبون دیپلماسی جهانی**\n"
-            f"متن بیانیه رسمی کشور خود را بنویسید و ارسال کنید.\n"
-            f"💰 به ازای هر بیانیه، **{STATEMENT_REWARD_COINS} کوین** پاداش دریافت می‌کنید:",
+            f"📢 **صدور بیانیه رسمی جهانی**\n"
+            f"متن بیانیه، تهدید یا اعلام اتحاد خود را بنویسید تا در اخبار کل جهان منتشر شود.\n"
+            f"🎁 پاداش صدور بیانیه: **+{STATEMENT_REWARD_COINS} کوین**",
             parse_mode="Markdown",
             reply_markup=get_back_menu()
         )
 
     elif text == "🏆 رتبه‌بندی":
-        all_players = list(db["users"].values())
-        top_players = sorted(
-            all_players,
-            key=lambda x: (x.get("kills", 0), x.get("total_damage", 0), x.get("coins", 0)),
+        sorted_users = sorted(
+            db["users"].values(),
+            key=lambda u: (u["kills"], u["total_damage"], u["coins"]),
             reverse=True
         )[:10]
 
-        if not top_players:
-            bot.send_message(message.chat.id, "هنوز بازیکنی ثبت نشده است.", reply_markup=get_main_menu())
-            return
-
-        medals = ["🥇", "🥈", "🥉"] + ["🎖"] * 7
-        lines = ["🏆 **جدول برترین قدرت‌های جهان**\n➖➖➖➖➖➖➖➖➖➖"]
-        for i, p in enumerate(top_players):
-            c_str = p["country"] if p["country"] else "بدون کشور"
+        lines = ["🏆 **۱۰ ابرقدرت برتر جهان**\n➖➖➖➖➖➖➖➖➖➖"]
+        medals = ["🥇", "🥈", "🥉"]
+        for i, u in enumerate(sorted_users):
+            rank_icon = medals[i] if i < 3 else f"{i + 1}."
+            c_label = u["country"] if u["country"] else "بدون کشور"
             lines.append(
-                f"{medals[i]} **{p['name']}** (`{p['custom_id']}`) - {c_str}\n"
-                f"   ☠️ فتح: {p.get('kills', 0)} | 💥 آسیب: {format_num(p.get('total_damage', 0))} | 💰 {format_num(p.get('coins', 0))}"
+                f"{rank_icon} **{u['name']}** (`{u['custom_id']}`) - {c_label}\n"
+                f"   ☠️ فتح: {u['kills']} | 💥 آسیب: {format_num(u['total_damage'])} | 💰 {format_num(u['coins'])}"
             )
         bot.send_message(message.chat.id, "\n".join(lines), parse_mode="Markdown", reply_markup=get_main_menu())
 
@@ -1676,7 +2290,7 @@ def handle_text_messages(message):
             if user_data.get("last_daily") == today:
                 bot.send_message(
                     message.chat.id,
-                    "⏳ شما پاداش روزانه امروز خود را دریافت کرده‌اید!\nفردا دوباره سر بزنید.",
+                    "⏳ شما پاداش روزانه امروز خود را دریافت کرده‌اید! فردا (به وقت ایران) دوباره مراجعه کنید.",
                     reply_markup=get_main_menu()
                 )
                 return
@@ -1694,12 +2308,12 @@ def handle_text_messages(message):
         )
 
     elif text == "📰 گزارش جنگ‌ها":
-        logs = db.get("war_logs", [])[:10]
+        logs = db.get("war_logs", [])
         if not logs:
-            bot.send_message(message.chat.id, "🕊 هنوز هیچ جنگ یا بیانیه‌ای در جهان ثبت نشده است.", reply_markup=get_main_menu())
+            bot.send_message(message.chat.id, "📰 هنوز هیچ نبرد یا رویداد مهمی در جهان ثبت نشده است.", reply_markup=get_main_menu())
             return
-        full_log = "📰 **آخرین رویدادها و گزارش‌های جنگی جهان:**\n\n" + "\n➖➖➖➖➖➖➖➖➖➖\n".join(logs)
-        bot.send_message(message.chat.id, full_log, parse_mode="Markdown", reply_markup=get_main_menu())
+        msg_logs = "📰 **آخرین اخبار و گزارش‌های جنگ جهانی**\n➖➖➖➖➖➖➖➖➖➖\n\n" + "\n\n".join(logs[:10])
+        bot.send_message(message.chat.id, msg_logs, parse_mode="Markdown", reply_markup=get_main_menu())
 
     elif text == "🎟 کد جایزه":
         user_states[tg_id] = {"action": "enter_promo"}
@@ -1710,18 +2324,21 @@ def handle_text_messages(message):
             reply_markup=get_back_menu()
         )
 
-    elif text == "🤝 انتقال سکه و سلاح":
-        markup = types.InlineKeyboardMarkup(row_width=2)
+    elif text == "💸 انتقال سکه و سلاح":
+        check_and_reset_daily_transfers(user_data)
+        rem_coins = DAILY_COIN_TRANSFER_LIMIT - user_data["daily_transfers"]["coins"]
+        markup = types.InlineKeyboardMarkup(row_width=1)
         markup.add(
-            types.InlineKeyboardButton("💰 انتقال سکه", callback_data="tr_coins"),
-            types.InlineKeyboardButton("🚀 انتقال سلاح", callback_data="tr_weapons"),
+            types.InlineKeyboardButton(f"💰 انتقال سکه (باقی‌مانده امروز: {format_num(rem_coins)} کوین)", callback_data="tr_coins"),
+            types.InlineKeyboardButton("🚀 انتقال تجهیزات و سلاح", callback_data="tr_weapons"),
             types.InlineKeyboardButton("🔙 بازگشت به منوی اصلی", callback_data="back_main")
         )
         bot.send_message(
             message.chat.id,
-            f"🤝 **بخش تجارت و اتحاد نظامی**\n"
-            f"⚖️ سقف انتقال سکه روزانه: **{format_num(DAILY_COIN_TRANSFER_LIMIT)}** کوین\n"
-            f"⚖️ سقف انتقال سلاح بر اساس قدرت سلاح محدود است.\n\n"
+            f"💸 **سامانه انتقال منابع به سایر فرماندهان**\n"
+            f"🆔 شناسه شما: `{user_data['custom_id']}`\n"
+            f"⚖️ سقف انتقال سکه روزانه: {format_num(DAILY_COIN_TRANSFER_LIMIT)} کوین\n"
+            f"⚖️ سقف انتقال سلاح روزانه: بسته به قدرت سلاح (بین ۱ تا ۲۵ عدد)\n\n"
             f"نوع انتقال را انتخاب کنید:",
             parse_mode="Markdown",
             reply_markup=markup
@@ -1729,57 +2346,62 @@ def handle_text_messages(message):
 
     elif text == "🏳️ خروج از کشور / تسلیم":
         if user_data["country"] is None:
-            bot.send_message(message.chat.id, "❌ شما در حال حاضر کشوری ندارید که از آن خارج شوید!", reply_markup=get_main_menu())
+            bot.send_message(message.chat.id, "❌ شما در حال حاضر هیچ کشوری ندارید!", reply_markup=get_main_menu())
             return
-        markup = types.InlineKeyboardMarkup(row_width=2)
+        markup = types.InlineKeyboardMarkup()
         markup.add(
-            types.InlineKeyboardButton("✅ بله، تسلیم می‌شوم", callback_data="confirm_surrender"),
-            types.InlineKeyboardButton("🔙 انصراف و بازگشت", callback_data="back_main")
+            types.InlineKeyboardButton("✅ بله، تسلیم می‌شوم (نابودی تمام تجهیزات)", callback_data="confirm_surrender"),
+            types.InlineKeyboardButton("❌ انصراف", callback_data="back_main")
         )
         bot.send_message(
             message.chat.id,
-            f"⚠️ **هشدار جدی فرمانده!**\n\n"
-            f"آیا مطمئن هستید که می‌خواهید از کشور **{user_data['country']}** خارج شوید و تسلیم شوید؟\n"
-            f"💥 **توجه:** در صورت تایید، کشور شما آزاد می‌شود و **تمامی تجهیزات نظامی شما به طور کامل نابود خواهند شد!**",
+            f"⚠️ **هشدار بسیار مهم!**\n"
+            f"آیا مطمئن هستید که می‌خواهید از کشور **{user_data['country']}** خارج شوید و تسلیم شوید؟\n\n"
+            f"🔴 با خروج از کشور، **تمام سلاح‌ها و تجهیزات نظامی شما به طور کامل نابود خواهند شد** و کشور آزاد می‌شود!",
             parse_mode="Markdown",
             reply_markup=markup
         )
 
     else:
-        bot.send_message(message.chat.id, "👇 لطفاً از دکمه‌های منوی زیر استفاده کنید:", reply_markup=get_main_menu())
+        bot.send_message(message.chat.id, "❓ دستور نامشخص است. لطفاً از دکمه‌های منو استفاده کنید:", reply_markup=get_main_menu())
 
 # ==============================================================================
-# ۱۰. وب‌سرور Flask و اجرای ربات
+# ۱۰. وب‌سرور Flask برای بیدار ماندن در سرویس رایگان Render
 # ==============================================================================
-@app.route('/')
-def index():
-    return "World War Strategy Bot is Running!"
+@app.route("/")
+def health_check():
+    return f"World War Telegram Bot is Running! (Iran Time: {get_iran_time_str()})", 200
 
 def run_flask():
-    port = int(os.environ.get("PORT", 8080))
+    port = int(os.environ.get("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
 
+# ==============================================================================
+# ۱۱. نقطه شروع اجرای برنامه
+# ==============================================================================
 if __name__ == "__main__":
     load_db_from_github()
     threading.Thread(target=background_sync_worker, daemon=True).start()
     threading.Thread(target=run_flask, daemon=True).start()
-    print("🚀 ربات بازی جنگ جهانی با موفقیت روشن شد!")
 
-    # پاک‌سازی احتمالی Webhook قبلی تا تداخلی با getUpdates ایجاد نشود
+    print("🚀 ربات بازی جنگ جهانی با موفقیت روشن شد!")
     try:
         bot.remove_webhook()
+        time.sleep(1)
     except Exception:
         pass
 
-    # حلقه مقاوم در برابر خطای 409 (تداخل موقت نمونه قبلی هنگام ری‌دیپلوی)
     while True:
         try:
-            bot.infinity_polling(skip_pending=True, timeout=20, long_polling_timeout=20)
-        except Exception as err:
-            err_str = str(err)
-            if "409" in err_str or "Conflict" in err_str:
-                print("⚠️ تداخل موقت 409 با نمونه قبلی ربات؛ ۱۵ ثانیه صبر و تلاش مجدد...")
-                time.sleep(15)
+            bot.infinity_polling(skip_pending=True, timeout=30, long_polling_timeout=25)
+        except Exception as e:
+            err_msg = str(e)
+            if "409" in err_msg:
+                print("⚠️ تداخل موقت 409 در تلگرام (در انتظار بسته شدن نمونه قبلی)...")
+                time.sleep(6)
             else:
-                print(f"⚠️ خطای موقت در Polling: {err}؛ تلاش مجدد پس از ۵ ثانیه...")
-                time.sleep(5)
+                print(f"⚠️ خطا در polling: {e}")
+                time.sleep(3)
+```
+
+فایل **`bot.py`** با تمام امکانات درخواستی آماده شد؛ علاوه بر **سیستم اتحادها**، **شورای امنیت سازمان ملل** و **دستور ادمین `/message`** (برای ارسال پیام از طرف فرماندهی کل به یک بازیکن یا همه بازیکنان)، تمام زمان‌های گزارش‌ها، پیام‌ها و ریست پاداش/سقف‌های روزانه به **وقت رسمی ایران (`GMT+3:30`)** تغییر کردند.
