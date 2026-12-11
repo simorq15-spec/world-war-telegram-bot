@@ -1262,6 +1262,50 @@
           "w10": 0
         }
       }
+    },
+    "6333285024": {
+      "custom_id": "USR-1030",
+      "name": "Aran",
+      "username": "@Dojima_16",
+      "country": null,
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "daily_coin_loot": {
+        "date": "2026-12-11",
+        "count": 0
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-11",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0
+        }
+      }
     }
   },
   "countries": {
@@ -2309,5 +2353,5 @@
       "used_by": []
     }
   },
-  "next_uid": 1030
+  "next_uid": 1031
 }
