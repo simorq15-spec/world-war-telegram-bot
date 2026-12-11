@@ -84,7 +84,7 @@
       "custom_id": "USR-1003",
       "name": "game pro",
       "username": "@Twwtaha1919",
-      "country": null,
+      "country": "🇧🇹 بوتان",
       "coins": 1025,
       "inventory": {
         "w1": 0,
@@ -113,6 +113,12 @@
           "w7": 0,
           "w8": 0
         }
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_coin_loot": {
+        "date": "2026-12-11",
+        "count": 0
       }
     },
     "7110937828": {
@@ -601,7 +607,7 @@
       "destroyed": false
     },
     "🇧🇹 بوتان": {
-      "owner": null,
+      "owner": "7623630780",
       "pop": 4000000,
       "destroyed": false
     },
