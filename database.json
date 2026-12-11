@@ -509,7 +509,7 @@
       "custom_id": "USR-1013",
       "name": "𝑯𝒐𝒔𝒆𝒊𝒏",
       "username": "@Mr_hosein13",
-      "country": null,
+      "country": "🇷🇺 روسیه",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -562,7 +562,7 @@
       "destroyed": false
     },
     "🇷🇺 روسیه": {
-      "owner": null,
+      "owner": "8633215671",
       "pop": 4000000,
       "destroyed": false
     },
