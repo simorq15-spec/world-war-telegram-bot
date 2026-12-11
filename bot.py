@@ -2160,81 +2160,34 @@ def handle_text_messages(message):
             used_today = user_data["daily_transfers"]["weapons"].get(w_key, 0)
             rem_limit = w_info["daily_limit"] - used_today
 
-            if rem_limit <= 0:
+            if qty > rem_limit:
+                bot.send_message(
+                    message.chat.id,
+                    f"❌ تعداد بیشتر از سقف روزانه است! حداکثر مجاز امروز برای این سلاح: **{rem_limit}** عدد",
+                    parse_mode="Markdown",
+                    reply_markup=get_back_menu()
+                )
+                return
+            if qty > user_data["inventory"].get(w_key, 0):
+                bot.send_message(message.chat.id, "❌ موجودی این سلاح در انبار شما کافی نیست!", reply_markup=get_back_menu())
+                return
+
+            target_data = db["users"][target_uid]
+            target_sanc, t_rem_h = is_weapon_sanctioned(target_data, w_key)
+            if target_sanc:
                 user_states.pop(tg_id, None)
                 bot.send_message(
                     message.chat.id,
-                    f"❌ سقف انتقال روزانه **{w_info['name']}** ({w_info['daily_limit']} عدد) پر شده است!",
+                    f"🚫 انتقال لغو شد! سلاح **{w_info['name']}** برای گیرنده (`{target_data['custom_id']}`) به مدت {t_rem_h} ساعت تحریم است.",
                     parse_mode="Markdown",
                     reply_markup=get_main_menu()
                 )
                 return
 
-            user_states[tg_id] = {"action": "tr_weapon_amount", "target_uid": target_uid, "weapon_key": w_key}
-            bot.send_message(
-                message.chat.id,
-                f"👤 گیرنده: **{target_data['name']}** (`{target_data['custom_id']}`)\n"
-                f"🚀 سلاح: **{w_info['name']}**\n"
-                f"📦 موجودی شما: {user_data['inventory'].get(w_key, 0)} عدد\n"
-                f"⚖️ سقف مجاز انتقال امروز: **{rem_limit}** عدد\n\n"
-                f"🔢 تعداد سلاح برای انتقال را وارد کنید:",
-                parse_mode="Markdown",
-                reply_markup=get_back_menu()
-            )
-            return
-
-        elif action == "tr_weapon_amount":
-            if not text.isdigit() or int(text) <= 0:
-                bot.send_message(message.chat.id, "❌ لطفاً یک عدد صحیح و مثبت وارد کنید:", reply_markup=get_back_menu())
-                return
-            qty = int(text)
-            target_uid = state["target_uid"]
-            w_key = state["weapon_key"]
-            w_info = WEAPONS[w_key]
-
-            is_sanc, rem_h = is_weapon_sanctioned(user_data, w_key)
-            if is_sanc:
-                user_states.pop(tg_id, None)
-                bot.send_message(
-                    message.chat.id,
-                    f"🚫 امکان انتقال **{w_info['name']}** به دلیل تحریم فعال ({rem_h} ساعت باقی‌مانده) وجود ندارد!",
-                    parse_mode="Markdown",
-                    reply_markup=get_main_menu()
-                )
-                return
-
-            check_and_reset_daily_transfers(user_data)
-                used_today = user_data["daily_transfers"]["weapons"].get(w_key, 0)
-                rem_limit = w_info["daily_limit"] - used_today
-
-                if qty > rem_limit:
-                    bot.send_message(
-                        message.chat.id,
-                        f"❌ تعداد بیشتر از سقف روزانه است! حداکثر مجاز امروز برای این سلاح: **{rem_limit}** عدد",
-                        parse_mode="Markdown",
-                        reply_markup=get_back_menu()
-                    )
-                    return
-                if qty > user_data["inventory"].get(w_key, 0):
-                    bot.send_message(message.chat.id, "❌ موجودی این سلاح در انبار شما کافی نیست!", reply_markup=get_back_menu())
-                    return
-
-                target_data = db["users"][target_uid]
-                target_sanc, t_rem_h = is_weapon_sanctioned(target_data, w_key)
-                if target_sanc:
-                    user_states.pop(tg_id, None)
-                    bot.send_message(
-                        message.chat.id,
-                        f"🚫 انتقال لغو شد! سلاح **{w_info['name']}** برای گیرنده (`{target_data['custom_id']}`) به مدت {t_rem_h} ساعت تحریم است.",
-                        parse_mode="Markdown",
-                        reply_markup=get_main_menu()
-                    )
-                    return
-
-                user_data["inventory"][w_key] -= qty
-                target_data["inventory"][w_key] = target_data["inventory"].get(w_key, 0) + qty
-                user_data["daily_transfers"]["weapons"][w_key] = used_today + qty
-                trigger_save()
+            user_data["inventory"][w_key] -= qty
+            target_data["inventory"][w_key] = target_data["inventory"].get(w_key, 0) + qty
+            user_data["daily_transfers"]["weapons"][w_key] = used_today + qty
+            trigger_save()
 
             user_states.pop(tg_id, None)
             bot.send_message(
