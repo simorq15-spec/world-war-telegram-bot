@@ -202,7 +202,7 @@
       "name": "Ismaeil Zamani",
       "username": "@SIZ212",
       "country": "🇬🇧 بریتانیا",
-      "coins": 41480,
+      "coins": 40480,
       "inventory": {
         "w1": 0,
         "w2": 50,
@@ -221,7 +221,7 @@
       "last_statement_ts": 1796990687.735849,
       "daily_transfers": {
         "date": "2026-12-11",
-        "coins": 0,
+        "coins": 1000,
         "weapons": {
           "w1": 0,
           "w2": 0,
@@ -418,7 +418,7 @@
       "name": "Sam",
       "username": "@Sam_138777",
       "country": "🇺🇸 ایالات متحده آمریکا",
-      "coins": 7550,
+      "coins": 8550,
       "inventory": {
         "w1": 0,
         "w2": 0,
