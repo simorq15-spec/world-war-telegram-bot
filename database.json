@@ -1399,7 +1399,7 @@
       "custom_id": "USR-1033",
       "name": "SARA",
       "username": "@saara851",
-      "country": null,
+      "country": "🇦🇫 افغانستان",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -1567,7 +1567,7 @@
       "destroyed": false
     },
     "🇦🇫 افغانستان": {
-      "owner": null,
+      "owner": "457044889",
       "pop": 4000000,
       "destroyed": false
     },
