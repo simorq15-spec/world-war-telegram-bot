@@ -1082,10 +1082,8 @@
   "promo_codes": {
     "START": {
       "coins": 100000,
-      "max_uses": 1,
-      "used_by": [
-        "6058245005"
-      ]
+      "max_uses": 10,
+      "used_by": []
     }
   },
   "next_uid": 1004
