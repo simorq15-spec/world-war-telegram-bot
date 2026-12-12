@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇸🇬 سنگاپور",
-      "coins": 158929,
+      "coins": 159017,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -55,12 +55,12 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797066409.571731,
+      "last_income_ts": 1797067343.4158945,
       "infra_loan": {
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 509
+        "remaining": 422
       },
       "sanctions": {}
     },
@@ -69,7 +69,7 @@
       "name": "S•√®",
       "username": "ندارد",
       "country": "🇫🇷 فرانسه",
-      "coins": 3724,
+      "coins": 3812,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -114,12 +114,12 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797066409.5717473,
+      "last_income_ts": 1797067343.415907,
       "infra_loan": {
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 2339
+        "remaining": 2252
       }
     },
     "7623630780": {
@@ -244,7 +244,7 @@
       "name": "Ismaeil Zamani",
       "username": "@SIZ212",
       "country": "👑 امپراتوری عثمانی",
-      "coins": 1935,
+      "coins": 1972,
       "inventory": {
         "w1": 1,
         "w2": 0,
@@ -296,7 +296,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797066409.5717566,
+      "last_income_ts": 1797067343.415916,
       "sanctions": {}
     },
     "6887063710": {
@@ -559,7 +559,7 @@
       "name": "IP",
       "username": "@IP_amirrrr",
       "country": "🇸🇾 سوریه",
-      "coins": 4230,
+      "coins": 4267,
       "inventory": {
         "w1": 7,
         "w2": 3,
@@ -604,7 +604,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797066409.5717638,
+      "last_income_ts": 1797067343.4159236,
       "sanctions": {}
     },
     "8633215671": {
@@ -812,7 +812,7 @@
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
       "country": "🇺🇦 اوکراین",
-      "coins": 7562,
+      "coins": 7581,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -863,13 +863,13 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797066409.5717726,
+      "last_income_ts": 1797067343.4159298,
       "sanctions": {},
       "infra_loan": {
         "building_key": "b1",
         "building_name": "🏭 کارخانه تولید قطعات صنعتی",
         "principal": 1000,
-        "remaining": 421
+        "remaining": 403
       }
     },
     "5896858877": {
@@ -967,7 +967,15 @@
           "w9": 0,
           "w10": 0
         }
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797067276.6524365
     },
     "8710391238": {
       "custom_id": "USR-1020",
@@ -2062,7 +2070,7 @@
       "username": "@Gnichiro_N",
       "country": "🇬🇧 بریتانیا",
       "alliance_id": null,
-      "coins": 0,
+      "coins": 37,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -2090,7 +2098,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797066121.3552394,
+      "last_income_ts": 1797067343.4159458,
       "daily_coin_loot": {
         "date": "2026-12-11",
         "count": 0
@@ -2318,7 +2326,7 @@
       "username": "@VOROJAK_TNC",
       "country": "🦅 امپراتوری روم",
       "alliance_id": null,
-      "coins": 1231,
+      "coins": 1250,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -2346,7 +2354,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797066409.571792,
+      "last_income_ts": 1797067343.4159508,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 1
@@ -2380,7 +2388,7 @@
         "building_key": "b1",
         "building_name": "🏭 کارخانه تولید قطعات صنعتی",
         "principal": 1000,
-        "remaining": 565
+        "remaining": 547
       }
     },
     "8886247178": {
