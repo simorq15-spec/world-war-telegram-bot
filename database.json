@@ -4,8 +4,8 @@
       "custom_id": "USR-1001",
       "name": "Ťàĥà",
       "username": "@thetaha19",
-      "country": null,
-      "coins": 163145,
+      "country": "🇺🇿 ازبکستان",
+      "coins": 142145,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -61,9 +61,9 @@
         "b1": 0,
         "b2": 0,
         "b3": 0,
-        "b4": 0
+        "b4": 5
       },
-      "last_income_ts": 1797105621.3103905,
+      "last_income_ts": 1797105846.0517843,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -2451,7 +2451,7 @@
       "custom_id": "USR-1038",
       "name": "Me Mahan",
       "username": "@Mahanramok",
-      "country": null,
+      "country": "🇺🇸 ایالات متحده آمریکا",
       "alliance_id": null,
       "coins": 128867,
       "inventory": {
@@ -3441,7 +3441,7 @@
       "custom_id": "USR-1053",
       "name": "Me kurd",
       "username": "ندارد",
-      "country": null,
+      "country": "🇮🇷 ایران",
       "alliance_id": null,
       "coins": 3830,
       "inventory": {
@@ -3573,7 +3573,7 @@
       "custom_id": "USR-1055",
       "name": "𝑆ℎ𝑎𝑔ℎ𝑎𝑦𝑒𝑔ℎ",
       "username": "@s00h2470",
-      "country": null,
+      "country": "🇫🇷 فرانسه",
       "alliance_id": null,
       "coins": 1000,
       "inventory": {
@@ -3638,13 +3638,13 @@
   },
   "countries": {
     "🇮🇷 ایران": {
-      "owner": null,
+      "owner": "7317176947",
       "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
     },
     "🇺🇸 ایالات متحده آمریکا": {
-      "owner": null,
+      "owner": "9205491428",
       "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
@@ -3668,7 +3668,7 @@
       "last_attacked_ts": 0
     },
     "🇫🇷 فرانسه": {
-      "owner": null,
+      "owner": "9250925682",
       "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
@@ -3914,7 +3914,7 @@
       "last_attacked_ts": 0
     },
     "🇺🇿 ازبکستان": {
-      "owner": null,
+      "owner": "6058245005",
       "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
