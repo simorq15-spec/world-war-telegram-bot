@@ -1840,7 +1840,7 @@
       "username": "@Mahanramok",
       "country": "🇰🇷 کره جنوبی",
       "alliance_id": "ALL-2",
-      "coins": 1365,
+      "coins": 365,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -1857,12 +1857,12 @@
       "total_damage": 0,
       "last_daily": "2026-12-12",
       "buildings": {
-        "b1": 0,
+        "b1": 1,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005262.9213953,
+      "last_income_ts": 1797073825.7525885,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 0
