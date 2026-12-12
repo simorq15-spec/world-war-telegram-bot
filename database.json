@@ -2651,9 +2651,9 @@
       "custom_id": "USR-1051",
       "name": "Artan",
       "username": "ندارد",
-      "country": null,
+      "country": "🇪🇸 اسپانیا",
       "alliance_id": null,
-      "coins": 1000,
+      "coins": 0,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -2676,12 +2676,12 @@
       "total_damage": 0,
       "last_daily": "",
       "buildings": {
-        "b1": 0,
+        "b1": 2,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797067743.8923051,
+      "last_income_ts": 1797067851.8907633,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 0
@@ -2709,7 +2709,14 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "infra_loan": {
+        "building_key": "b1",
+        "building_name": "🏭 کارخانه تولید قطعات صنعتی",
+        "principal": 1000,
+        "remaining": 1200
+      },
+      "sanctions": {}
     }
   },
   "countries": {
@@ -3174,7 +3181,7 @@
       "destroyed": false
     },
     "🇪🇸 اسپانیا": {
-      "owner": null,
+      "owner": "8896492795",
       "pop": 4000000,
       "destroyed": false
     },
@@ -3927,7 +3934,8 @@
       "proposer_uid": "USR-1001",
       "text": "جنگ الکی راه نندازید😂",
       "yes_votes": [
-        "6058245005"
+        "6058245005",
+        "8896492795"
       ],
       "no_votes": [],
       "created_at": "2026-12-11 20:18 GMT+3:30 (ایران)"
