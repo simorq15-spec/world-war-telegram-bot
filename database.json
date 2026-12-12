@@ -2453,7 +2453,7 @@
       "username": "@Mahanramok",
       "country": "🇺🇸 ایالات متحده آمریکا",
       "alliance_id": null,
-      "coins": 128917,
+      "coins": 228917,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -2483,7 +2483,7 @@
       },
       "last_income_ts": 1797105621.310868,
       "daily_coin_loot": {
-        "date": "2026-12-12",
+        "date": "2026-12-13",
         "count": 0
       },
       "banned_until": null,
@@ -3473,7 +3473,7 @@
       },
       "last_income_ts": 1797105621.3109853,
       "daily_coin_loot": {
-        "date": "2026-12-12",
+        "date": "2026-12-13",
         "count": 0
       },
       "banned_until": null,
@@ -5012,7 +5012,9 @@
       "weapon": null,
       "weapon_qty": 0,
       "max_uses": 1,
-      "used_by": []
+      "used_by": [
+        "9205491428"
+      ]
     },
     "SHAGAYEGH": {
       "coins": 100000,
