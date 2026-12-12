@@ -999,7 +999,7 @@
       "custom_id": "USR-1016",
       "name": "sana",
       "username": "@Sp597538",
-      "country": null,
+      "country": "🇬🇧 بریتانیا",
       "coins": 10594,
       "inventory": {
         "w1": 0,
@@ -1263,7 +1263,7 @@
       "custom_id": "USR-1020",
       "name": "الو",
       "username": "ندارد",
-      "country": null,
+      "country": "🗿 تمدن مایا و آزتک",
       "coins": 134056,
       "inventory": {
         "w1": 0,
@@ -2121,7 +2121,7 @@
       "custom_id": "USR-1033",
       "name": "SARA",
       "username": "@saara851",
-      "country": null,
+      "country": "🇮🇱 اسرائیل",
       "coins": 635,
       "inventory": {
         "w1": 0,
@@ -2470,7 +2470,7 @@
         "ir3": 0,
         "ir4": 0,
         "ir5": 0,
-        "ir6": 0
+        "ir6": 30
       },
       "kills": 0,
       "total_damage": 0,
@@ -3662,7 +3662,7 @@
       "last_attacked_ts": 0
     },
     "🇬🇧 بریتانیا": {
-      "owner": null,
+      "owner": "1055575205",
       "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
@@ -3746,7 +3746,7 @@
       "last_attacked_ts": 0
     },
     "🇮🇱 اسرائیل": {
-      "owner": null,
+      "owner": "457044889",
       "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
@@ -4808,7 +4808,7 @@
       "last_attacked_ts": 0
     },
     "🗿 تمدن مایا و آزتک": {
-      "owner": null,
+      "owner": "8710391238",
       "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
