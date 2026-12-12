@@ -3121,7 +3121,7 @@
       "custom_id": "USR-1055",
       "name": "𝑆ℎ𝑎𝑔ℎ𝑎𝑦𝑒𝑔ℎ",
       "username": "@s00h2470",
-      "country": null,
+      "country": "🇳🇱 هلند",
       "alliance_id": null,
       "coins": 1000,
       "inventory": {
@@ -3179,7 +3179,8 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "sanctions": {}
     }
   },
   "countries": {
@@ -3503,7 +3504,7 @@
       "destroyed": false
     },
     "🇳🇱 هلند": {
-      "owner": null,
+      "owner": "9250925682",
       "pop": 4000000,
       "destroyed": false
     },
