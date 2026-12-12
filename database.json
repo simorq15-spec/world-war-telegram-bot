@@ -3575,7 +3575,7 @@
       "username": "@s00h2470",
       "country": "🇫🇷 فرانسه",
       "alliance_id": null,
-      "coins": 1000,
+      "coins": 101000,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3601,9 +3601,9 @@
         "b1": 0,
         "b2": 0,
         "b3": 0,
-        "b4": 0
+        "b4": 1
       },
-      "last_income_ts": 1797105621.3110008,
+      "last_income_ts": 1797106999.4127593,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 0
@@ -3633,7 +3633,12 @@
         }
       },
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": {
+        "building_key": "b4",
+        "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
+        "principal": 4200,
+        "remaining": 5040
+      }
     },
     "8923530141": {
       "custom_id": "USR-1056",
@@ -5001,6 +5006,15 @@
       "weapon_qty": 0,
       "max_uses": 1,
       "used_by": []
+    },
+    "SHAGAYEGH": {
+      "coins": 100000,
+      "weapon": null,
+      "weapon_qty": 0,
+      "max_uses": 1,
+      "used_by": [
+        "9250925682"
+      ]
     }
   },
   "alliances": {},
