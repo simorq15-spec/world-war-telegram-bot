@@ -99,16 +99,16 @@ WEAPONS = {
     "w8": {"name": "🚢 زیردریایی هسته‌ای کلاس اوهایو", "price": 6200, "damage": 39500, "daily_limit": 2},
     "w9": {"name": "⚡ جنگ‌افزار لیزری مداری و هایپرسونیک", "price": 7200, "damage": 45000, "daily_limit": 2},
     "w10": {"name": "☢️ کلاهک هیدروشیمی فوق‌سنگین TSAR-X", "price": 8500, "damage": 54000, "daily_limit": 1},
-    # موشک‌های ایرانی
-    "ir1": {"name": "🇮🇷🚀 موشک بالستیک فاتح-۱۱۰ / ذوالفقار", "price": 1950, "damage": 12200, "daily_limit": 8},
-    "ir2": {"name": "🇮🇷🚀 موشک بالستیک قدر و عماد", "price": 3600, "damage": 23500, "daily_limit": 5},
-    "ir3": {"name": "🇮🇷🚀 موشک بالستیک نقطه‌زن حاج‌قاسم", "price": 5100, "damage": 33000, "daily_limit": 3},
-    "ir4": {"name": "🇮🇷🚀 موشک بالستیک سجیل دو‌مرحله‌ای", "price": 6600, "damage": 42000, "daily_limit": 2},
-    "ir5": {"name": "🇮🇷⚡ موشک هایپرسونیک فتاح", "price": 7900, "damage": 51000, "daily_limit": 2},
-    "ir6": {"name": "🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)", "price": 9200, "damage": 59500, "daily_limit": 1},
+    # موشک‌های ایرانی (متعادل‌شده در بازه قیمت حدود ۳ کا و قدرت کمتر از کلاهک هیدروشیمی)
+    "ir1": {"name": "🇮🇷🚀 موشک بالستیک فاتح-۱۱۰ / ذوالفقار", "price": 2600, "damage": 15500, "daily_limit": 8},
+    "ir2": {"name": "🇮🇷🚀 موشک بالستیک قدر و عماد", "price": 3000, "damage": 18500, "daily_limit": 6},
+    "ir3": {"name": "🇮🇷🚀 موشک بالستیک نقطه‌زن حاج‌قاسم", "price": 3400, "damage": 21500, "daily_limit": 5},
+    "ir4": {"name": "🇮🇷🚀 موشک بالستیک سجیل دو‌مرحله‌ای", "price": 3800, "damage": 24500, "daily_limit": 4},
+    "ir5": {"name": "🇮🇷⚡ موشک هایپرسونیک فتاح", "price": 4300, "damage": 28000, "daily_limit": 3},
+    "ir6": {"name": "🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)", "price": 4800, "damage": 31500, "daily_limit": 2},
 }
 
-INITIAL_POPULATION = 4000000      # جمعیت اولیه هر کشور: ۴ میلیون نفر
+INITIAL_POPULATION = 40000000     # جمعیت اولیه هر کشور: ۴۰ میلیون نفر
 INITIAL_COINS = 1000              # موجودی اولیه بازیکن: ۱۰۰۰ کوین
 DAILY_REWARD_COINS = 90           # پاداش روزانه
 STATEMENT_REWARD_COINS = 25       # پاداش صدور بیانیه
@@ -529,6 +529,62 @@ def get_active_loan_info(user_data):
         return loan
     return None
 
+def perform_soft_season_reset():
+    """ریست کامل نقشه، کشورها، زرادخانه، زیرساخت‌ها و اتحادها با حفظ فقط کوین بازیکنان"""
+    with db_lock:
+        for c_name in ALL_COUNTRIES:
+            db["countries"][c_name] = {
+                "owner": None,
+                "pop": INITIAL_POPULATION,
+                "destroyed": False,
+                "last_attacked_ts": 0
+            }
+
+        for uid_k, u_data in db.get("users", {}).items():
+            saved_coins = u_data.get("coins", INITIAL_COINS)
+            u_data["country"] = None
+            u_data["alliance_id"] = None
+            u_data["coins"] = saved_coins
+            u_data["inventory"] = {w_key: 0 for w_key in WEAPONS}
+            u_data["kills"] = 0
+            u_data["total_damage"] = 0
+            u_data["last_daily"] = ""
+            u_data["buildings"] = {b_key: 0 for b_key in STATE_BUILDINGS}
+            u_data["last_income_ts"] = time.time()
+            u_data["infra_loan"] = None
+            u_data["sanctions"] = {}
+            u_data["daily_coin_loot"] = {"date": get_today_str(), "count": 0}
+            u_data["daily_transfers"] = {
+                "date": get_today_str(),
+                "coins": 0,
+                "weapons": {w_key: 0 for w_key in WEAPONS}
+            }
+
+        db["alliances"] = {}
+        db["un_resolutions"] = []
+        db["next_ally_id"] = 1
+        db["war_logs"] = [
+            f"🔄 **شروع فصل جدید نبرد جهانی!** تمامی کشورها با جمعیت ۴۰ میلیون نفر آزاد شدند و تنها کوین فرماندهان حفظ گردید.\n🕒 {get_iran_time_str()}"
+        ]
+        trigger_save(immediate=True)
+    return len(db.get("users", {}))
+
+def build_admin_panel_markup():
+    """ساخت منوی شیشه‌ای پنل مدیریت ادمین"""
+    markup = types.InlineKeyboardMarkup(row_width=2)
+    markup.add(
+        types.InlineKeyboardButton("🎟 ساخت کد جایزه", callback_data="adm:newcode"),
+        types.InlineKeyboardButton("📣 اطلاعیه عمومی کد", callback_data="adm:sendcode"),
+        types.InlineKeyboardButton("🎖 پیام فرماندهی کل", callback_data="adm:message"),
+        types.InlineKeyboardButton("🚀 دادن موشک / سلاح", callback_data="adm:givem"),
+        types.InlineKeyboardButton("🔨 بن کردن بازیکن", callback_data="adm:ban"),
+        types.InlineKeyboardButton("✅ رفع بن (Unban)", callback_data="adm:unban"),
+        types.InlineKeyboardButton("☁️ بکاپ فوری گیت‌هاب", callback_data="adm:backup"),
+        types.InlineKeyboardButton("🔄 ریست فصل (حفظ فقط کوین)", callback_data="adm:reset_ask")
+    )
+    markup.add(types.InlineKeyboardButton("🔙 بستن پنل ادمین", callback_data="back_main"))
+    return markup
+
 def check_and_reset_daily_transfers(user_data):
     today = get_today_str()
     if "daily_transfers" not in user_data or user_data["daily_transfers"].get("date") != today:
@@ -686,6 +742,37 @@ def handle_start(message):
         f"از منوی زیر فرمان خود را صادر کنید 👇"
     )
     bot.send_message(message.chat.id, text, parse_mode="Markdown", reply_markup=get_main_menu())
+
+@bot.message_handler(commands=['admin'])
+def handle_admin_panel(message):
+    """باز کردن پنل مدیریت ادمین با دستور /admin"""
+    if message.from_user.id != ADMIN_ID:
+        return
+    user_states.pop(message.from_user.id, None)
+    with db_lock:
+        total_users = len(db.get("users", {}))
+        claimed_countries = sum(
+            1 for c_info in db.get("countries", {}).values()
+            if c_info.get("owner") and not c_info.get("destroyed")
+        )
+        total_allies = len(db.get("alliances", {}))
+
+    panel_text = (
+        "👑 **پنل مدیریت کل بازی جنگ جهانی**\n"
+        "➖➖➖➖➖➖➖➖➖➖\n"
+        f"👥 کل بازیکنان ثبت‌شده: **{total_users}** نفر\n"
+        f"🏴 کشورهای اشغال‌شده: **{claimed_countries}** کشور\n"
+        f"🛡️ اتحادهای فعال: **{total_allies}** اتحاد\n"
+        f"👨‍👩‍👧‍👦 جمعیت پایه کشورها: **{format_num(INITIAL_POPULATION)}** نفر\n"
+        f"🕒 {get_iran_time_str()}\n\n"
+        "یکی از ابزارهای مدیریتی زیر را انتخاب کنید 👇"
+    )
+    bot.send_message(
+        message.chat.id,
+        panel_text,
+        parse_mode="Markdown",
+        reply_markup=build_admin_panel_markup()
+    )
 
 @bot.message_handler(commands=['backup'])
 def admin_force_backup(message):
@@ -1166,6 +1253,104 @@ def handle_callbacks(call):
         except Exception:
             pass
         bot.send_message(call.message.chat.id, "🏠 به منوی اصلی بازگشتید:", reply_markup=get_main_menu())
+        return
+
+    if data.startswith("adm:"):
+        if call.from_user.id != ADMIN_ID:
+            bot.answer_callback_query(call.id, "⛔ دسترسی غیرمجاز!", show_alert=True)
+            return
+
+        sub_cmd = data.split(":", 1)[1]
+        bot.answer_callback_query(call.id)
+
+        if sub_cmd == "backup":
+            ok = push_db_to_github(force=True)
+            status_txt = "✅ بکاپ فوری در GitHub ذخیره شد!" if ok else "⚠️ بکاپ محلی ذخیره شد (خطا در اتصال GitHub)."
+            bot.send_message(call.message.chat.id, status_txt)
+            return
+
+        if sub_cmd == "reset_ask":
+            confirm_markup = types.InlineKeyboardMarkup(row_width=2)
+            confirm_markup.add(
+                types.InlineKeyboardButton("✅ بله، ریست کن (فقط کوین بماند)", callback_data="adm:reset_confirm"),
+                types.InlineKeyboardButton("❌ انصراف", callback_data="back_main")
+            )
+            bot.edit_message_text(
+                "⚠️ **هشدار ریست فصل بازی!**\n"
+                "➖➖➖➖➖➖➖➖➖➖\n"
+                "با تایید این گزینه:\n"
+                "• تمام کشورها آزاد شده و جمعیت همه به **۴۰,۰۰۰,۰۰۰ نفر** برمی‌گردد.\n"
+                "• زرادخانه سلاح‌ها، زیرساخت‌ها، وام‌ها، تحریم‌ها، اتحادها و قطعنامه‌ها پاک می‌شوند.\n"
+                "• **فقط موجودی کوین (سکه) همه بازیکنان دست‌نخورده باقی می‌ماند.**\n\n"
+                "آیا مطمئن هستید؟",
+                call.message.chat.id,
+                call.message.message_id,
+                parse_mode="Markdown",
+                reply_markup=confirm_markup
+            )
+            return
+
+        if sub_cmd == "reset_confirm":
+            affected_users = perform_soft_season_reset()
+            bot.edit_message_text(
+                f"✅ **ریست فصل با موفقیت انجام شد!**\n"
+                f"👥 تعداد حساب‌های به‌روزشده: **{affected_users}** بازیکن\n"
+                f"💰 موجودی کوین تمام بازیکنان حفظ شد.\n"
+                f"🌍 تمامی کشورها با جمعیت **۴۰,۰۰۰,۰۰۰ نفر** آماده کشورگیری مجدد هستند.",
+                call.message.chat.id,
+                call.message.message_id,
+                parse_mode="Markdown"
+            )
+            return
+
+        prompts_map = {
+            "newcode": (
+                "adm_newcode",
+                "🎟 **ساخت کد جایزه جدید**\n"
+                "اطلاعات را با فاصله وارد کنید:\n"
+                "• فقط سکه: `نام_کد مقدار_کوین سقف_نفرات`\n"
+                "• سکه + سلاح: `نام_کد مقدار_کوین سقف_نفرات کد_سلاح تعداد`\n"
+                "مثال: `WAR2026 1500 30 ir5 2`"
+            ),
+            "sendcode": (
+                "adm_sendcode",
+                "📣 **ارسال اطلاعیه عمومی کد جایزه**\n"
+                "نام کد و توضیحات را بنویسید:\n"
+                "مثال: `WAR2026 ویژه ۳۰ نفر اول؛ شامل ۱۵۰۰ کوین و ۲ موشک فتاح!`"
+            ),
+            "message": (
+                "adm_message",
+                "🎖 **ارسال پیام رسمی فرماندهی کل**\n"
+                "مقصد (`all` برای همه یا شناسه `USR-1002`) و متن پیام را بنویسید:\n"
+                "مثال: `all فصل جدید با جمعیت ۴۰ میلیون نفر آغاز شد!`"
+            ),
+            "givem": (
+                "adm_givem",
+                "🚀 **اعطای موشک یا سلاح به بازیکن**\n"
+                "فرمت: `شناسه_کاربر کد_سلاح تعداد`\n"
+                "مثال: `USR-1002 ir6 3`\n"
+                "(کد موشک‌های ایرانی: `ir1` تا `ir6` | سلاح‌ها: `w1` تا `w10`)"
+            ),
+            "ban": (
+                "adm_ban",
+                "🔨 **مسدود کردن بازیکن (Ban)**\n"
+                "فرمت: `شناسه_کاربر مدت دلیل`\n"
+                "مثال: `USR-1002 2h تبلیغات` یا `USR-1002 perm تقلب`"
+            ),
+            "unban": (
+                "adm_unban",
+                "✅ **رفع مسدودیت بازیکن (Unban)**\n"
+                "شناسه اختصاصی (`USR-1002`) یا آیدی عددی کاربر را وارد کنید:"
+            )
+        }
+        if sub_cmd in prompts_map:
+            st_action, prompt_msg = prompts_map[sub_cmd]
+            user_states[call.from_user.id] = {"action": st_action}
+            try:
+                bot.delete_message(call.message.chat.id, call.message.message_id)
+            except Exception:
+                pass
+            bot.send_message(call.message.chat.id, prompt_msg, parse_mode="Markdown", reply_markup=get_back_menu())
         return
 
     if not requires_country(user_data) and not (data.startswith("c_sel:") and data.split(":")[1] == "claim") and not (data.startswith("c_page:") and data.split(":")[1] == "claim"):
@@ -2135,6 +2320,30 @@ def handle_text_messages(message):
     if tg_id in user_states:
         state = user_states[tg_id]
         action = state.get("action")
+
+        if tg_id == ADMIN_ID and action.startswith("adm_"):
+            user_states.pop(tg_id, None)
+            fake_msg = message
+            if action == "adm_newcode":
+                fake_msg.text = f"/newcode {text}"
+                admin_new_code(fake_msg)
+            elif action == "adm_sendcode":
+                fake_msg.text = f"/sendcode {text}"
+                admin_announce_promo(fake_msg)
+            elif action == "adm_message":
+                fake_msg.text = f"/message {text}"
+                admin_command_message(fake_msg)
+            elif action == "adm_givem":
+                fake_msg.text = f"/givem {text}"
+                admin_give_missile(fake_msg)
+            elif action == "adm_ban":
+                fake_msg.text = f"/ban {text}"
+                admin_ban_user(fake_msg)
+            elif action == "adm_unban":
+                fake_msg.text = f"/unban {text}"
+                admin_unban_user(fake_msg)
+            bot.send_message(message.chat.id, "👑 بازگشت به منو:", reply_markup=get_main_menu())
+            return
 
         if action == "buy_count":
             if not text.isdigit() or int(text) <= 0:
