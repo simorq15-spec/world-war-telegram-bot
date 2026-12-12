@@ -818,7 +818,7 @@
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
       "country": "🇺🇦 اوکراین",
-      "coins": 8959,
+      "coins": 4759,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -873,9 +873,9 @@
         "b1": 2,
         "b2": 2,
         "b3": 2,
-        "b4": 1
+        "b4": 2
       },
-      "last_income_ts": 1797087010.2233098,
+      "last_income_ts": 1797087081.4710498,
       "sanctions": {},
       "infra_loan": null
     },
@@ -1637,7 +1637,7 @@
       "name": "Ehsan",
       "username": "@Oklohon",
       "country": "🇻🇳 ویتنام",
-      "coins": 5713,
+      "coins": 113,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -1684,12 +1684,12 @@
       },
       "alliance_id": "ALL-1",
       "buildings": {
-        "b1": 0,
-        "b2": 0,
-        "b3": 0,
+        "b1": 1,
+        "b2": 1,
+        "b3": 1,
         "b4": 1
       },
-      "last_income_ts": 1797087010.2233264,
+      "last_income_ts": 1797087138.461097,
       "infra_loan": {
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
