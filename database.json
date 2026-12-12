@@ -24,71 +24,12 @@
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 4,
-      "total_damage": 17659200,
+      "kills": 0,
+      "total_damage": 0,
       "last_daily": "",
       "last_statement_ts": 1796990585.1260943,
       "daily_transfers": {
-        "date": "2026-12-11",
-        "coins": 5000,
-        "weapons": {
-          "w1": 0,
-          "w2": 0,
-          "w3": 0,
-          "w4": 0,
-          "w5": 0,
-          "w6": 0,
-          "w7": 0,
-          "w8": 0
-        }
-      },
-      "banned_until": null,
-      "ban_reason": "",
-      "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 4
-      },
-      "alliance_id": null,
-      "buildings": {
-        "b1": 0,
-        "b2": 0,
-        "b3": 0,
-        "b4": 0
-      },
-      "last_income_ts": 1797096695.3192,
-      "infra_loan": null,
-      "sanctions": {}
-    },
-    "8306268329": {
-      "custom_id": "USR-1002",
-      "name": "S•√®",
-      "username": "ندارد",
-      "country": "🇬🇪 گرجستان",
-      "coins": 26546,
-      "inventory": {
-        "w1": 0,
-        "w2": 0,
-        "w3": 0,
-        "w4": 0,
-        "w5": 3,
-        "w6": 0,
-        "w7": 0,
-        "w8": 0,
-        "w9": 0,
-        "w10": 50,
-        "ir1": 0,
-        "ir2": 0,
-        "ir3": 0,
-        "ir4": 0,
-        "ir5": 0,
-        "ir6": 999999779501
-      },
-      "kills": 5,
-      "total_damage": 20000000,
-      "last_daily": "",
-      "last_statement_ts": 0,
-      "daily_transfers": {
-        "date": "2026-12-11",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -98,14 +39,22 @@
           "w5": 0,
           "w6": 0,
           "w7": 0,
-          "w8": 0
+          "w8": 0,
+          "w9": 0,
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 5
+        "count": 0
       },
       "alliance_id": null,
       "buildings": {
@@ -114,7 +63,74 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797096695.3192136,
+      "last_income_ts": 1797105621.3103905,
+      "infra_loan": null,
+      "sanctions": {}
+    },
+    "8306268329": {
+      "custom_id": "USR-1002",
+      "name": "S•√®",
+      "username": "ندارد",
+      "country": null,
+      "coins": 26546,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "last_statement_ts": 0,
+      "daily_transfers": {
+        "date": "2026-12-12",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
+        }
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_coin_loot": {
+        "date": "2026-12-12",
+        "count": 0
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797105621.3104317,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -134,14 +150,20 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
       "last_daily": "",
       "last_statement_ts": 1796985465.5541666,
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -151,15 +173,33 @@
           "w5": 0,
           "w6": 0,
           "w7": 0,
-          "w8": 0
+          "w8": 0,
+          "w9": 0,
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797105621.310446,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "7110937828": {
       "custom_id": "USR-1004",
@@ -175,14 +215,22 @@
         "w5": 0,
         "w6": 0,
         "w7": 0,
-        "w8": 0
+        "w8": 0,
+        "w9": 0,
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
-      "last_daily": "2026-12-11",
+      "last_daily": "",
       "last_statement_ts": 0,
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -192,8 +240,30 @@
           "w5": 0,
           "w6": 0,
           "w7": 0,
-          "w8": 0
+          "w8": 0,
+          "w9": 0,
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797105621.3104568,
+      "infra_loan": null,
+      "sanctions": {},
+      "daily_coin_loot": {
+        "date": "2026-12-12",
+        "count": 0
       }
     },
     "1322162374": {
@@ -225,7 +295,7 @@
       "last_daily": "",
       "last_statement_ts": 0,
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -237,7 +307,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "buildings": {
@@ -245,6 +321,14 @@
         "b2": 0,
         "b3": 0,
         "b4": 0
+      },
+      "alliance_id": null,
+      "last_income_ts": 1797105621.310467,
+      "infra_loan": null,
+      "sanctions": {},
+      "daily_coin_loot": {
+        "date": "2026-12-12",
+        "count": 0
       }
     },
     "7128433524": {
@@ -272,15 +356,15 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 1736150,
-      "last_daily": "2026-12-11",
+      "total_damage": 0,
+      "last_daily": "",
       "last_statement_ts": 1796990687.735849,
       "daily_transfers": {
-        "date": "2026-12-11",
-        "coins": 1000,
+        "date": "2026-12-12",
+        "coins": 0,
         "weapons": {
           "w1": 0,
-          "w2": 5,
+          "w2": 0,
           "w3": 0,
           "w4": 0,
           "w5": 0,
@@ -288,24 +372,31 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
-        "count": 12
+        "date": "2026-12-12",
+        "count": 0
       },
-      "alliance_id": "ALL-2",
+      "alliance_id": null,
       "buildings": {
         "b1": 0,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797096695.3192205,
-      "sanctions": {}
+      "last_income_ts": 1797105621.3104787,
+      "sanctions": {},
+      "infra_loan": null
     },
     "6887063710": {
       "custom_id": "USR-1007",
@@ -323,14 +414,20 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
       "last_daily": "",
       "last_statement_ts": 0,
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -342,13 +439,19 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "alliance_id": null,
@@ -358,7 +461,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005192.5557888
+      "last_income_ts": 1797105621.3104894,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "7858582389": {
       "custom_id": "USR-1008",
@@ -385,14 +490,14 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 650,
+      "total_damage": 0,
       "last_daily": "",
       "last_statement_ts": 0,
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
-          "w1": 1,
+          "w1": 0,
           "w2": 0,
           "w3": 0,
           "w4": 0,
@@ -401,21 +506,31 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
-        "count": 1
+        "date": "2026-12-12",
+        "count": 0
       },
       "buildings": {
         "b1": 0,
         "b2": 0,
         "b3": 0,
         "b4": 0
-      }
+      },
+      "alliance_id": null,
+      "last_income_ts": 1797105621.3105009,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "6331064361": {
       "custom_id": "USR-1009",
@@ -433,7 +548,13 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
@@ -442,7 +563,7 @@
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -454,13 +575,29 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797105621.31051,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "9262328931": {
       "custom_id": "USR-1010",
@@ -486,12 +623,12 @@
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 1,
-      "total_damage": 5458800,
-      "last_daily": "2026-12-12",
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 1
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
@@ -514,7 +651,7 @@
           "ir3": 0,
           "ir4": 0,
           "ir5": 0,
-          "ir6": 1
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -524,8 +661,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005174.4424999,
-      "sanctions": {}
+      "last_income_ts": 1797105621.3105202,
+      "sanctions": {},
+      "infra_loan": null
     },
     "8996981931": {
       "custom_id": "USR-1011",
@@ -552,16 +690,16 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 1769750,
-      "last_daily": "2026-12-11",
+      "total_damage": 0,
+      "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
-        "count": 14
+        "date": "2026-12-12",
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -573,7 +711,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -583,7 +727,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005311.8385406
+      "last_income_ts": 1797105621.3105302,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "496263040": {
       "custom_id": "USR-1012",
@@ -610,16 +756,16 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 1128500,
-      "last_daily": "2026-12-11",
+      "total_damage": 0,
+      "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
-        "count": 5
+        "date": "2026-12-12",
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -631,18 +777,25 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
-      "alliance_id": "ALL-1",
+      "alliance_id": null,
       "buildings": {
         "b1": 0,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797096695.319227,
-      "sanctions": {}
+      "last_income_ts": 1797105621.3105464,
+      "sanctions": {},
+      "infra_loan": null
     },
     "8633215671": {
       "custom_id": "USR-1013",
@@ -668,17 +821,17 @@
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 1,
-      "total_damage": 1686300,
-      "last_daily": "2026-12-12",
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 1
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -690,7 +843,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -700,8 +859,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005849.3226502,
-      "sanctions": {}
+      "last_income_ts": 1797105621.3105612,
+      "sanctions": {},
+      "infra_loan": null
     },
     "115453648": {
       "custom_id": "USR-1014",
@@ -731,13 +891,13 @@
       "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -749,7 +909,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "buildings": {
@@ -757,7 +923,11 @@
         "b2": 0,
         "b3": 0,
         "b4": 0
-      }
+      },
+      "alliance_id": null,
+      "last_income_ts": 1797105621.3105767,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "8661488423": {
       "custom_id": "USR-1015",
@@ -784,16 +954,16 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 1300,
+      "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
-        "count": 1
+        "date": "2026-12-12",
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -805,7 +975,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "buildings": {
@@ -813,13 +989,17 @@
         "b2": 0,
         "b3": 0,
         "b4": 0
-      }
+      },
+      "alliance_id": null,
+      "last_income_ts": 1797105621.3105881,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "1055575205": {
       "custom_id": "USR-1016",
       "name": "sana",
       "username": "@Sp597538",
-      "country": "🇲🇽 مکزیک",
+      "country": null,
       "coins": 10594,
       "inventory": {
         "w1": 0,
@@ -839,12 +1019,12 @@
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 1,
-      "total_damage": 3971400,
-      "last_daily": "2026-12-12",
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 1
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
@@ -870,21 +1050,22 @@
           "ir6": 0
         }
       },
-      "alliance_id": "ALL-1",
+      "alliance_id": null,
       "buildings": {
         "b1": 0,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005152.6725426,
-      "sanctions": {}
+      "last_income_ts": 1797105621.3105993,
+      "sanctions": {},
+      "infra_loan": null
     },
     "901775085": {
       "custom_id": "USR-1017",
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
-      "country": "🇧🇾 بلاروس",
+      "country": null,
       "coins": 21656,
       "inventory": {
         "w1": 0,
@@ -904,18 +1085,18 @@
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 5,
-      "total_damage": 17017150,
-      "last_daily": "2026-12-11",
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 6
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
         "date": "2026-12-12",
-        "coins": 1000,
+        "coins": 0,
         "weapons": {
           "w1": 0,
           "w2": 0,
@@ -935,24 +1116,22 @@
           "ir6": 0
         }
       },
-      "alliance_id": "ALL-1",
+      "alliance_id": null,
       "buildings": {
         "b1": 0,
         "b2": 0,
-        "b3": 1,
-        "b4": 3
+        "b3": 0,
+        "b4": 0
       },
-      "last_income_ts": 1797105279.7395704,
-      "sanctions": {
-        "ir6": 1797191550.1626596
-      },
+      "last_income_ts": 1797105621.3106112,
+      "sanctions": {},
       "infra_loan": null
     },
     "5896858877": {
       "custom_id": "USR-1018",
       "name": "Samaneh",
       "username": "@Samaneh_jows",
-      "country": "🇷🇴 رومانی",
+      "country": null,
       "coins": 460,
       "inventory": {
         "w1": 0,
@@ -973,16 +1152,16 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 4400,
-      "last_daily": "2026-12-11",
+      "total_damage": 0,
+      "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
-        "count": 1
+        "date": "2026-12-12",
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -994,7 +1173,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -1004,8 +1189,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797006226.7313497,
-      "sanctions": {}
+      "last_income_ts": 1797105621.3106236,
+      "sanctions": {},
+      "infra_loan": null
     },
     "7586414233": {
       "custom_id": "USR-1019",
@@ -1023,19 +1209,25 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1047,7 +1239,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -1057,7 +1255,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797067276.6524365
+      "last_income_ts": 1797105621.3106365,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "8710391238": {
       "custom_id": "USR-1020",
@@ -1083,17 +1283,17 @@
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 13,
-      "total_damage": 53019050,
+      "kills": 0,
+      "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 13
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1105,7 +1305,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -1115,8 +1321,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005225.168108,
-      "sanctions": {}
+      "last_income_ts": 1797105621.3106492,
+      "sanctions": {},
+      "infra_loan": null
     },
     "6676736574": {
       "custom_id": "USR-1021",
@@ -1143,16 +1350,16 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 1080000,
+      "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
-        "count": 4
+        "date": "2026-12-12",
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1164,7 +1371,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -1173,7 +1386,10 @@
         "b2": 0,
         "b3": 0,
         "b4": 0
-      }
+      },
+      "last_income_ts": 1797105621.3106618,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "7952819128": {
       "custom_id": "USR-1022",
@@ -1191,19 +1407,25 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1215,7 +1437,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -1225,7 +1453,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797011089.2380908
+      "last_income_ts": 1797105621.3106725,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "6687925003": {
       "custom_id": "USR-1023",
@@ -1253,16 +1483,16 @@
       },
       "kills": 0,
       "total_damage": 0,
-      "last_daily": "2026-12-11",
+      "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
-        "coins": 1000,
+        "date": "2026-12-12",
+        "coins": 0,
         "weapons": {
           "w1": 0,
           "w2": 0,
@@ -1273,7 +1503,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "sanctions": {},
@@ -1282,7 +1518,10 @@
         "b2": 0,
         "b3": 0,
         "b4": 0
-      }
+      },
+      "alliance_id": null,
+      "last_income_ts": 1797105621.3106833,
+      "infra_loan": null
     },
     "8216193863": {
       "custom_id": "USR-1024",
@@ -1300,19 +1539,25 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1324,9 +1569,25 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797105621.310694,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "1891282471": {
       "custom_id": "USR-1025",
@@ -1344,19 +1605,25 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1368,9 +1635,25 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797105621.3107052,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "8856081070": {
       "custom_id": "USR-1026",
@@ -1388,19 +1671,25 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1412,9 +1701,25 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797105621.3107162,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "7372310627": {
       "custom_id": "USR-1027",
@@ -1441,16 +1746,16 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 1750,
-      "last_daily": "2026-12-11",
+      "total_damage": 0,
+      "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
-        "count": 1
+        "date": "2026-12-12",
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1462,7 +1767,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "buildings": {
@@ -1470,7 +1781,11 @@
         "b2": 0,
         "b3": 0,
         "b4": 0
-      }
+      },
+      "alliance_id": null,
+      "last_income_ts": 1797105621.3107307,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "1705265227": {
       "custom_id": "USR-1028",
@@ -1498,15 +1813,15 @@
       },
       "kills": 0,
       "total_damage": 0,
-      "last_daily": "2026-12-11",
+      "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1518,7 +1833,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -1527,7 +1848,10 @@
         "b2": 0,
         "b3": 0,
         "b4": 0
-      }
+      },
+      "last_income_ts": 1797105621.3107433,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "8081255049": {
       "custom_id": "USR-1029",
@@ -1554,16 +1878,16 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 1785000,
+      "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 1
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1575,7 +1899,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -1585,8 +1915,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797100103.9005206,
-      "sanctions": {}
+      "last_income_ts": 1797105621.3107567,
+      "sanctions": {},
+      "infra_loan": null
     },
     "6333285024": {
       "custom_id": "USR-1030",
@@ -1604,19 +1935,25 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1628,9 +1965,25 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797105621.3107677,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "6434357191": {
       "custom_id": "USR-1031",
@@ -1648,19 +2001,25 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1672,9 +2031,25 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797105621.310783,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "6532865173": {
       "custom_id": "USR-1032",
@@ -1692,19 +2067,25 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
       },
       "kills": 0,
       "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1716,9 +2097,25 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797105621.310798,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "457044889": {
       "custom_id": "USR-1033",
@@ -1745,16 +2142,16 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 1080000,
+      "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
-        "count": 1
+        "date": "2026-12-12",
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1766,7 +2163,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -1776,7 +2179,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005631.9325957
+      "last_income_ts": 1797105621.3108137,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "8819348952": {
       "custom_id": "USR-1034",
@@ -1802,18 +2207,18 @@
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 14,
-      "total_damage": 56511900,
-      "last_daily": "2026-12-12",
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 15
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
         "date": "2026-12-12",
-        "coins": 3939,
+        "coins": 0,
         "weapons": {
           "w1": 0,
           "w2": 0,
@@ -1833,14 +2238,14 @@
           "ir6": 0
         }
       },
-      "alliance_id": "ALL-1",
+      "alliance_id": null,
       "buildings": {
         "b1": 0,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797102357.826497,
+      "last_income_ts": 1797105621.3108296,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -1869,16 +2274,16 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 1080000,
+      "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
-        "count": 1
+        "date": "2026-12-12",
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1890,7 +2295,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -1900,7 +2311,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797009822.3662224
+      "last_income_ts": 1797105621.3108425,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "1899111635": {
       "custom_id": "USR-1036",
@@ -1928,16 +2341,16 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 7150,
-      "last_daily": "2026-12-11",
+      "total_damage": 0,
+      "last_daily": "",
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 1
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -1949,7 +2362,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "buildings": {
@@ -1958,8 +2377,9 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797004937.1955686,
-      "sanctions": {}
+      "last_income_ts": 1797105621.3108506,
+      "sanctions": {},
+      "infra_loan": null
     },
     "370362931": {
       "custom_id": "USR-1037",
@@ -1986,18 +2406,18 @@
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 1,
-      "total_damage": 522450,
+      "kills": 0,
+      "total_damage": 0,
       "last_daily": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
-        "count": 2
+        "date": "2026-12-12",
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
-        "coins": 5000,
+        "date": "2026-12-12",
+        "coins": 0,
         "weapons": {
           "w1": 0,
           "w2": 0,
@@ -2008,7 +2428,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 1
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "buildings": {
@@ -2016,7 +2442,10 @@
         "b2": 0,
         "b3": 0,
         "b4": 0
-      }
+      },
+      "last_income_ts": 1797105621.3108597,
+      "infra_loan": null,
+      "sanctions": {}
     },
     "9205491428": {
       "custom_id": "USR-1038",
@@ -2043,24 +2472,24 @@
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 12,
-      "total_damage": 52513200,
-      "last_daily": "2026-12-12",
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
       "buildings": {
         "b1": 0,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797096695.319256,
+      "last_income_ts": 1797105621.310868,
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 24
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -2072,10 +2501,17 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
-      "sanctions": {}
+      "sanctions": {},
+      "infra_loan": null
     },
     "8417093452": {
       "custom_id": "USR-1039",
@@ -2111,15 +2547,15 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005664.197899,
+      "last_income_ts": 1797105621.3108778,
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -2139,7 +2575,9 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "infra_loan": null,
+      "sanctions": {}
     },
     "184842738": {
       "custom_id": "USR-1040",
@@ -2175,15 +2613,15 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005706.197707,
+      "last_income_ts": 1797105621.3108852,
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -2203,7 +2641,9 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "infra_loan": null,
+      "sanctions": {}
     },
     "1765144821": {
       "custom_id": "USR-1041",
@@ -2232,22 +2672,22 @@
       },
       "kills": 0,
       "total_damage": 0,
-      "last_daily": "2026-12-12",
+      "last_daily": "",
       "buildings": {
         "b1": 0,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797005952.7383587,
+      "last_income_ts": 1797105621.3108928,
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -2268,7 +2708,8 @@
           "ir6": 0
         }
       },
-      "sanctions": {}
+      "sanctions": {},
+      "infra_loan": null
     },
     "6161707878": {
       "custom_id": "USR-1042",
@@ -2304,15 +2745,15 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797096695.3192604,
+      "last_income_ts": 1797105621.3109002,
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -2332,7 +2773,9 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "infra_loan": null,
+      "sanctions": {}
     },
     "8105393430": {
       "custom_id": "USR-1043",
@@ -2368,15 +2811,15 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797008344.1605082,
+      "last_income_ts": 1797105621.3109074,
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -2396,7 +2839,9 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "infra_loan": null,
+      "sanctions": {}
     },
     "7434808135": {
       "custom_id": "USR-1044",
@@ -2432,15 +2877,15 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797012039.5964372,
+      "last_income_ts": 1797105621.3109152,
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -2460,7 +2905,9 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "infra_loan": null,
+      "sanctions": {}
     },
     "5771806759": {
       "custom_id": "USR-1045",
@@ -2496,15 +2943,15 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797012257.9198058,
+      "last_income_ts": 1797105621.3109221,
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "coins": 0,
         "weapons": {
           "w1": 0,
@@ -2524,7 +2971,9 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "infra_loan": null,
+      "sanctions": {}
     },
     "7209484885": {
       "custom_id": "USR-1046",
@@ -2551,19 +3000,19 @@
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 1,
-      "total_damage": 4003500,
-      "last_daily": "2026-12-12",
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
       "buildings": {
         "b1": 0,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797102845.7461727,
+      "last_income_ts": 1797105621.3109293,
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 2
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
@@ -2590,12 +3039,7 @@
         }
       },
       "sanctions": {},
-      "infra_loan": {
-        "building_key": "b4",
-        "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
-        "principal": 4200,
-        "remaining": 5040
-      }
+      "infra_loan": null
     },
     "8886247178": {
       "custom_id": "USR-1047",
@@ -2631,7 +3075,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797032812.191999,
+      "last_income_ts": 1797105621.3109386,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 0
@@ -2659,7 +3103,9 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "infra_loan": null,
+      "sanctions": {}
     },
     "16277063": {
       "custom_id": "USR-1048",
@@ -2695,7 +3141,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797037447.0084407,
+      "last_income_ts": 1797105621.3109467,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 0
@@ -2723,7 +3169,9 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "infra_loan": null,
+      "sanctions": {}
     },
     "6856806604": {
       "custom_id": "USR-1049",
@@ -2759,7 +3207,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797058209.6367905,
+      "last_income_ts": 1797105621.3109543,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 0
@@ -2787,14 +3235,16 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "infra_loan": null,
+      "sanctions": {}
     },
     "5970310252": {
       "custom_id": "USR-1050",
       "name": "M A H Ɗ I R🐦‍🔥",
       "username": "@MA_H_D_IR",
       "country": null,
-      "alliance_id": "ALL-1",
+      "alliance_id": null,
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -2823,7 +3273,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797062897.0978208,
+      "last_income_ts": 1797105621.3109624,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 0
@@ -2852,14 +3302,15 @@
           "ir6": 0
         }
       },
-      "sanctions": {}
+      "sanctions": {},
+      "infra_loan": null
     },
     "8896492795": {
       "custom_id": "USR-1051",
       "name": "Artan",
       "username": "ندارد",
       "country": null,
-      "alliance_id": "ALL-1",
+      "alliance_id": null,
       "coins": 8377,
       "inventory": {
         "w1": 0,
@@ -2880,18 +3331,18 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 2091500,
-      "last_daily": "2026-12-12",
+      "total_damage": 0,
+      "last_daily": "",
       "buildings": {
         "b1": 0,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797096695.3192725,
+      "last_income_ts": 1797105621.31097,
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 10
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
@@ -2954,7 +3405,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797073686.5766532,
+      "last_income_ts": 1797105621.310978,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 0
@@ -2982,7 +3433,9 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "infra_loan": null,
+      "sanctions": {}
     },
     "7317176947": {
       "custom_id": "USR-1053",
@@ -3009,8 +3462,8 @@
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 1,
-      "total_damage": 1019300,
+      "kills": 0,
+      "total_damage": 0,
       "last_daily": "",
       "buildings": {
         "b1": 0,
@@ -3018,75 +3471,10 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797098246.7345319,
+      "last_income_ts": 1797105621.3109853,
       "daily_coin_loot": {
         "date": "2026-12-12",
-        "count": 1
-      },
-      "banned_until": null,
-      "ban_reason": "",
-      "daily_transfers": {
-        "date": "2026-12-12",
-        "coins": 0,
-        "weapons": {
-          "w1": 0,
-          "w2": 0,
-          "w3": 0,
-          "w4": 0,
-          "w5": 0,
-          "w6": 0,
-          "w7": 0,
-          "w8": 0,
-          "w9": 0,
-          "w10": 0,
-          "ir1": 0,
-          "ir2": 0,
-          "ir3": 0,
-          "ir4": 0,
-          "ir5": 0,
-          "ir6": 1
-        }
-      },
-      "sanctions": {}
-    },
-    "9117893574": {
-      "custom_id": "USR-1054",
-      "name": "MMD",
-      "username": "@Mmdddjj",
-      "country": null,
-      "alliance_id": null,
-      "coins": 341,
-      "inventory": {
-        "w1": 0,
-        "w2": 0,
-        "w3": 0,
-        "w4": 0,
-        "w5": 0,
-        "w6": 0,
-        "w7": 0,
-        "w8": 0,
-        "w9": 0,
-        "w10": 0,
-        "ir1": 0,
-        "ir2": 0,
-        "ir3": 0,
-        "ir4": 0,
-        "ir5": 0,
-        "ir6": 0
-      },
-      "kills": 1,
-      "total_damage": 4004400,
-      "last_daily": "2026-12-12",
-      "buildings": {
-        "b1": 0,
-        "b2": 0,
-        "b3": 0,
-        "b4": 0
-      },
-      "last_income_ts": 1797103336.665056,
-      "daily_coin_loot": {
-        "date": "2026-12-12",
-        "count": 2
+        "count": 0
       },
       "banned_until": null,
       "ban_reason": "",
@@ -3113,18 +3501,79 @@
         }
       },
       "sanctions": {},
-      "infra_loan": {
-        "building_key": "b1",
-        "building_name": "🏭 کارخانه تولید قطعات صنعتی",
-        "principal": 1000,
-        "remaining": 1200
-      }
+      "infra_loan": null
+    },
+    "9117893574": {
+      "custom_id": "USR-1054",
+      "name": "MMD",
+      "username": "@Mmdddjj",
+      "country": null,
+      "alliance_id": null,
+      "coins": 341,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797105621.3109925,
+      "daily_coin_loot": {
+        "date": "2026-12-12",
+        "count": 0
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-12",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
+        }
+      },
+      "sanctions": {},
+      "infra_loan": null
     },
     "9250925682": {
       "custom_id": "USR-1055",
       "name": "𝑆ℎ𝑎𝑔ℎ𝑎𝑦𝑒𝑔ℎ",
       "username": "@s00h2470",
-      "country": "🇳🇱 هلند",
+      "country": null,
       "alliance_id": null,
       "coins": 1000,
       "inventory": {
@@ -3154,7 +3603,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797103848.7583022,
+      "last_income_ts": 1797105621.3110008,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 0
@@ -3183,708 +3632,790 @@
           "ir6": 0
         }
       },
-      "sanctions": {}
+      "sanctions": {},
+      "infra_loan": null
     }
   },
   "countries": {
     "🇮🇷 ایران": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797076882.2465625
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇺🇸 ایالات متحده آمریکا": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797076075.3840714
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇷🇺 روسیه": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102779.523964
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇨🇳 چین": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102563.9375896
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇬🇧 بریتانیا": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103235.5877087
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇫🇷 فرانسه": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103316.6522725
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇩🇪 آلمان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇯🇵 ژاپن": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102947.5268679
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇰🇷 کره جنوبی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102579.9726114
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇰🇵 کره شمالی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103333.8565557
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇹🇷 ترکیه": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103348.7371979
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇸🇦 عربستان سعودی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797007947.0422986
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇦🇪 امارات متحده عربی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102740.9044166
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇮🇶 عراق": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104016.0368493
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇸🇾 سوریه": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103364.4114115
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇱🇧 لبنان": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇯🇴 اردن": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103553.1964815
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇵🇸 فلسطین": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102796.582803
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇮🇱 اسرائیل": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇪🇬 مصر": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102688.6267707
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇶🇦 قطر": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇰🇼 کویت": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103761.2873795
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇭 بحرین": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇴🇲 عمان": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇾🇪 یمن": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102919.4923708
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇦🇫 افغانستان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103265.0187633
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇵🇰 پاکستان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103614.7917373
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇮🇳 هند": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103019.9548275
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇩 بنگلادش": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇱🇰 سری‌لانکا": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104002.7205405
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇳🇵 نپال": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇹 بوتان": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇲🇻 مالدیو": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇲🇲 میانمار": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇹🇭 تایلند": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102757.5306714
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇻🇳 ویتنام": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103145.1596723
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇱🇦 لائوس": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇰🇭 کامبوج": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104090.2777565
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇲🇾 مالزی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102603.9730163
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇸🇬 سنگاپور": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102830.515626
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇮🇩 اندونزی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104029.1940897
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇵🇭 فیلیپین": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇳 برونئی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103002.9281867
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇹🇱 تیمور شرقی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797105307.957953
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇲🇳 مغولستان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103987.7474928
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇰🇿 قزاقستان": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇺🇿 ازبکستان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103973.7188823
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇹🇲 ترکمنستان": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇹🇯 تاجیکستان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104041.1210606
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇰🇬 قرقیزستان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797105079.0796478
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇦🇿 آذربایجان": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇦🇲 ارمنستان": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇬🇪 گرجستان": {
-      "owner": "8306268329",
-      "pop": 4000000,
-      "destroyed": false
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇺🇦 اوکراین": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102617.1553085
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇾 بلاروس": {
-      "owner": "901775085",
-      "pop": 4000000,
-      "destroyed": false
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇵🇱 لهستان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104969.544048
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇷🇴 رومانی": {
-      "owner": "5896858877",
-      "pop": 4000000,
-      "destroyed": false
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇳🇱 هلند": {
-      "owner": "9250925682",
-      "pop": 4000000,
-      "destroyed": false
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇪 بلژیک": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103280.2984138
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇨🇿 جمهوری چک": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇬🇷 یونان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104054.4219954
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇵🇹 پرتغال": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102850.358536
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇸🇪 سوئد": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103463.461336
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇭🇺 مجارستان": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇦🇹 اتریش": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇨🇭 سوئیس": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104067.238999
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇬 بلغارستان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797105380.398134
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇩🇰 دانمارک": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇫🇮 فنلاند": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102809.58938
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇸🇰 اسلواکی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇳🇴 نروژ": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103205.936014
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇮🇪 ایرلند": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇭🇷 کرواسی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇲🇩 مولداوی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇦 بوسنی و هرزگوین": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇦🇱 آلبانی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇱🇹 لیتوانی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇲🇰 مقدونیه شمالی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇸🇮 اسلوونی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇱🇻 لتونی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇪🇪 استونی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇲🇪 مونته‌نگرو": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇱🇺 لوکزامبورگ": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇲🇹 مالت": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇮🇸 ایسلند": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇦🇩 آندورا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇲🇨 موناکو": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇱🇮 لیختن‌شتاین": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇸🇲 سن‌مارینو": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇻🇦 واتیکان": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇮🇹 ایتالیا": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103783.8820443
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇪🇸 اسپانیا": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797076606.8152723
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇨🇦 کانادا": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102982.9256308
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇲🇽 مکزیک": {
-      "owner": "1055575205",
-      "pop": 4000000,
-      "destroyed": false
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇷 برزیل": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104079.6743693
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇦🇷 آرژانتین": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇨🇴 کلمبیا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇨🇱 شیلی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇵🇪 پرو": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇻🇪 ونزوئلا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇪🇨 اکوادور": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇴 بولیوی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇵🇾 پاراگوئه": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇺🇾 اروگوئه": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇬🇾 گویان": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇸🇷 سورینام": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇨🇺 کوبا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇭🇹 هائیتی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇩🇴 جمهوری دومینیکن": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇯🇲 جامائیکا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇹🇹 ترینیداد و توباگو": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇸 باهاما": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇧 باربادوس": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇱🇨 سنت لوسیا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇬🇩 گرنادا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇻🇨 سنت وینسنت": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇦🇬 آنتیگوا و باربودا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇩🇲 دومینیکا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇰🇳 سنت کیتس و نویس": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇬🇹 گواتمالا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇭🇳 هندوراس": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇸🇻 السالوادور": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇳🇮 نیکاراگوئه": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇨🇷 کاستاریکا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇵🇦 پاناما": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇧🇿 بلیز": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇳🇬 نیجریه": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇪🇹 اتیوپی": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇨🇩 جمهوری دموکراتیک کنگو": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇹🇿 تانزانیا": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇿🇦 آفریقای جنوبی": {
       "owner": null,
@@ -4188,147 +4719,121 @@
     },
     "🇲🇭 جزایر مارشال": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇹🇻 تووالو": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🇳🇷 نائورو": {
       "owner": null,
-      "pop": 4000000,
-      "destroyed": false
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🏛️ امپراتوری هخامنشی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102960.598448
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🏺 امپراتوری ساسانی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797103679.416157
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "⚔️ خلافت راشدین و اموی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
     },
     "🕌 خلافت عباسی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
     },
     "👑 امپراتوری عثمانی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104102.617549
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🦅 امپراتوری روم": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797102507.4626086
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🏛️ یونان باستان و اسپارت": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104115.68587
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🐎 امپراتوری مغول": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
     },
     "🔺 مصر باستان و فراعنه": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
     },
     "📜 تمدن بابل و سومر": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
     },
     "🐉 سلسله تانگ و هان چین": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
     },
     "☀️ امپراتوری اینکا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
     },
     "🗿 تمدن مایا و آزتک": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797105015.9332516
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     },
     "🛡️ امپراتوری بیزانس": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
     },
     "🏰 امپراتوری تیموری": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
     },
     "🕌 امپراتوری صفویه": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797104128.7587187
+      "pop": 40000000,
+      "destroyed": false,
+      "last_attacked_ts": 0
     }
   },
   "war_logs": [
-    "📢 **بیانیه رسمی از سوی 🇲🇽 مکزیک** (`USR-1016`):\n«مگه قرار نبود کد برداشته بشه؟\nمایا رو الکی از دست دادم چه وضعشه»\n🕒 2026-12-12 23:27 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🇬🇪 گرجستان** (`USR-1002`)\n🎯 هدف: **🇧🇬 بلغارستان**\n🚀 سلاح: 300× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,084 (5/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:26 GMT+3:30 (ایران)",
-    "📢 **بیانیه رسمی از سوی 🇧🇬 بلغارستان** (`USR-1038`):\n«فش میدما وایسا نزن»\n🕒 2026-12-12 23:25 GMT+3:30 (ایران)",
-    "📢 **بیانیه رسمی از سوی 🇷🇴 رومانی** (`USR-1018`):\n«مایا منم میتونم بپیوندم بهتون؟»\n🕒 2026-12-12 23:25 GMT+3:30 (ایران)",
-    "📢 **بیانیه رسمی از سوی 🇬🇪 گرجستان** (`USR-1002`):\n«جنگگگگگگگگگگگگگککگگ»\n🕒 2026-12-12 23:25 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🇬🇪 گرجستان** (`USR-1002`)\n🎯 هدف: **🇹🇱 تیمور شرقی**\n🚀 سلاح: 200× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,127 (4/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:25 GMT+3:30 (ایران)",
-    "🚫 **تحریم تسلیحاتی بین‌المللی!**\n**🇬🇪 گرجستان** (`USR-1002`) سلاح **🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)** را علیه **🇧🇾 بلاروس** (`USR-1017`) به مدت ۲۴ ساعت تحریم کرد!\n🕒 2026-12-12 23:22 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🇬🇪 گرجستان** (`USR-1002`)\n🎯 هدف: **🇰🇬 قرقیزستان**\n🚀 سلاح: 111111× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,076 (3/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:21 GMT+3:30 (ایران)",
-    "📢 **بیانیه رسمی از سوی 🇰🇬 قرقیزستان** (`USR-1038`):\n«داداش گورجیستان داری چیکار میکنی»\n🕒 2026-12-12 23:20 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🇬🇪 گرجستان** (`USR-1002`)\n🎯 هدف: **🗿 تمدن مایا و آزتک**\n🚀 سلاح: 8888× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,041 (2/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:20 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🇬🇪 گرجستان** (`USR-1002`)\n🎯 هدف: **🇵🇱 لهستان**\n🚀 سلاح: 100000× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,083 (1/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:19 GMT+3:30 (ایران)",
-    "🏳️ **تسلیم و سقوط دولت!**\nفرمانده `USR-1038` از حکومت **🇧🇾 بلاروس** کناره‌گیری کرد و تمام تجهیزاتش نابود شد.\n🕒 زمان: 2026-12-12 23:18 GMT+3:30 (ایران)",
-    "📢 **بیانیه رسمی از سوی 🗿 تمدن مایا و آزتک** (`USR-1020`):\n«زنده باد امپراتوری مایا و مایا هاوک»\n🕒 2026-12-12 23:05 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🕌 امپراتوری صفویه**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,076 (13/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:05 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🏛️ یونان باستان و اسپارت**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,117 (12/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:05 GMT+3:30 (ایران)",
-    "📢 **بیانیه رسمی از سوی فرمانده Me Mahan** (`USR-1038`):\n«آقا بازی ریست میشه الان بیخود همرو نزن🤣»\n🕒 2026-12-12 23:05 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **👑 امپراتوری عثمانی**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,089 (11/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:05 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🇰🇭 کامبوج**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,099 (10/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:04 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🇧🇷 برزیل**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,054 (9/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:04 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🇨🇭 سوئیس**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,144 (8/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:04 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🇬🇷 یونان**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **3,946,850** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +9,973 (7/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:04 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🇹🇯 تاجیکستان**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,054 (6/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:04 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🇮🇩 اندونزی**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,046 (5/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:03 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🇮🇶 عراق**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,052 (4/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:03 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🇱🇰 سری‌لانکا**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **3,992,200** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,020 (3/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:03 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🇲🇳 مغولستان**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **3,995,600** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,066 (2/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:03 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🗿 تمدن مایا و آزتک** (`USR-1020`)\n🎯 هدف: **🇺🇿 ازبکستان**\n🚀 سلاح: 70× 🇮🇷🚀 موشک راهبردی خرمشهر-۴ (خیبر)\n💀 تلفات وارد شده: **4,000,000** نفر\n👥 جمعیت باقی‌مانده هدف: **0** نفر\n💰 غنیمت کوین: +10,049 (1/30 امروز) | ☠️ نابودی کامل کشور!\n🕒 2026-12-12 23:02 GMT+3:30 (ایران)",
-    "📢 **بیانیه رسمی از سوی 🇺🇿 ازبکستان** (`USR-1054`):\n«منو نگا خخخخخخ»\n🕒 2026-12-12 23:02 GMT+3:30 (ایران)",
-    "⚔️ **حمله سنگین نظامی!**\n🚩 مهاجم: **🇺🇿 ازبکستان** (`USR-1054`)\n🎯 هدف: **🇲🇳 مغولستان**\n🚀 سلاح: 1× 🚀 موشک تاکتیکی MGM-140 ATACMS\n💀 تلفات وارد شده: **4,400** نفر\n👥 جمعیت باقی‌مانده هدف: **3,995,600** نفر\n💰 غنیمت کوین: +150 (2/30 امروز)\n🕒 2026-12-12 23:02 GMT+3:30 (ایران)",
-    "📢 **بیانیه رسمی از سوی 🗿 تمدن مایا و آزتک** (`USR-1020`):\n«نبینم برا من سیکتیر سیکتیر کنیا»\n🕒 2026-12-12 23:02 GMT+3:30 (ایران)"
+    "🔄 **شروع فصل جدید نبرد جهانی!** تمامی کشورها با جمعیت ۴۰ میلیون نفر آزاد شدند و تنها کوین فرماندهان حفظ گردید.\n🕒 2026-12-12 23:30 GMT+3:30 (ایران)"
   ],
   "promo_codes": {
     "START": {
@@ -4426,86 +4931,8 @@
       ]
     }
   },
-  "alliances": {
-    "ALL-1": {
-      "name": "قدرت های منطقه",
-      "leader": "901775085",
-      "members": [
-        "901775085",
-        "496263040",
-        "1055575205",
-        "8819348952",
-        "8896492795",
-        "5970310252"
-      ],
-      "invites": [
-        "5896858877"
-      ],
-      "treasury": 0,
-      "requests": [
-        "6058245005"
-      ],
-      "chat_messages": [
-        {
-          "sender_uid": "8896492795",
-          "sender_label": "🏺 امپراتوری ساسانی",
-          "sender_custom_id": "USR-1051",
-          "kind": "text",
-          "text": "سلام اوکراین",
-          "time_str": "2026-12-12 15:36 GMT+3:30 (ایران)"
-        },
-        {
-          "sender_uid": "5970310252",
-          "sender_label": "🏛️ یونان باستان و اسپارت",
-          "sender_custom_id": "USR-1050",
-          "kind": "text",
-          "text": "اقا سلام و دورود",
-          "time_str": "2026-12-12 17:19 GMT+3:30 (ایران)"
-        }
-      ]
-    },
-    "ALL-2": {
-      "name": "هخامنشیان",
-      "leader": "7128433524",
-      "members": [
-        "7128433524"
-      ],
-      "invites": [
-        "9262328931"
-      ],
-      "treasury": 0,
-      "requests": [],
-      "chat_messages": [
-        {
-          "sender_uid": "9205491428",
-          "sender_label": "🇰🇷 کره جنوبی",
-          "sender_custom_id": "USR-1038",
-          "kind": "text",
-          "text": ".",
-          "time_str": "2026-12-12 21:25 GMT+3:30 (ایران)"
-        }
-      ]
-    }
-  },
-  "un_resolutions": [
-    {
-      "proposer": "🇸🇬 سنگاپور",
-      "proposer_uid": "USR-1001",
-      "text": "جنگ الکی راه نندازید😂",
-      "yes_votes": [
-        "6058245005",
-        "8896492795",
-        "901775085",
-        "7209484885"
-      ],
-      "no_votes": [
-        "8633215671",
-        "9205491428",
-        "5970310252"
-      ],
-      "created_at": "2026-12-11 20:18 GMT+3:30 (ایران)"
-    }
-  ],
+  "alliances": {},
+  "un_resolutions": [],
   "next_uid": 1056,
-  "next_ally_id": 4
+  "next_ally_id": 1
 }
