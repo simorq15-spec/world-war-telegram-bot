@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇸🇬 سنگاپور",
-      "coins": 155803,
+      "coins": 155891,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -55,12 +55,12 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797048940.5687172,
+      "last_income_ts": 1797050178.5681996,
       "infra_loan": {
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 1903
+        "remaining": 1816
       },
       "sanctions": {}
     },
@@ -69,7 +69,7 @@
       "name": "S•√®",
       "username": "ندارد",
       "country": "🇫🇷 فرانسه",
-      "coins": 2406,
+      "coins": 2494,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -113,12 +113,12 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797048940.5687296,
+      "last_income_ts": 1797050178.5682154,
       "infra_loan": {
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 3646
+        "remaining": 3559
       }
     },
     "7623630780": {
@@ -243,7 +243,7 @@
       "name": "Ismaeil Zamani",
       "username": "@SIZ212",
       "country": "👑 امپراتوری عثمانی",
-      "coins": 1378,
+      "coins": 1415,
       "inventory": {
         "w1": 1,
         "w2": 0,
@@ -295,7 +295,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797048940.5687377,
+      "last_income_ts": 1797050178.568226,
       "sanctions": {}
     },
     "6887063710": {
@@ -552,7 +552,7 @@
       "name": "IP",
       "username": "@IP_amirrrr",
       "country": "🇸🇾 سوریه",
-      "coins": 3673,
+      "coins": 3710,
       "inventory": {
         "w1": 7,
         "w2": 3,
@@ -597,7 +597,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797048940.5687456,
+      "last_income_ts": 1797050178.5682368,
       "sanctions": {}
     },
     "8633215671": {
@@ -805,7 +805,7 @@
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
       "country": "🇺🇦 اوکراین",
-      "coins": 7278,
+      "coins": 7297,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -856,13 +856,13 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797048940.568753,
+      "last_income_ts": 1797050178.5682445,
       "sanctions": {},
       "infra_loan": {
         "building_key": "b1",
         "building_name": "🏭 کارخانه تولید قطعات صنعتی",
         "principal": 1000,
-        "remaining": 694
+        "remaining": 676
       }
     },
     "5896858877": {
@@ -2311,7 +2311,7 @@
       "username": "@VOROJAK_TNC",
       "country": "🦅 امپراتوری روم",
       "alliance_id": null,
-      "coins": 947,
+      "coins": 966,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -2339,7 +2339,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797048940.568776,
+      "last_income_ts": 1797050178.5682657,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 1
@@ -2373,7 +2373,7 @@
         "building_key": "b1",
         "building_name": "🏭 کارخانه تولید قطعات صنعتی",
         "principal": 1000,
-        "remaining": 838
+        "remaining": 820
       }
     },
     "8886247178": {
