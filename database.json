@@ -2574,6 +2574,70 @@
           "ir6": 0
         }
       }
+    },
+    "5970310252": {
+      "custom_id": "USR-1050",
+      "name": "M A H Ɗ I R🐦‍🔥",
+      "username": "@MA_H_D_IR",
+      "country": null,
+      "alliance_id": null,
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797062897.0978208,
+      "daily_coin_loot": {
+        "date": "2026-12-12",
+        "count": 0
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-12",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
+        }
+      }
     }
   },
   "countries": {
@@ -3797,6 +3861,6 @@
       "created_at": "2026-12-11 20:18 GMT+3:30 (ایران)"
     }
   ],
-  "next_uid": 1050,
+  "next_uid": 1051,
   "next_ally_id": 3
 }
