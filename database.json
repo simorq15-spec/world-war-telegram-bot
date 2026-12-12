@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇸🇬 سنگاپور",
-      "coins": 158226,
+      "coins": 158401,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -55,12 +55,12 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797057369.615656,
+      "last_income_ts": 1797059195.3836913,
       "infra_loan": {
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 1206
+        "remaining": 1031
       },
       "sanctions": {}
     },
@@ -69,7 +69,7 @@
       "name": "S•√®",
       "username": "ندارد",
       "country": "🇫🇷 فرانسه",
-      "coins": 2933,
+      "coins": 3196,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -114,12 +114,12 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797055917.0509396,
+      "last_income_ts": 1797059195.3837016,
       "infra_loan": {
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 3123
+        "remaining": 2861
       }
     },
     "7623630780": {
@@ -244,7 +244,7 @@
       "name": "Ismaeil Zamani",
       "username": "@SIZ212",
       "country": "👑 امپراتوری عثمانی",
-      "coins": 1601,
+      "coins": 1713,
       "inventory": {
         "w1": 1,
         "w2": 0,
@@ -296,7 +296,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797055917.0509512,
+      "last_income_ts": 1797059195.383708,
       "sanctions": {}
     },
     "6887063710": {
@@ -447,7 +447,7 @@
       "name": "یک بنده خدا",
       "username": "@Abolistamboli",
       "country": "🇮🇷 ایران",
-      "coins": 1345,
+      "coins": 1435,
       "inventory": {
         "w1": 2,
         "w2": 0,
@@ -463,7 +463,7 @@
       },
       "kills": 0,
       "total_damage": 1458800,
-      "last_daily": "2026-12-11",
+      "last_daily": "2026-12-12",
       "daily_coin_loot": {
         "date": "2026-12-11",
         "count": 4
@@ -471,8 +471,8 @@
       "banned_until": null,
       "ban_reason": "",
       "daily_transfers": {
-        "date": "2026-12-11",
-        "coins": 1,
+        "date": "2026-12-12",
+        "coins": 0,
         "weapons": {
           "w1": 0,
           "w2": 0,
@@ -483,7 +483,13 @@
           "w7": 0,
           "w8": 0,
           "w9": 0,
-          "w10": 0
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
         }
       },
       "alliance_id": null,
@@ -553,7 +559,7 @@
       "name": "IP",
       "username": "@IP_amirrrr",
       "country": "🇸🇾 سوریه",
-      "coins": 3896,
+      "coins": 4008,
       "inventory": {
         "w1": 7,
         "w2": 3,
@@ -598,7 +604,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797055917.0509636,
+      "last_income_ts": 1797059195.3837132,
       "sanctions": {}
     },
     "8633215671": {
@@ -806,7 +812,7 @@
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
       "country": "🇺🇦 اوکراین",
-      "coins": 7392,
+      "coins": 7448,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -857,13 +863,13 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797055917.0509765,
+      "last_income_ts": 1797059195.3837185,
       "sanctions": {},
       "infra_loan": {
         "building_key": "b1",
         "building_name": "🏭 کارخانه تولید قطعات صنعتی",
         "principal": 1000,
-        "remaining": 585
+        "remaining": 529
       }
     },
     "5896858877": {
@@ -2312,7 +2318,7 @@
       "username": "@VOROJAK_TNC",
       "country": "🦅 امپراتوری روم",
       "alliance_id": null,
-      "coins": 1061,
+      "coins": 1117,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -2340,7 +2346,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797055917.0510128,
+      "last_income_ts": 1797059195.3837335,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 1
@@ -2374,7 +2380,7 @@
         "building_key": "b1",
         "building_name": "🏭 کارخانه تولید قطعات صنعتی",
         "principal": 1000,
-        "remaining": 729
+        "remaining": 673
       }
     },
     "8886247178": {
