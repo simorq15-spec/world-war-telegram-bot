@@ -1403,7 +1403,7 @@
       "custom_id": "USR-1029",
       "name": "𝑻𝑨𝑯𝑨",
       "username": "@taha546647",
-      "country": null,
+      "country": "🇫🇮 فنلاند",
       "coins": 1000,
       "inventory": {
         "w1": 0,
@@ -1441,7 +1441,15 @@
           "w9": 0,
           "w10": 0
         }
-      }
+      },
+      "alliance_id": null,
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797100103.9005206
     },
     "6333285024": {
       "custom_id": "USR-1030",
@@ -3222,7 +3230,7 @@
       "destroyed": false
     },
     "🇫🇮 فنلاند": {
-      "owner": null,
+      "owner": "8081255049",
       "pop": 4000000,
       "destroyed": false
     },
