@@ -63,7 +63,7 @@
       "custom_id": "USR-1002",
       "name": "S•√®",
       "username": "ندارد",
-      "country": null,
+      "country": "🇬🇪 گرجستان",
       "coins": 6110,
       "inventory": {
         "w1": 0,
@@ -104,7 +104,7 @@
       "banned_until": null,
       "ban_reason": "",
       "daily_coin_loot": {
-        "date": "2026-12-11",
+        "date": "2026-12-12",
         "count": 0
       },
       "alliance_id": null,
@@ -115,7 +115,8 @@
         "b4": 0
       },
       "last_income_ts": 1797096695.3192136,
-      "infra_loan": null
+      "infra_loan": null,
+      "sanctions": {}
     },
     "7623630780": {
       "custom_id": "USR-1003",
@@ -3478,7 +3479,7 @@
       "destroyed": false
     },
     "🇬🇪 گرجستان": {
-      "owner": null,
+      "owner": "8306268329",
       "pop": 4000000,
       "destroyed": false
     },
