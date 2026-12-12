@@ -2686,7 +2686,7 @@
       "username": "ندارد",
       "country": "🏺 امپراتوری ساسانی",
       "alliance_id": "ALL-1",
-      "coins": 9081,
+      "coins": 8081,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -2709,12 +2709,12 @@
       "total_damage": 2091500,
       "last_daily": "2026-12-12",
       "buildings": {
-        "b1": 0,
+        "b1": 1,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797076488.3449101,
+      "last_income_ts": 1797087530.4178867,
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 10
