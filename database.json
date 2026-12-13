@@ -5324,6 +5324,13 @@
       "used_by": [
         "9250925682"
       ]
+    },
+    "U": {
+      "coins": 100000,
+      "weapon": null,
+      "weapon_qty": 0,
+      "max_uses": 1,
+      "used_by": []
     }
   },
   "alliances": {
