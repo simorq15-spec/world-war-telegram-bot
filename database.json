@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇺🇿 ازبکستان",
-      "coins": 186770,
+      "coins": 187645,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -63,7 +63,7 @@
         "b3": 0,
         "b4": 5
       },
-      "last_income_ts": 1797162743.746502,
+      "last_income_ts": 1797163675.0772216,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -403,7 +403,7 @@
       "name": "U",
       "username": "@Amir3243",
       "country": "🏛️ امپراتوری هخامنشی",
-      "coins": 21252,
+      "coins": 22349,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -461,7 +461,7 @@
         "b3": 1,
         "b4": 4
       },
-      "last_income_ts": 1797162743.7465117,
+      "last_income_ts": 1797163675.077235,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -2453,7 +2453,7 @@
       "username": "@Mahanramok",
       "country": "🇺🇸 ایالات متحده آمریکا",
       "alliance_id": "ALL-1",
-      "coins": 10006653,
+      "coins": 10007528,
       "inventory": {
         "w1": 0,
         "w2": 1,
@@ -2481,7 +2481,7 @@
         "b3": 0,
         "b4": 5
       },
-      "last_income_ts": 1797162743.7465203,
+      "last_income_ts": 1797163675.077254,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 5
@@ -2981,7 +2981,7 @@
       "username": "@VOROJAK_TNC",
       "country": "🇷🇺 روسیه",
       "alliance_id": "ALL-1",
-      "coins": 631,
+      "coins": 685,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3009,7 +3009,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797162743.7465262,
+      "last_income_ts": 1797163675.077264,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 2
@@ -3043,7 +3043,7 @@
         "building_key": "b1",
         "building_name": "🏭 کارخانه تولید قطعات صنعتی",
         "principal": 1000,
-        "remaining": 1041
+        "remaining": 988
       }
     },
     "8886247178": {
@@ -3448,7 +3448,7 @@
       "username": "ندارد",
       "country": "🇮🇷 ایران",
       "alliance_id": "ALL-1",
-      "coins": 101662,
+      "coins": 102156,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3476,7 +3476,7 @@
         "b3": 1,
         "b4": 5
       },
-      "last_income_ts": 1797162743.7465322,
+      "last_income_ts": 1797163675.077305,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 0
@@ -3510,7 +3510,7 @@
         "building_key": "b3",
         "building_name": "🛢️ پالایشگاه نفت و پتروشیمی",
         "principal": 2800,
-        "remaining": 1881
+        "remaining": 1388
       }
     },
     "9117893574": {
@@ -3585,7 +3585,7 @@
       "username": "@s00h2470",
       "country": "🇫🇷 فرانسه",
       "alliance_id": null,
-      "coins": 103982,
+      "coins": 104070,
       "inventory": {
         "w1": 0,
         "w2": 3,
@@ -3613,7 +3613,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797162743.746536,
+      "last_income_ts": 1797163675.0773108,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 1
@@ -3647,7 +3647,7 @@
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 680
+        "remaining": 593
       }
     },
     "8923530141": {
@@ -3720,7 +3720,7 @@
       "username": "@al13iiiii93",
       "country": "🇪🇸 اسپانیا",
       "alliance_id": "ALL-1",
-      "coins": 4741,
+      "coins": 4829,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3748,7 +3748,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797162743.7465386,
+      "last_income_ts": 1797163675.0773153,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 5
@@ -3782,7 +3782,7 @@
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 943
+        "remaining": 856
       }
     },
     "9245511561": {
@@ -3862,7 +3862,7 @@
       "username": "ندارد",
       "country": "🇧🇪 بلژیک",
       "alliance_id": "ALL-1",
-      "coins": 985,
+      "coins": 1004,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3890,7 +3890,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797162743.746542,
+      "last_income_ts": 1797163675.0773213,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 5
@@ -3924,7 +3924,7 @@
         "building_key": "b1",
         "building_name": "🏭 کارخانه تولید قطعات صنعتی",
         "principal": 1000,
-        "remaining": 418
+        "remaining": 400
       }
     },
     "7540635506": {
