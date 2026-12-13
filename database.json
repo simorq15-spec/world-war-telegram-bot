@@ -669,7 +669,7 @@
       "custom_id": "USR-1011",
       "name": "Sam",
       "username": "@Sam_138777",
-      "country": null,
+      "country": "🇲🇽 مکزیک",
       "coins": 234,
       "inventory": {
         "w1": 0,
@@ -722,13 +722,18 @@
       },
       "alliance_id": null,
       "buildings": {
-        "b1": 0,
+        "b1": 1,
         "b2": 0,
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797105621.3105302,
-      "infra_loan": null,
+      "last_income_ts": 1797168838.238673,
+      "infra_loan": {
+        "building_key": "b1",
+        "building_name": "🏭 کارخانه تولید قطعات صنعتی",
+        "principal": 1000,
+        "remaining": 1200
+      },
       "sanctions": {}
     },
     "496263040": {
@@ -4548,7 +4553,7 @@
       "last_attacked_ts": 0
     },
     "🇲🇽 مکزیک": {
-      "owner": null,
+      "owner": "8996981931",
       "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
