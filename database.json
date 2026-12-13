@@ -3575,10 +3575,10 @@
       "username": "@s00h2470",
       "country": "🇫🇷 فرانسه",
       "alliance_id": null,
-      "coins": 104688,
+      "coins": 103178,
       "inventory": {
         "w1": 0,
-        "w2": 0,
+        "w2": 5,
         "w3": 0,
         "w4": 0,
         "w5": 0,
@@ -3596,7 +3596,7 @@
       },
       "kills": 0,
       "total_damage": 0,
-      "last_daily": "",
+      "last_daily": "2026-12-13",
       "buildings": {
         "b1": 0,
         "b2": 0,
