@@ -2458,7 +2458,7 @@
       "username": "@Mahanramok",
       "country": "🇺🇸 ایالات متحده آمریکا",
       "alliance_id": "ALL-1",
-      "coins": 10026803,
+      "coins": 9514603,
       "inventory": {
         "w1": 0,
         "w2": 1,
@@ -2475,7 +2475,7 @@
         "ir3": 0,
         "ir4": 0,
         "ir5": 0,
-        "ir6": 63
+        "ir6": 163
       },
       "kills": 0,
       "total_damage": 476900,
@@ -3987,7 +3987,7 @@
     },
     "🇺🇸 ایالات متحده آمریکا": {
       "owner": "9205491428",
-      "pop": 7805000,
+      "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 1797138057.9660769
     },
