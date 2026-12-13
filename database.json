@@ -403,7 +403,7 @@
       "name": "U",
       "username": "@Amir3243",
       "country": "🏛️ امپراتوری هخامنشی",
-      "coins": 1278,
+      "coins": 27578,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -414,13 +414,13 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 0,
+        "w10": 3,
         "ir1": 0,
         "ir2": 0,
         "ir3": 0,
         "ir4": 0,
         "ir5": 0,
-        "ir6": 0
+        "ir6": 5
       },
       "kills": 0,
       "total_damage": 0,
@@ -456,12 +456,12 @@
       },
       "alliance_id": null,
       "buildings": {
-        "b1": 1,
-        "b2": 0,
-        "b3": 0,
-        "b4": 0
+        "b1": 2,
+        "b2": 2,
+        "b3": 1,
+        "b4": 4
       },
-      "last_income_ts": 1797151071.8933163,
+      "last_income_ts": 1797151979.3886757,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -5330,7 +5330,9 @@
       "weapon": null,
       "weapon_qty": 0,
       "max_uses": 1,
-      "used_by": []
+      "used_by": [
+        "6887063710"
+      ]
     }
   },
   "alliances": {
