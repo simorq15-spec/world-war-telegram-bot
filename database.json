@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇺🇿 ازبکستان",
-      "coins": 181520,
+      "coins": 183270,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -63,7 +63,7 @@
         "b3": 0,
         "b4": 5
       },
-      "last_income_ts": 1797156749.4563355,
+      "last_income_ts": 1797158678.8476973,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -3443,7 +3443,7 @@
       "username": "ندارد",
       "country": "🇮🇷 ایران",
       "alliance_id": "ALL-1",
-      "coins": 14080,
+      "coins": 114080,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -5332,6 +5332,15 @@
       "max_uses": 1,
       "used_by": [
         "6887063710"
+      ]
+    },
+    "MNMN": {
+      "coins": 100000,
+      "weapon": null,
+      "weapon_qty": 0,
+      "max_uses": 1,
+      "used_by": [
+        "7317176947"
       ]
     }
   },
