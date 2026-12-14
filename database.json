@@ -403,7 +403,7 @@
       "name": "U",
       "username": "@Amir3243",
       "country": "🏛️ امپراتوری هخامنشی",
-      "coins": 80494,
+      "coins": 181681,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -424,7 +424,7 @@
       },
       "kills": 0,
       "total_damage": 0,
-      "last_daily": "2026-12-13",
+      "last_daily": "2026-12-14",
       "last_statement_ts": 0,
       "daily_transfers": {
         "date": "2026-12-12",
@@ -461,7 +461,7 @@
         "b3": 1,
         "b4": 4
       },
-      "last_income_ts": 1797226965.8574271,
+      "last_income_ts": 1797228692.6252077,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -5352,7 +5352,9 @@
       "weapon": null,
       "weapon_qty": 0,
       "max_uses": 1,
-      "used_by": []
+      "used_by": [
+        "6887063710"
+      ]
     }
   },
   "alliances": {
