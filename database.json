@@ -5346,6 +5346,13 @@
       "used_by": [
         "9205491428"
       ]
+    },
+    "GHHGF": {
+      "coins": 100000,
+      "weapon": null,
+      "weapon_qty": 0,
+      "max_uses": 1,
+      "used_by": []
     }
   },
   "alliances": {
