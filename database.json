@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇺🇿 ازبکستان",
-      "coins": 241045,
+      "coins": 241920,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -63,7 +63,7 @@
         "b3": 0,
         "b4": 5
       },
-      "last_income_ts": 1797236343.1646452,
+      "last_income_ts": 1797237576.0674062,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -403,7 +403,7 @@
       "name": "U",
       "username": "@Amir3243",
       "country": "🏛️ امپراتوری هخامنشی",
-      "coins": 158615,
+      "coins": 161100,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -461,7 +461,7 @@
         "b3": 6,
         "b4": 5
       },
-      "last_income_ts": 1797236343.1646621,
+      "last_income_ts": 1797237576.0674183,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -670,7 +670,7 @@
       "name": "Sam",
       "username": "@Sam_138777",
       "country": "🇲🇽 مکزیک",
-      "coins": 1297,
+      "coins": 1316,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -727,12 +727,12 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797236343.1646729,
+      "last_income_ts": 1797237576.0674284,
       "infra_loan": {
         "building_key": "b1",
         "building_name": "🏭 کارخانه تولید قطعات صنعتی",
         "principal": 1000,
-        "remaining": 188
+        "remaining": 170
       },
       "sanctions": {}
     },
@@ -1071,7 +1071,7 @@
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
       "country": "🇸🇦 عربستان سعودی",
-      "coins": 50366,
+      "coins": 51223,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -1128,7 +1128,7 @@
         "b3": 2,
         "b4": 3
       },
-      "last_income_ts": 1797236343.164682,
+      "last_income_ts": 1797237576.0674357,
       "sanctions": {},
       "infra_loan": null
     },
@@ -2458,7 +2458,7 @@
       "username": "@Mahanramok",
       "country": "🇺🇸 ایالات متحده آمریکا",
       "alliance_id": "ALL-1",
-      "coins": 9549908,
+      "coins": 9550783,
       "inventory": {
         "w1": 0,
         "w2": 1,
@@ -2486,7 +2486,7 @@
         "b3": 0,
         "b4": 5
       },
-      "last_income_ts": 1797236343.1646955,
+      "last_income_ts": 1797237576.067446,
       "daily_coin_loot": {
         "date": "2026-12-14",
         "count": 1
@@ -2986,7 +2986,7 @@
       "username": "@VOROJAK_TNC",
       "country": "🇷🇺 روسیه",
       "alliance_id": "ALL-1",
-      "coins": 6229,
+      "coins": 6336,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3014,7 +3014,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797236343.1647022,
+      "last_income_ts": 1797237576.067452,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 2
@@ -3316,7 +3316,7 @@
       "username": "ندارد",
       "country": "🇦🇷 آرژانتین",
       "alliance_id": null,
-      "coins": 2279,
+      "coins": 2402,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3344,7 +3344,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797236343.1647117,
+      "last_income_ts": 1797237576.0674593,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 5
@@ -3377,7 +3377,7 @@
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 3697
+        "remaining": 3575
       },
       "sanctions": {}
     },
@@ -3453,7 +3453,7 @@
       "username": "ندارد",
       "country": "🇮🇷 ایران",
       "alliance_id": "ALL-1",
-      "coins": 161095,
+      "coins": 162082,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3481,7 +3481,7 @@
         "b3": 1,
         "b4": 5
       },
-      "last_income_ts": 1797236343.164717,
+      "last_income_ts": 1797237576.0674634,
       "daily_coin_loot": {
         "date": "2026-12-14",
         "count": 0
@@ -3585,7 +3585,7 @@
       "username": "@s00h2470",
       "country": "🇫🇷 فرانسه",
       "alliance_id": null,
-      "coins": 114177,
+      "coins": 114352,
       "inventory": {
         "w1": 0,
         "w2": 3,
@@ -3613,7 +3613,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797236343.1647222,
+      "last_income_ts": 1797237576.0674672,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 1
@@ -3715,7 +3715,7 @@
       "username": "@al13iiiii93",
       "country": "🇪🇸 اسپانیا",
       "alliance_id": "ALL-1",
-      "coins": 14648,
+      "coins": 14823,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3743,7 +3743,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797236343.1647265,
+      "last_income_ts": 1797237576.0674706,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 5
@@ -3852,7 +3852,7 @@
       "username": "ندارد",
       "country": "🇧🇪 بلژیک",
       "alliance_id": "ALL-1",
-      "coins": 1892,
+      "coins": 1929,
       "inventory": {
         "w1": 1,
         "w2": 0,
@@ -3880,7 +3880,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797236343.1647334,
+      "last_income_ts": 1797237576.0674753,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 6
@@ -3976,6 +3976,70 @@
         }
       },
       "sanctions": {}
+    },
+    "8782343063": {
+      "custom_id": "USR-1061",
+      "name": "Amir",
+      "username": "ندارد",
+      "country": null,
+      "alliance_id": null,
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
+      },
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "buildings": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0
+      },
+      "last_income_ts": 1797237827.8671856,
+      "daily_coin_loot": {
+        "date": "2026-12-14",
+        "count": 0
+      },
+      "banned_until": null,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-14",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
+        }
+      }
     }
   },
   "countries": {
@@ -5375,6 +5439,6 @@
     }
   },
   "un_resolutions": [],
-  "next_uid": 1061,
+  "next_uid": 1062,
   "next_ally_id": 2
 }
