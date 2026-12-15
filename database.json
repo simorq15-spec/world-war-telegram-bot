@@ -403,7 +403,7 @@
       "name": "U",
       "username": "@Amir3243",
       "country": "🏛️ امپراتوری هخامنشی",
-      "coins": 353930,
+      "coins": 350930,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -427,8 +427,8 @@
       "last_daily": "2026-12-14",
       "last_statement_ts": 0,
       "daily_transfers": {
-        "date": "2026-12-12",
-        "coins": 0,
+        "date": "2026-12-15",
+        "coins": 3000,
         "weapons": {
           "w1": 0,
           "w2": 0,
@@ -3311,7 +3311,7 @@
       "username": "ندارد",
       "country": "🇦🇷 آرژانتین",
       "alliance_id": "ALL-2",
-      "coins": 22837,
+      "coins": 25837,
       "inventory": {
         "w1": 0,
         "w2": 0,
