@@ -2319,7 +2319,7 @@
       "custom_id": "USR-1036",
       "name": "nima",
       "username": "@nmk1592",
-      "country": null,
+      "country": "🕌 امپراتوری صفویه",
       "alliance_id": null,
       "coins": 27189,
       "inventory": {
@@ -5350,7 +5350,7 @@
       "last_attacked_ts": 0
     },
     "🕌 امپراتوری صفویه": {
-      "owner": null,
+      "owner": "1899111635",
       "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
