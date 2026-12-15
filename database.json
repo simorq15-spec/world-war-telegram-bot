@@ -735,7 +735,7 @@
       "custom_id": "USR-1012",
       "name": "IP",
       "username": "@IP_amirrrr",
-      "country": null,
+      "country": "🇩🇪 آلمان",
       "coins": 5235,
       "inventory": {
         "w1": 0,
@@ -4198,7 +4198,7 @@
       "last_attacked_ts": 0
     },
     "🇩🇪 آلمان": {
-      "owner": null,
+      "owner": "496263040",
       "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 1797113340.2996361
