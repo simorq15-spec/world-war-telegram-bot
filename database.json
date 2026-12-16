@@ -2321,9 +2321,9 @@
       "username": "@nmk1592",
       "country": "🕌 امپراتوری صفویه",
       "alliance_id": "ALL-2",
-      "coins": 32738,
+      "coins": 30097,
       "inventory": {
-        "w1": 1,
+        "w1": 23,
         "w2": 7,
         "w3": 0,
         "w4": 0,
@@ -5574,7 +5574,7 @@
         "496263040",
         "9245511561"
       ],
-      "treasury": 50000,
+      "treasury": 50001,
       "requests": [],
       "chat_messages": [
         {
