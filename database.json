@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇺🇿 ازبکستان",
-      "coins": 398545,
+      "coins": 399420,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -63,7 +63,7 @@
         "b3": 0,
         "b4": 5
       },
-      "last_income_ts": 1797450219.363771,
+      "last_income_ts": 1797451153.6675928,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -403,7 +403,7 @@
       "name": "U",
       "username": "@Amir3243",
       "country": "🏛️ امپراتوری هخامنشی",
-      "coins": 331123,
+      "coins": 333608,
       "inventory": {
         "w1": 3,
         "w2": 0,
@@ -461,7 +461,7 @@
         "b3": 6,
         "b4": 5
       },
-      "last_income_ts": 1797450219.3637831,
+      "last_income_ts": 1797451153.667611,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -670,7 +670,7 @@
       "name": "Sam",
       "username": "@Sam_138777",
       "country": "🇲🇽 مکزیک",
-      "coins": 7510,
+      "coins": 7547,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -727,7 +727,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797450219.363789,
+      "last_income_ts": 1797451153.6676183,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -1066,7 +1066,7 @@
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
       "country": "🇸🇦 عربستان سعودی",
-      "coins": 246292,
+      "coins": 247499,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -1123,7 +1123,7 @@
         "b3": 2,
         "b4": 5
       },
-      "last_income_ts": 1797450219.3637958,
+      "last_income_ts": 1797451153.667627,
       "sanctions": {},
       "infra_loan": null
     },
@@ -2321,7 +2321,7 @@
       "username": "@nmk1592",
       "country": "🕌 امپراتوری صفویه",
       "alliance_id": "ALL-2",
-      "coins": 138592,
+      "coins": 141077,
       "inventory": {
         "w1": 23,
         "w2": 7,
@@ -2377,7 +2377,7 @@
         "b3": 6,
         "b4": 5
       },
-      "last_income_ts": 1797450219.3638024,
+      "last_income_ts": 1797451153.667641,
       "sanctions": {},
       "infra_loan": null
     },
@@ -2453,7 +2453,7 @@
       "username": "@Mahanramok",
       "country": "🇺🇸 ایالات متحده آمریکا",
       "alliance_id": "ALL-1",
-      "coins": 9719729,
+      "coins": 9720604,
       "inventory": {
         "w1": 0,
         "w2": 1,
@@ -2481,7 +2481,7 @@
         "b3": 0,
         "b4": 5
       },
-      "last_income_ts": 1797450219.3638055,
+      "last_income_ts": 1797451153.6676464,
       "daily_coin_loot": {
         "date": "2026-12-16",
         "count": 1
@@ -2981,7 +2981,7 @@
       "username": "@VOROJAK_TNC",
       "country": "🇷🇺 روسیه",
       "alliance_id": "ALL-1",
-      "coins": 128958,
+      "coins": 130793,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3009,7 +3009,7 @@
         "b3": 6,
         "b4": 5
       },
-      "last_income_ts": 1797450219.3638089,
+      "last_income_ts": 1797451153.6676528,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 2
@@ -3311,7 +3311,7 @@
       "username": "ندارد",
       "country": "🇦🇷 آرژانتین",
       "alliance_id": "ALL-2",
-      "coins": 45682,
+      "coins": 45927,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3339,7 +3339,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797450219.3638117,
+      "last_income_ts": 1797451153.6676595,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 5
@@ -3443,7 +3443,7 @@
       "username": "ندارد",
       "country": "🇮🇷 ایران",
       "alliance_id": "ALL-1",
-      "coins": 338821,
+      "coins": 339808,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3471,7 +3471,7 @@
         "b3": 1,
         "b4": 5
       },
-      "last_income_ts": 1797450219.3638146,
+      "last_income_ts": 1797451153.667664,
       "daily_coin_loot": {
         "date": "2026-12-14",
         "count": 0
@@ -3575,7 +3575,7 @@
       "username": "@s00h2470",
       "country": "🇫🇷 فرانسه",
       "alliance_id": null,
-      "coins": 145677,
+      "coins": 145852,
       "inventory": {
         "w1": 0,
         "w2": 3,
@@ -3603,7 +3603,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797450219.3638172,
+      "last_income_ts": 1797451153.6676695,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 1
@@ -3705,7 +3705,7 @@
       "username": "@al13iiiii93",
       "country": "🇪🇸 اسپانیا",
       "alliance_id": "ALL-1",
-      "coins": 41373,
+      "coins": 41548,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3733,7 +3733,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797450219.36382,
+      "last_income_ts": 1797451153.6676743,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 5
@@ -3842,7 +3842,7 @@
       "username": "ندارد",
       "country": "🇧🇪 بلژیک",
       "alliance_id": "ALL-1",
-      "coins": 8568,
+      "coins": 8605,
       "inventory": {
         "w1": 1,
         "w2": 0,
@@ -3870,7 +3870,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797450219.3638234,
+      "last_income_ts": 1797451153.6676784,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 6
