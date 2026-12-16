@@ -2347,8 +2347,8 @@
         "date": "2026-12-16",
         "count": 0
       },
-      "banned_until": null,
-      "ban_reason": "",
+      "banned_until": 1797487022.2084477,
+      "ban_reason": "اسپم",
       "daily_transfers": {
         "date": "2026-12-12",
         "coins": 0,
