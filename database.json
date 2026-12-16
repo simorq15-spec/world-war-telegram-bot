@@ -2321,7 +2321,7 @@
       "username": "@nmk1592",
       "country": "🕌 امپراتوری صفویه",
       "alliance_id": "ALL-2",
-      "coins": 46738,
+      "coins": 32738,
       "inventory": {
         "w1": 1,
         "w2": 7,
@@ -2374,12 +2374,17 @@
       "buildings": {
         "b1": 10,
         "b2": 8,
-        "b3": 0,
+        "b3": 6,
         "b4": 5
       },
-      "last_income_ts": 1797398045.4670377,
+      "last_income_ts": 1797398748.8262064,
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": {
+        "building_key": "b3",
+        "building_name": "🛢️ پالایشگاه نفت و پتروشیمی",
+        "principal": 2800,
+        "remaining": 3360
+      }
     },
     "370362931": {
       "custom_id": "USR-1037",
