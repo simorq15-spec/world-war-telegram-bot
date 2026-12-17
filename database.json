@@ -2394,7 +2394,7 @@
       "username": "@nmk1592",
       "country": "🕌 امپراتوری صفویه",
       "alliance_id": "ALL-1",
-      "coins": 10068,
+      "coins": 8568,
       "inventory": {
         "w1": 3,
         "w2": 0,
@@ -2453,8 +2453,23 @@
       "last_income_ts": 1797511586.2373679,
       "sanctions": {},
       "infra_loan": null,
-      "businesses": {},
-      "welfare": 55
+      "businesses": {
+        "b1": 1,
+        "b4": 1
+      },
+      "welfare": 55,
+      "loan_remaining": 18000,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "370362931": {
       "custom_id": "USR-1037",
