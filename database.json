@@ -88,7 +88,7 @@
       "name": "S•√®",
       "username": "ندارد",
       "country": "👑 سلجوقیان",
-      "coins": 26546,
+      "coins": 8999999999998091546,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -154,13 +154,13 @@
       "welfare": 100,
       "defenses": {
         "light": 0,
-        "heavy": 0,
+        "heavy": 27,
         "anti_spy": 0
       },
       "factories": {
         "weak": false,
         "medium": false,
-        "strong": false
+        "strong": true
       },
       "production_jobs": []
     },
