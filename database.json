@@ -479,7 +479,7 @@
         }
       },
       "banned_until": null,
-      "ban_reason": "",
+      "ban_reason": "فحش دادن",
       "daily_coin_loot": {
         "date": "2026-12-16",
         "count": 5
@@ -512,7 +512,9 @@
         "medium": false,
         "strong": false
       },
-      "production_jobs": []
+      "production_jobs": [],
+      "banned": true,
+      "ban_until": 1797544995.221868
     },
     "7858582389": {
       "custom_id": "USR-1008",
@@ -2407,7 +2409,7 @@
         "w9": 0,
         "w10": 0,
         "ir1": 2,
-        "ir2": 50000,
+        "ir2": 100000,
         "ir3": 0,
         "ir4": 0,
         "ir5": 0,
