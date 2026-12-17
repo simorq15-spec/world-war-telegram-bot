@@ -1435,10 +1435,31 @@ def handle_text_messages(message):
             mk.add(types.InlineKeyboardButton(f"{wi['name']} | {format_num(wi['price'])} کوین | آسیب: {format_num(wi['damage'])}", callback_data=f"buy_w:{wk}"))
         bot.send_message(message.chat.id, f"🛒 **فروشگاه تسلیحات**\n💰 موجودی: **{format_num(user_data['coins'])}** کوین", parse_mode="Markdown", reply_markup=mk)
     elif text == "🏛 دولت و اقتصاد":
+        biz_map = user_data.get("businesses", {})
+        owned_lines = []
+        total_inc = 0
+        for bk, bi in BUSINESSES.items():
+            qty = int(biz_map.get(bk, 0) or 0)
+            if qty > 0:
+                inc = bi["income_15m"] * qty
+                total_inc += inc
+                owned_lines.append(f"• {bi['name']}: **{qty}** عدد (درآمد: {format_num(inc)} کوین / ۱۵ دقیقه)")
+        owned_txt = "\n".join(owned_lines) if owned_lines else "هنوز هیچ زیرساختی نساخته‌اید."
+
         mk = types.InlineKeyboardMarkup(row_width=1)
         for bk, bi in BUSINESSES.items():
-            mk.add(types.InlineKeyboardButton(f"{bi['name']} | هزینه: {format_num(bi['cost'])} | درآمد هر ۱۵دقیقه: {format_num(bi['income_15m'])}", callback_data=f"buy_b:{bk}"))
-        bot.send_message(message.chat.id, "🏛 **زیرساخت‌های اقتصادی** (واریز خودکار هر ۱۵ دقیقه):", parse_mode="Markdown", reply_markup=mk)
+            qty = int(biz_map.get(bk, 0) or 0)
+            mk.add(types.InlineKeyboardButton(
+                f"{bi['name']} ({qty}) | هزینه: {format_num(bi['cost'])} | +{format_num(bi['income_15m'])}/۱۵دقیقه",
+                callback_data=f"buy_b:{bk}"
+            ))
+        bot.send_message(
+            message.chat.id,
+            f"🏛 **دولت و اقتصاد** (واریز خودکار هر ۱۵ دقیقه)\n\n"
+            f"🏗 **ساختمان‌های ساخته‌شده شما:**\n{owned_txt}\n\n"
+            f"💵 **مجموع درآمد هر ۱۵ دقیقه:** **{format_num(total_inc)}** کوین",
+            parse_mode="Markdown", reply_markup=mk
+        )
     elif text == "🏦 وام کسب‌وکار":
         mk = types.InlineKeyboardMarkup(row_width=1)
         for bk, bi in BUSINESSES.items():
