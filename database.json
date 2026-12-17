@@ -87,7 +87,7 @@
       "custom_id": "USR-1002",
       "name": "S•√®",
       "username": "ندارد",
-      "country": null,
+      "country": "👑 سلجوقیان",
       "coins": 26546,
       "inventory": {
         "w1": 0,
@@ -5570,6 +5570,11 @@
     },
     "اپراتوری سلجوقیان": {
       "owner": null,
+      "pop": 40000000,
+      "destroyed": false
+    },
+    "👑 سلجوقیان": {
+      "owner": "8306268329",
       "pop": 40000000,
       "destroyed": false
     }
