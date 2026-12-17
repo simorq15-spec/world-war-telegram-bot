@@ -2321,7 +2321,7 @@
       "username": "@nmk1592",
       "country": "🕌 امپراتوری صفویه",
       "alliance_id": "ALL-2",
-      "coins": 3305,
+      "coins": 4791,
       "inventory": {
         "w1": 3,
         "w2": 0,
@@ -2377,7 +2377,7 @@
         "b3": 6,
         "b4": 5
       },
-      "last_income_ts": 1797497699.0383205,
+      "last_income_ts": 1797499242.054059,
       "sanctions": {},
       "infra_loan": null
     },
@@ -4227,7 +4227,7 @@
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 1995
+        "remaining": 1908
       }
     }
   },
@@ -5641,7 +5641,7 @@
         "496263040",
         "9245511561"
       ],
-      "treasury": 50001,
+      "treasury": 51000,
       "requests": [
         "5491217792"
       ],
