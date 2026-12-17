@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇺🇿 ازبکستان",
-      "coins": 439670,
+      "coins": 440545,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -63,7 +63,7 @@
         "b3": 0,
         "b4": 5
       },
-      "last_income_ts": 1797506554.0959566,
+      "last_income_ts": 1797508160.6507673,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -403,7 +403,7 @@
       "name": "U",
       "username": "@Amir3243",
       "country": "🏛️ امپراتوری هخامنشی",
-      "coins": 447918,
+      "coins": 450403,
       "inventory": {
         "w1": 3,
         "w2": 0,
@@ -461,7 +461,7 @@
         "b3": 6,
         "b4": 5
       },
-      "last_income_ts": 1797506554.095973,
+      "last_income_ts": 1797508160.6507804,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -670,7 +670,7 @@
       "name": "Sam",
       "username": "@Sam_138777",
       "country": "🇲🇽 مکزیک",
-      "coins": 9251,
+      "coins": 9288,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -727,7 +727,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797506554.0959811,
+      "last_income_ts": 1797508160.6507869,
       "infra_loan": null,
       "sanctions": {}
     },
@@ -1066,7 +1066,7 @@
       "name": "𝑬𝑯𝑺𝑨𝑵",
       "username": "@Lil_esi9",
       "country": "🇸🇦 عربستان سعودی",
-      "coins": 303023,
+      "coins": 304230,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -1123,7 +1123,7 @@
         "b3": 2,
         "b4": 5
       },
-      "last_income_ts": 1797506554.0959911,
+      "last_income_ts": 1797508160.650794,
       "sanctions": {},
       "infra_loan": null
     },
@@ -2320,8 +2320,8 @@
       "name": "nima",
       "username": "@nmk1592",
       "country": "🕌 امپراتوری صفویه",
-      "alliance_id": null,
-      "coins": 78,
+      "alliance_id": "ALL-1",
+      "coins": 2563,
       "inventory": {
         "w1": 3,
         "w2": 0,
@@ -2377,7 +2377,7 @@
         "b3": 6,
         "b4": 5
       },
-      "last_income_ts": 1797506554.096004,
+      "last_income_ts": 1797508160.6508045,
       "sanctions": {},
       "infra_loan": null
     },
@@ -2453,7 +2453,7 @@
       "username": "@Mahanramok",
       "country": "🇺🇸 ایالات متحده آمریکا",
       "alliance_id": "ALL-1",
-      "coins": 3789788,
+      "coins": 3790663,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -2481,7 +2481,7 @@
         "b3": 0,
         "b4": 5
       },
-      "last_income_ts": 1797506554.096009,
+      "last_income_ts": 1797508160.6508083,
       "daily_coin_loot": {
         "date": "2026-12-17",
         "count": 9
@@ -2981,7 +2981,7 @@
       "username": "@VOROJAK_TNC",
       "country": "🇷🇺 روسیه",
       "alliance_id": "ALL-1",
-      "coins": 215203,
+      "coins": 217038,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3009,7 +3009,7 @@
         "b3": 6,
         "b4": 5
       },
-      "last_income_ts": 1797506554.096016,
+      "last_income_ts": 1797508160.6508124,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 2
@@ -3311,7 +3311,7 @@
       "username": "ندارد",
       "country": "🇦🇷 آرژانتین",
       "alliance_id": "ALL-2",
-      "coins": 57197,
+      "coins": 57442,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3339,7 +3339,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797506554.0960212,
+      "last_income_ts": 1797508160.6508176,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 5
@@ -3443,7 +3443,7 @@
       "username": "ندارد",
       "country": "🇮🇷 ایران",
       "alliance_id": "ALL-1",
-      "coins": 385212,
+      "coins": 386199,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3471,7 +3471,7 @@
         "b3": 1,
         "b4": 5
       },
-      "last_income_ts": 1797506554.096026,
+      "last_income_ts": 1797508160.6508212,
       "daily_coin_loot": {
         "date": "2026-12-14",
         "count": 0
@@ -3575,7 +3575,7 @@
       "username": "@s00h2470",
       "country": "🇫🇷 فرانسه",
       "alliance_id": null,
-      "coins": 153902,
+      "coins": 154077,
       "inventory": {
         "w1": 0,
         "w2": 3,
@@ -3603,7 +3603,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797506554.0960305,
+      "last_income_ts": 1797508160.650825,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 1
@@ -3705,7 +3705,7 @@
       "username": "@al13iiiii93",
       "country": "🇪🇸 اسپانیا",
       "alliance_id": "ALL-1",
-      "coins": 49598,
+      "coins": 49773,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -3733,7 +3733,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797506554.0960348,
+      "last_income_ts": 1797508160.6508281,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 5
@@ -3842,7 +3842,7 @@
       "username": "ندارد",
       "country": "🇧🇪 بلژیک",
       "alliance_id": "ALL-1",
-      "coins": 10309,
+      "coins": 10346,
       "inventory": {
         "w1": 1,
         "w2": 0,
@@ -3870,7 +3870,7 @@
         "b3": 0,
         "b4": 0
       },
-      "last_income_ts": 1797506554.0960402,
+      "last_income_ts": 1797508160.650833,
       "daily_coin_loot": {
         "date": "2026-12-13",
         "count": 6
@@ -4165,7 +4165,7 @@
       "username": "ندارد",
       "country": "🇵🇸 فلسطین",
       "alliance_id": null,
-      "coins": 727,
+      "coins": 815,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -4193,7 +4193,7 @@
         "b3": 0,
         "b4": 1
       },
-      "last_income_ts": 1797506554.09605,
+      "last_income_ts": 1797508160.6508393,
       "daily_coin_loot": {
         "date": "2026-12-17",
         "count": 0
@@ -4227,7 +4227,7 @@
         "building_key": "b4",
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
-        "remaining": 1210
+        "remaining": 1123
       }
     },
     "8424614886": {
@@ -5684,13 +5684,12 @@
         "1284170013",
         "7209484885",
         "8846765840",
-        "7317176947"
+        "7317176947",
+        "1899111635"
       ],
       "invites": [],
       "treasury": 0,
-      "requests": [
-        "1899111635"
-      ],
+      "requests": [],
       "chat_messages": []
     },
     "ALL-2": {
@@ -5736,7 +5735,8 @@
       "proposer_uid": "USR-1007",
       "text": "قطعنامه مدیریت بحران فلسطین: با توجه به اعلام جنگ یک‌جانبه فلسطین علیه تمامی کشورها، شورای امنیت تصمیم می‌گیرد: ۱- فلسطین خلع سلاح شده و تسلیم شود. ۲- کلیه سلاح‌ها و خزانه فلسطین به نسبت مشارکت کشورهای صلح‌طلب در برقراری امنیت، میان آن‌ها تقسیم گردد. ۳- در صورت عدم تسلیم فوری، فلسطین به عنوان تهدید مشترک جهانی نابود خواهد شد.",
       "yes_votes": [
-        "6887063710"
+        "6887063710",
+        "8996981931"
       ],
       "no_votes": [],
       "created_at": "2026-12-16 19:51 GMT+3:30 (ایران)"
