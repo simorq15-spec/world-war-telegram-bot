@@ -433,7 +433,7 @@
       "name": "U",
       "username": "@Amir3243",
       "country": "🏛️ امپراتوری هخامنشی",
-      "coins": 457883,
+      "coins": 119383,
       "inventory": {
         "w1": 3,
         "w2": 0,
@@ -494,7 +494,12 @@
       "last_income_ts": 1797511586.2373416,
       "infra_loan": null,
       "sanctions": {},
-      "businesses": {},
+      "businesses": {
+        "b1": 4,
+        "b4": 21,
+        "b3": 2,
+        "b2": 1
+      },
       "welfare": 61,
       "loan_remaining": 0,
       "defenses": {
