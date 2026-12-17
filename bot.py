@@ -1555,6 +1555,10 @@ def handle_text_messages(message):
             job_lines.append(f"• {j['qty']}× {WEAPONS[j['weapon_key']]['name']} ({status})")
         jobs_txt = ("\n\n📋 **سفارش‌های تولید:**\n" + "\n".join(job_lines)) if job_lines else ""
         bot.send_message(message.chat.id, f"🏭 **کارخانه‌های تولید موشک اختصاصی** (زمان‌دار):{jobs_txt}", parse_mode="Markdown", reply_markup=mk)
+    elif text == "👤 پروفایل کاربر":
+        inv = [f"• {WEAPONS[k]['name']}: **{v}**" for k, v in user_data.get("inventory", {}).items() if int(v or 0) > 0]
+        bot.send_message(
+            message.chat.id,
             f"👤 **پروفایل فرمانده**\n"
             f"🔑 شناسه: `{user_data['custom_id']}`\n"
             f"🏴 کشور: **{user_data.get('country') or 'ندارد'}**\n"
