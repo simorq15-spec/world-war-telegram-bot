@@ -15,12 +15,14 @@ from telebot import types, apihelper
 # ۱. تنظیمات و متغیرهای محیطی (Render Environment Variables)
 # ==============================================================================
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN")
-ADMIN_ID = int(os.environ.get("ADMIN_ID", "123456789"))
+_raw_admin_id = os.environ.get("ADMIN_ID", "123456789")
+_parsed_primary_admins = [int(x.strip()) for x in str(_raw_admin_id).split(",") if x.strip().isdigit()]
+ADMIN_ID = _parsed_primary_admins[0] if _parsed_primary_admins else 123456789
 
-# پشتیبانی از چند ادمین (با کاما جدا کنید، مثال: 123456789,987654321)
-_raw_admins = os.environ.get("ADMIN_IDS", str(ADMIN_ID))
+# پشتیبانی از چند ادمین (هم از ADMIN_ID با کاما و هم از ADMIN_IDS)
+_raw_admins = os.environ.get("ADMIN_IDS", str(_raw_admin_id))
 ADMIN_IDS = {int(x.strip()) for x in _raw_admins.split(",") if x.strip().isdigit()}
-ADMIN_IDS.add(ADMIN_ID)
+ADMIN_IDS.update(_parsed_primary_admins)
 
 def is_admin(user_id):
     return int(user_id) in ADMIN_IDS
@@ -842,17 +844,56 @@ def handle_callbacks(call):
                 trigger_save()
             bot.edit_message_text("✅ فصل با موفقیت ریست شد! فقط موجودی کوین کاربران حفظ گردید.", call.message.chat.id, call.message.message_id)
         else:
-            hints = {
-                "newcode": "برای ساخت کد دستور زیر را بفرستید:\n`/newcode نام_کد کوین سقف [کد_سلاح تعداد]`",
-                "sendcode": "برای اطلاعیه کد:\n`/sendcode نام_کد توضیحات`",
-                "message": "برای پیام فرماندهی:\n`/message all|USR-1002 متن پیام`",
-                "givem": "برای دادن سلاح:\n`/givem USR-1002 ir5 2`",
-                "givec": "برای دادن سکه:\n`/givec USR-1002 5000`",
-                "addcountry": "برای ساخت کشور تکی یا دسته‌ای (با کاما جدا کنید):\n`/addcountry 🏴 کشور جدید 1, 🏴 کشور جدید 2`",
-                "ban": "برای بن کاربر:\n`/ban USR-1002 perm|30m|2h|1d دلیل`",
-                "unban": "برای آن‌بن کاربر:\n`/unban USR-1002`"
+            prompts = {
+                "newcode": (
+                    "🎟 **ساخت کد جایزه جدید**\n"
+                    "اطلاعات را در یک خط و بدون اسلش بفرستید:\n"
+                    "`نام_کد کوین سقف [کد_سلاح تعداد]`\n"
+                    "مثال: `NORUZ 500 50 ir5 2`"
+                ),
+                "sendcode": (
+                    "📣 **ارسال اطلاعیه کد جایزه**\n"
+                    "در یک خط بفرستید:\n"
+                    "`نام_کد توضیحات_کد`\n"
+                    "مثال: `NORUZ هدیه ویژه نوروز برای ۵۰ نفر اول`"
+                ),
+                "message": (
+                    "📨 **ارسال پیام فرماندهی**\n"
+                    "در یک خط بفرستید:\n"
+                    "`all|USR-1002 متن پیام`\n"
+                    "مثال: `all خوش آمدید فرماندهان!`"
+                ),
+                "givem": (
+                    "🎁 **دادن موشک یا سلاح به کاربر**\n"
+                    "در یک خط بفرستید:\n"
+                    "`USR-1002 کد_سلاح تعداد`\n"
+                    "مثال: `USR-1002 ir5 2`"
+                ),
+                "givec": (
+                    "💰 **دادن سکه (کوین) به کاربر**\n"
+                    "در یک خط بفرستید:\n"
+                    "`USR-1002 مقدار_سکه`\n"
+                    "مثال: `USR-1002 5000`"
+                ),
+                "addcountry": (
+                    "🌍 **ساخت کشور (تکی یا دسته‌ای)**\n"
+                    "نام کشورها را با کاما انگلیسی جدا کرده و بدون اسلش بفرستید:\n"
+                    "مثال: `🏴 سرزمین پارس, 🏴 امپراتوری شرق`"
+                ),
+                "ban": (
+                    "⛔ **مسدود کردن کاربر**\n"
+                    "در یک خط بفرستید:\n"
+                    "`USR-1002 perm|30m|2h|1d دلیل`\n"
+                    "مثال: `USR-1002 2h ارسال اسپم`"
+                ),
+                "unban": (
+                    "✅ **رفع مسدودیت کاربر**\n"
+                    "شناسه یا آیدی کاربر را بفرستید:\n"
+                    "مثال: `USR-1002`"
+                )
             }
-            bot.send_message(call.message.chat.id, hints.get(act, ""), parse_mode="Markdown")
+            user_states[call.from_user.id] = {"action": f"adm_{act}"}
+            bot.send_message(call.message.chat.id, prompts.get(act, ""), parse_mode="Markdown", reply_markup=get_back_menu())
             bot.answer_callback_query(call.id)
         return
 
@@ -1170,6 +1211,175 @@ def handle_text_messages(message):
     if tg_id in user_states:
         state = user_states[tg_id]
         action = state.get("action")
+
+        # عملیات‌های تعاملی پنل ادمین (بدون نیاز به دستور اسلش)
+        if action and action.startswith("adm_") and is_admin(tg_id):
+            sub_act = action.replace("adm_", "", 1)
+            user_states.pop(tg_id, None)
+
+            if sub_act == "newcode":
+                parts = text.split()
+                if len(parts) not in (3, 5):
+                    bot.send_message(message.chat.id, "❌ فرمت نامعتبر است. مثال: `NORUZ 500 50 ir5 2`", parse_mode="Markdown", reply_markup=get_main_menu())
+                    return
+                code_name = parts[0].upper()
+                try:
+                    coins = int(parts[1])
+                    max_uses = int(parts[2])
+                    weapon_key = parts[3].lower() if len(parts) == 5 else None
+                    weapon_qty = int(parts[4]) if len(parts) == 5 else 0
+                except ValueError:
+                    bot.send_message(message.chat.id, "❌ مقادیر عددی نامعتبر هستند.", reply_markup=get_main_menu())
+                    return
+                if weapon_key and weapon_key not in WEAPONS:
+                    bot.send_message(message.chat.id, "❌ کد سلاح نامعتبر است.", reply_markup=get_main_menu())
+                    return
+                with db_lock:
+                    db["promo_codes"][code_name] = {
+                        "coins": coins,
+                        "max_uses": max_uses,
+                        "weapon_key": weapon_key,
+                        "weapon_qty": weapon_qty,
+                        "used_by": []
+                    }
+                    trigger_save()
+                bot.send_message(message.chat.id, f"✅ کد `{code_name}` با موفقیت ساخته شد.", parse_mode="Markdown", reply_markup=get_main_menu())
+                return
+
+            if sub_act == "sendcode":
+                parts = text.split(maxsplit=1)
+                if len(parts) < 2:
+                    bot.send_message(message.chat.id, "❌ فرمت نامعتبر است. مثال: `NORUZ توضیحات کد`", parse_mode="Markdown", reply_markup=get_main_menu())
+                    return
+                code_name, desc = parts[0].upper(), parts[1]
+                sent = 0
+                for uid_key in list(db["users"].keys()):
+                    try:
+                        bot.send_message(int(uid_key), f"🎟 **کد جایزه جدید منتشر شد!**\n\nکد: `{code_name}`\n📝 {desc}", parse_mode="Markdown")
+                        sent += 1
+                    except Exception:
+                        pass
+                bot.send_message(message.chat.id, f"✅ اطلاعیه کد برای {sent} بازیکن ارسال شد.", reply_markup=get_main_menu())
+                return
+
+            if sub_act == "message":
+                parts = text.split(maxsplit=1)
+                if len(parts) < 2:
+                    bot.send_message(message.chat.id, "❌ فرمت نامعتبر است. مثال: `all متن پیام`", parse_mode="Markdown", reply_markup=get_main_menu())
+                    return
+                target, body = parts[0], parts[1]
+                if target.lower() == "all":
+                    sent = 0
+                    for uid_key in list(db["users"].keys()):
+                        try:
+                            bot.send_message(int(uid_key), f"📨 **پیام فرماندهی کل:**\n{body}", parse_mode="Markdown")
+                            sent += 1
+                        except Exception:
+                            pass
+                    bot.send_message(message.chat.id, f"✅ پیام به {sent} بازیکن ارسال شد.", reply_markup=get_main_menu())
+                else:
+                    uid_found, udata = find_user_by_identifier(target)
+                    if not uid_found:
+                        bot.send_message(message.chat.id, "❌ کاربر پیدا نشد.", reply_markup=get_main_menu())
+                        return
+                    try:
+                        bot.send_message(int(uid_found), f"📨 **پیام فرماندهی کل:**\n{body}", parse_mode="Markdown")
+                        bot.send_message(message.chat.id, f"✅ پیام به `{udata['custom_id']}` ارسال شد.", parse_mode="Markdown", reply_markup=get_main_menu())
+                    except Exception:
+                        bot.send_message(message.chat.id, "❌ خطا در ارسال پیام به کاربر.", reply_markup=get_main_menu())
+                return
+
+            if sub_act == "givem":
+                parts = text.split()
+                if len(parts) != 3 or parts[1].lower() not in WEAPONS or not parts[2].isdigit():
+                    bot.send_message(message.chat.id, "❌ فرمت نامعتبر است. مثال: `USR-1002 ir5 2`", parse_mode="Markdown", reply_markup=get_main_menu())
+                    return
+                target, w_key, qty = parts[0], parts[1].lower(), int(parts[2])
+                with db_lock:
+                    _, udata = find_user_by_identifier(target)
+                    if not udata:
+                        bot.send_message(message.chat.id, "❌ کاربر پیدا نشد.", reply_markup=get_main_menu())
+                        return
+                    udata["inventory"][w_key] = udata["inventory"].get(w_key, 0) + qty
+                    trigger_save()
+                bot.send_message(message.chat.id, f"✅ {qty} عدد {WEAPONS[w_key]['name']} به `{udata['custom_id']}` داده شد.", parse_mode="Markdown", reply_markup=get_main_menu())
+                return
+
+            if sub_act == "givec":
+                parts = text.split()
+                if len(parts) != 2 or not parts[1].isdigit():
+                    bot.send_message(message.chat.id, "❌ فرمت نامعتبر است. مثال: `USR-1002 5000`", parse_mode="Markdown", reply_markup=get_main_menu())
+                    return
+                target, amount = parts[0], int(parts[1])
+                with db_lock:
+                    _, udata = find_user_by_identifier(target)
+                    if not udata:
+                        bot.send_message(message.chat.id, "❌ کاربر پیدا نشد.", reply_markup=get_main_menu())
+                        return
+                    udata["coins"] = int(udata.get("coins", 0)) + amount
+                    trigger_save()
+                bot.send_message(message.chat.id, f"✅ {format_num(amount)} کوین به `{udata['custom_id']}` داده شد.", parse_mode="Markdown", reply_markup=get_main_menu())
+                return
+
+            if sub_act == "addcountry":
+                names = [n.strip() for n in text.split(",") if n.strip()]
+                if not names:
+                    bot.send_message(message.chat.id, "❌ نام کشوری وارد نشد.", reply_markup=get_main_menu())
+                    return
+                added = 0
+                with db_lock:
+                    for name in names:
+                        if name not in ALL_COUNTRIES:
+                            ALL_COUNTRIES.append(name)
+                        if name not in db["countries"]:
+                            db["countries"][name] = {"owner": None, "pop": INITIAL_POPULATION, "destroyed": False}
+                            added += 1
+                    trigger_save()
+                bot.send_message(message.chat.id, f"✅ تعداد **{added}** کشور جدید با موفقیت اضافه شد.", parse_mode="Markdown", reply_markup=get_main_menu())
+                return
+
+            if sub_act == "ban":
+                parts = text.split(maxsplit=2)
+                if len(parts) < 2:
+                    bot.send_message(message.chat.id, "❌ فرمت نامعتبر است. مثال: `USR-1002 2h دلیل`", parse_mode="Markdown", reply_markup=get_main_menu())
+                    return
+                target, dur = parts[0], parts[1].lower()
+                reason = parts[2] if len(parts) > 2 else "نقض قوانین"
+                with db_lock:
+                    _, udata = find_user_by_identifier(target)
+                    if not udata:
+                        bot.send_message(message.chat.id, "❌ کاربر پیدا نشد.", reply_markup=get_main_menu())
+                        return
+                    ban_until = 0
+                    if dur != "perm":
+                        if dur.endswith("m") and dur[:-1].isdigit():
+                            ban_until = time.time() + int(dur[:-1]) * 60
+                        elif dur.endswith("h") and dur[:-1].isdigit():
+                            ban_until = time.time() + int(dur[:-1]) * 3600
+                        elif dur.endswith("d") and dur[:-1].isdigit():
+                            ban_until = time.time() + int(dur[:-1]) * 86400
+                        else:
+                            bot.send_message(message.chat.id, "❌ مدت زمان نامعتبر است.", reply_markup=get_main_menu())
+                            return
+                    udata["banned"] = True
+                    udata["ban_until"] = ban_until
+                    udata["ban_reason"] = reason
+                    trigger_save()
+                bot.send_message(message.chat.id, f"⛔ کاربر `{udata['custom_id']}` مسدود شد.\nدلیل: {reason}", parse_mode="Markdown", reply_markup=get_main_menu())
+                return
+
+            if sub_act == "unban":
+                with db_lock:
+                    _, udata = find_user_by_identifier(text)
+                    if not udata:
+                        bot.send_message(message.chat.id, "❌ کاربر پیدا نشد.", reply_markup=get_main_menu())
+                        return
+                    udata["banned"] = False
+                    udata["ban_until"] = 0
+                    udata["ban_reason"] = ""
+                    trigger_save()
+                bot.send_message(message.chat.id, f"✅ مسدودیت کاربر `{udata['custom_id']}` برداشته شد.", parse_mode="Markdown", reply_markup=get_main_menu())
+                return
 
         if action == "alliance_chat":
             aid = user_data.get("alliance_id")
