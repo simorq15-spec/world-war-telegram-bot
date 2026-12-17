@@ -832,6 +832,9 @@ def handle_callbacks(call):
                     u["loan_remaining"] = 0
                     u["welfare"] = 100
                     u["alliance_id"] = None
+                    u["defenses"] = {"light": 0, "heavy": 0, "anti_spy": 0}
+                    u["factories"] = {"weak": False, "medium": False, "strong": False}
+                    u["production_jobs"] = []
                     u["kills"] = 0
                     u["total_damage"] = 0
                 db["alliances"] = {}
@@ -942,6 +945,33 @@ def handle_callbacks(call):
             user_data["coins"] -= b_info["cost"]
             user_data["businesses"][b_key] = user_data["businesses"].get(b_key, 0) + 1
             trigger_save()
+        # به‌روزرسانی لحظه‌ای لیست ساختمان‌ها
+        biz_map = user_data.get("businesses", {})
+        owned_lines = []
+        total_inc = 0
+        for bk, bi in BUSINESSES.items():
+            qty = int(biz_map.get(bk, 0) or 0)
+            if qty > 0:
+                inc = bi["income_15m"] * qty
+                total_inc += inc
+                owned_lines.append(f"• {bi['name']}: **{qty}** عدد (درآمد: {format_num(inc)} کوین / ۱۵ دقیقه)")
+        owned_txt = "\n".join(owned_lines) if owned_lines else "هنوز هیچ زیرساختی نساخته‌اید."
+        mk = types.InlineKeyboardMarkup(row_width=1)
+        for bk, bi in BUSINESSES.items():
+            qty = int(biz_map.get(bk, 0) or 0)
+            mk.add(types.InlineKeyboardButton(
+                f"{bi['name']} ({qty}) | هزینه: {format_num(bi['cost'])} | +{format_num(bi['income_15m'])}/۱۵دقیقه",
+                callback_data=f"buy_b:{bk}"
+            ))
+        try:
+            bot.edit_message_text(
+                f"🏛 **دولت و اقتصاد** (واریز خودکار هر ۱۵ دقیقه)\n\n"
+                f"🏗 **ساختمان‌های ساخته‌شده شما:**\n{owned_txt}\n\n"
+                f"💵 **مجموع درآمد هر ۱۵ دقیقه:** **{format_num(total_inc)}** کوین",
+                call.message.chat.id, call.message.message_id, parse_mode="Markdown", reply_markup=mk
+            )
+        except Exception:
+            pass
         bot.answer_callback_query(call.id, f"✅ {b_info['name']} ساخته شد!", show_alert=True)
         return
 
@@ -974,6 +1004,16 @@ def handle_callbacks(call):
             user_data["coins"] -= wf_info["cost"]
             user_data["welfare"] = min(100, int(user_data.get("welfare", 100)) + wf_info["boost"])
             trigger_save()
+        mk = types.InlineKeyboardMarkup(row_width=1)
+        for wfk, wfi in WELFARE_ITEMS.items():
+            mk.add(types.InlineKeyboardButton(f"{wfi['name']} | هزینه: {format_num(wfi['cost'])} | +{wfi['boost']}% رفاه", callback_data=f"buy_wf:{wfk}"))
+        try:
+            bot.edit_message_text(
+                f"🏗 **امکانات رفاهی مردم**\nرضایت و رفاه فعلی مردم: **{user_data.get('welfare', 100)}%**\n⚠️ اگر به `0%` برسد مردم شورش می‌کنند و شما را بیرون می‌اندازند!",
+                call.message.chat.id, call.message.message_id, parse_mode="Markdown", reply_markup=mk
+            )
+        except Exception:
+            pass
         bot.answer_callback_query(call.id, f"✅ {wf_info['name']} ساخته شد! رفاه: {user_data['welfare']}%", show_alert=True)
         return
 
@@ -1506,15 +1546,15 @@ def handle_text_messages(message):
             else:
                 mk.add(types.InlineKeyboardButton(f"🛒 خرید {fi['name']} ({format_num(fi['cost'])} کوین)", callback_data=f"buy_fac:{fk}"))
         mk.add(types.InlineKeyboardButton("📦 دریافت موشک‌های آماده", callback_data="collect_prod"))
-        bot.send_message(message.chat.id, "🏭 **کارخانه‌های تولید موشک اختصاصی** (زمان‌دار):", parse_mode="Markdown", reply_markup=mk)
-    elif text == "🤝 اتحادها":
-        mk = types.InlineKeyboardMarkup(row_width=2)
-        mk.add(types.InlineKeyboardButton("➕ ساخت اتحاد", callback_data="ally_create"), types.InlineKeyboardButton("💬 چت اتحاد", callback_data="ally_chat"))
-        bot.send_message(message.chat.id, "🤝 **مدیریت اتحادها**", parse_mode="Markdown", reply_markup=mk)
-    elif text == "👤 پروفایل کاربر":
-        inv = [f"• {WEAPONS[k]['name']}: **{v}**" for k, v in user_data.get("inventory", {}).items() if v > 0]
-        bot.send_message(
-            message.chat.id,
+        now = time.time()
+        jobs = user_data.get("production_jobs", [])
+        job_lines = []
+        for j in jobs:
+            rem_min = max(0, int((j["finish_ts"] - now) // 60))
+            status = "✅ آماده تحویل" if now >= j["finish_ts"] else f"⏳ {rem_min} دقیقه باقی‌مانده"
+            job_lines.append(f"• {j['qty']}× {WEAPONS[j['weapon_key']]['name']} ({status})")
+        jobs_txt = ("\n\n📋 **سفارش‌های تولید:**\n" + "\n".join(job_lines)) if job_lines else ""
+        bot.send_message(message.chat.id, f"🏭 **کارخانه‌های تولید موشک اختصاصی** (زمان‌دار):{jobs_txt}", parse_mode="Markdown", reply_markup=mk)
             f"👤 **پروفایل فرمانده**\n"
             f"🔑 شناسه: `{user_data['custom_id']}`\n"
             f"🏴 کشور: **{user_data.get('country') or 'ندارد'}**\n"
