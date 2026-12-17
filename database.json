@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇺🇿 ازبکستان",
-      "coins": 338245,
+      "coins": 348745,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -70,7 +70,7 @@
         "b4": 7
       },
       "loan_remaining": 0,
-      "welfare": 100,
+      "welfare": 97,
       "defenses": {
         "light": 0,
         "heavy": 0,
@@ -148,7 +148,21 @@
       },
       "last_income_ts": 1797105621.3104317,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7623630780": {
       "custom_id": "USR-1003",
@@ -479,7 +493,9 @@
       },
       "last_income_ts": 1797511586.2373416,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "welfare": 97
     },
     "7858582389": {
       "custom_id": "USR-1008",
@@ -745,7 +761,9 @@
       },
       "last_income_ts": 1797511586.2373486,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "welfare": 97
     },
     "496263040": {
       "custom_id": "USR-1012",
@@ -811,7 +829,9 @@
       },
       "last_income_ts": 1797105621.3105464,
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "welfare": 97
     },
     "8633215671": {
       "custom_id": "USR-1013",
@@ -1075,7 +1095,9 @@
       },
       "last_income_ts": 1797105621.3105993,
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "welfare": 97
     },
     "901775085": {
       "custom_id": "USR-1017",
@@ -1141,7 +1163,9 @@
       },
       "last_income_ts": 1797511586.2373562,
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "welfare": 97
     },
     "5896858877": {
       "custom_id": "USR-1018",
@@ -1342,7 +1366,7 @@
       "infra_loan": null,
       "businesses": {},
       "loan_remaining": 0,
-      "welfare": 100,
+      "welfare": 97,
       "defenses": {
         "light": 0,
         "heavy": 0,
@@ -2211,7 +2235,9 @@
       },
       "last_income_ts": 1797105621.3108137,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "welfare": 97
     },
     "8819348952": {
       "custom_id": "USR-1034",
@@ -2409,7 +2435,9 @@
       },
       "last_income_ts": 1797511586.2373679,
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "welfare": 97
     },
     "370362931": {
       "custom_id": "USR-1037",
@@ -2541,7 +2569,9 @@
         }
       },
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "welfare": 97
     },
     "8417093452": {
       "custom_id": "USR-1039",
@@ -3069,7 +3099,9 @@
         }
       },
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "welfare": 97
     },
     "8886247178": {
       "custom_id": "USR-1047",
@@ -3399,7 +3431,9 @@
         }
       },
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "welfare": 97
     },
     "7581386513": {
       "custom_id": "USR-1052",
@@ -3531,7 +3565,9 @@
         }
       },
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "welfare": 97
     },
     "9117893574": {
       "custom_id": "USR-1054",
@@ -3663,7 +3699,9 @@
         }
       },
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "welfare": 97
     },
     "8923530141": {
       "custom_id": "USR-1056",
@@ -3793,7 +3831,9 @@
         }
       },
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "welfare": 97
     },
     "9245511561": {
       "custom_id": "USR-1058",
@@ -3864,7 +3904,9 @@
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
         "remaining": 5040
-      }
+      },
+      "businesses": {},
+      "welfare": 97
     },
     "8846765840": {
       "custom_id": "USR-1059",
@@ -3930,7 +3972,9 @@
         }
       },
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "welfare": 97
     },
     "7540635506": {
       "custom_id": "USR-1060",
@@ -3995,7 +4039,9 @@
           "ir6": 0
         }
       },
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "welfare": 97
     },
     "8782343063": {
       "custom_id": "USR-1061",
@@ -4258,7 +4304,9 @@
         "building_name": "⚡ نیروگاه و مرکز فناوری پیشرفته",
         "principal": 4200,
         "remaining": 862
-      }
+      },
+      "businesses": {},
+      "welfare": 97
     },
     "8424614886": {
       "custom_id": "USR-1065",
@@ -5519,6 +5567,11 @@
       "pop": 18073600,
       "destroyed": false,
       "last_attacked_ts": 1797504380.5481105
+    },
+    "اپراتوری سلجوقیان": {
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false
     }
   },
   "war_logs": [
