@@ -151,7 +151,7 @@
       "sanctions": {},
       "businesses": {},
       "loan_remaining": 0,
-      "welfare": 58,
+      "welfare": 55,
       "defenses": {
         "light": 0,
         "heavy": 27,
@@ -433,7 +433,7 @@
       "name": "U",
       "username": "@Amir3243",
       "country": "🏛️ امپراتوری هخامنشی",
-      "coins": 354468,
+      "coins": 388048,
       "inventory": {
         "w1": 3,
         "w2": 0,
@@ -500,7 +500,7 @@
         "b3": 2,
         "b2": 1
       },
-      "welfare": 40,
+      "welfare": 37,
       "loan_remaining": 0,
       "defenses": {
         "light": 0,
@@ -1397,7 +1397,7 @@
       "infra_loan": null,
       "businesses": {},
       "loan_remaining": 0,
-      "welfare": 40,
+      "welfare": 37,
       "defenses": {
         "light": 0,
         "heavy": 0,
@@ -2408,7 +2408,7 @@
       "username": "@nmk1592",
       "country": "🕌 امپراتوری صفویه",
       "alliance_id": "ALL-1",
-      "coins": 145447,
+      "coins": 185457,
       "inventory": {
         "w1": 3,
         "w2": 0,
@@ -2472,7 +2472,7 @@
         "b4": 26,
         "b3": 1
       },
-      "welfare": 88,
+      "welfare": 85,
       "loan_remaining": 0,
       "defenses": {
         "light": 9,
