@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": "🇺🇿 ازبکستان",
-      "coins": 443245,
+      "coins": 338245,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -65,7 +65,23 @@
       },
       "last_income_ts": 1797511586.2373273,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {
+        "b4": 7
+      },
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8306268329": {
       "custom_id": "USR-1002",
@@ -5729,6 +5745,9 @@
       ]
     }
   },
+  "next_uid": 1066,
+  "next_aid": 1,
+  "last_economy_tick": 1797514567.893243,
   "un_resolutions": [
     {
       "proposer": "🏛️ امپراتوری هخامنشی",
@@ -5781,6 +5800,5 @@
       "created_at": "2026-12-15 10:58 GMT+3:30 (ایران)"
     }
   ],
-  "next_uid": 1066,
   "next_ally_id": 3
 }
