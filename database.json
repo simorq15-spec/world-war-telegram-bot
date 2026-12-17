@@ -2469,11 +2469,11 @@
       "infra_loan": null,
       "businesses": {
         "b1": 3,
-        "b4": 26,
+        "b4": 27,
         "b3": 1
       },
       "welfare": 85,
-      "loan_remaining": 0,
+      "loan_remaining": 18000,
       "defenses": {
         "light": 9,
         "heavy": 18,
