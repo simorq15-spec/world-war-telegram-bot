@@ -293,7 +293,41 @@ def background_sync_worker():
             push_db_to_github()
 
 def quarter_hour_business_worker():
-    """واریز خودکار درآمد ربع‌ساعتی، کسر قسط وام و بررسی رفاه/شورش مردم"""
+    """واریز خودکار درآمد ربع‌ساعتی و کسر قسط وام (سیستم شورش حذف شد)"""
+    while True:
+        time.sleep(QUARTER_HOUR_SEC)
+        try:
+            with db_lock:
+                changed = False
+                for uid_key, udata in list(db.get("users", {}).items()):
+                    if not isinstance(udata, dict) or not udata.get("country"):
+                        continue
+
+                    # ۱. محاسبه و واریز مستقیم درآمد کسب‌وکارها
+                    biz_map = udata.setdefault("businesses", {})
+                    total_income = 0
+                    for b_key, qty in biz_map.items():
+                        if b_key in BUSINESSES:
+                            total_income += BUSINESSES[b_key]["income_15m"] * int(qty or 0)
+
+                    # ۲. کسر خودکار قسط وام کسب‌وکار
+                    loan_rem = int(udata.get("loan_remaining", 0) or 0)
+                    if loan_rem > 0 and total_income > 0:
+                        payment = min(total_income, loan_rem)
+                        udata["loan_remaining"] = loan_rem - payment
+                        net_income = total_income - payment
+                        if net_income > 0:
+                            udata["coins"] = int(udata.get("coins", 0) or 0) + net_income
+                        changed = True
+                    elif total_income > 0:
+                        udata["coins"] = int(udata.get("coins", 0) or 0) + total_income
+                        changed = True
+
+                if changed:
+                    trigger_save()
+        except Exception as e:
+            print(f"❌ خطا در ترد اقتصاد: {e}")
+
     while True:
         time.sleep(QUARTER_HOUR_SEC)
         try:
@@ -1006,9 +1040,7 @@ def handle_callbacks(call):
             ))
         try:
             bot.edit_message_text(
-                f"🏛 **دولت و اقتصاد** (واریز خودکار هر ۱۵ دقیقه)\n\n"
-                f"🏗 **ساختمان‌های ساخته‌شده شما:**\n{owned_txt}\n\n"
-                f"💵 **مجموع درآمد هر ۱۵ دقیقه:** **{format_num(total_inc)}** کوین",
+                f"🏗 **امکانات رفاهی مردم**\nرضایت و رفاه فعلی مردم: **{user_data.get('welfare', 100)}%**",
                 call.message.chat.id, call.message.message_id, parse_mode="Markdown", reply_markup=mk
             )
         except Exception:
@@ -1725,7 +1757,7 @@ def handle_text_messages(message):
             mk.add(types.InlineKeyboardButton(f"{wfi['name']} | هزینه: {format_num(wfi['cost'])} | +{wfi['boost']}% رفاه", callback_data=f"buy_wf:{wfk}"))
         bot.send_message(
             message.chat.id,
-            f"🏗 **امکانات رفاهی مردم**\nرضایت و رفاه فعلی مردم: **{user_data.get('welfare', 100)}%**\n⚠️ اگر به `0%` برسد مردم شورش می‌کنند و شما را بیرون می‌اندازند!",
+            f"🏗 **امکانات رفاهی مردم**\nرضایت و رفاه فعلی مردم: **{user_data.get('welfare', 100)}%**",
             parse_mode="Markdown", reply_markup=mk
         )
     elif text == "🕵️ جاسوسی و ضدجاسوسی":
