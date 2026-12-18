@@ -159,6 +159,9 @@ db = {
     "countries": {},
     "war_logs": [],
     "promo_codes": {},
+    "shop_packages": {},
+    "payment_card": "تنظیم نشده",
+    "next_pkg_id": 1,
     "alliances": {},
     "next_uid": 1001,
     "next_aid": 1,
@@ -461,6 +464,7 @@ def ensure_user(tg_user):
         u.setdefault("defenses", {"light": 0, "heavy": 0, "anti_spy": 0})
         u.setdefault("factories", {"weak": False, "medium": False, "strong": False})
         u.setdefault("production_jobs", [])
+        u.setdefault("is_plus", False)
         u.setdefault("inventory", {w_key: 0 for w_key in WEAPONS})
         for w_key in WEAPONS:
             u["inventory"].setdefault(w_key, 0)
@@ -500,6 +504,7 @@ def get_main_menu():
         types.KeyboardButton("⚔️ حمله"),
         types.KeyboardButton("👤 پروفایل کاربر"),
         types.KeyboardButton("🛒 خرید تجهیزات"),
+        types.KeyboardButton("💎 فروشگاه ویژه (پولی)"),
         types.KeyboardButton("🏛 دولت و اقتصاد"),
         types.KeyboardButton("🏦 وام کسب‌وکار"),
         types.KeyboardButton("🏗 امکانات رفاهی"),
@@ -562,6 +567,7 @@ def handle_admin_panel(message):
     markup.add(
         types.InlineKeyboardButton("🎟 ساخت کد جایزه", callback_data="adm:newcode"),
         types.InlineKeyboardButton("📣 اطلاعیه کد", callback_data="adm:sendcode"),
+        types.InlineKeyboardButton("💳 ساخت پکیج فروشگاهی", callback_data="adm:addpkg"),
         types.InlineKeyboardButton("📨 پیام فرماندهی", callback_data="adm:message"),
         types.InlineKeyboardButton("🎁 دادن موشک/سلاح", callback_data="adm:givem"),
         types.InlineKeyboardButton("💰 دادن سکه", callback_data="adm:givec"),
@@ -869,14 +875,14 @@ def handle_callbacks(call):
                     u["welfare"] = 100
                     u["alliance_id"] = None
                     u["defenses"] = {"light": 0, "heavy": 0, "anti_spy": 0}
-                    u["factories"] = {"weak": False, "medium": False, "strong": False}
-                    u["production_jobs"] = []
-                    u["kills"] = 0
-                    u["total_damage"] = 0
-                db["alliances"] = {}
-                db["war_logs"] = []
-                trigger_save()
-            bot.edit_message_text("✅ فصل با موفقیت ریست شد! فقط موجودی کوین کاربران حفظ گردید.", call.message.chat.id, call.message.message_id)
+        elif act == "addpkg":
+            user_states[call.from_user.id] = {"action": "adm_pkg_name", "pkg": {}}
+            bot.send_message(
+                call.message.chat.id,
+                "💳 **مرحله ۱ از ۶: ساخت پکیج فروشگاهی**\nنام پکیج را وارد کنید (مثلاً: `پکیج طلایی`):",
+                parse_mode="Markdown", reply_markup=get_back_menu()
+            )
+            bot.answer_callback_query(call.id)
         else:
             prompts = {
                 "newcode": (
@@ -1115,134 +1121,197 @@ def handle_callbacks(call):
                 return
             if user_data["coins"] < f_info["cost"]:
                 bot.answer_callback_query(call.id, "❌ کوین کافی ندارید!", show_alert=True)
-                return
-            user_data["coins"] -= f_info["cost"]
-            user_data["factories"][f_key] = True
-            trigger_save()
-        bot.answer_callback_query(call.id, f"✅ {f_info['name']} راه‌اندازی شد!", show_alert=True)
-        return
-
-    # شروع سفارش تولید موشک از کارخانه
-    if data.startswith("prod_fac:"):
-        f_key = data.split(":")[1]
-        if not user_data["factories"].get(f_key):
-            bot.answer_callback_query(call.id, "❌ ابتدا این کارخانه را بخرید!", show_alert=True)
+    # نمایش جزئیات پکیج و شماره کارت قابل کپی
+    if data.startswith("buy_pkg:"):
+        pkg_id = data.split(":")[1]
+        pkg = db.get("shop_packages", {}).get(pkg_id)
+        if not pkg:
+            bot.answer_callback_query(call.id, "❌ این پکیج دیگر موجود نیست.", show_alert=True)
             return
-        user_states[call.from_user.id] = {"action": "fac_produce", "factory_key": f_key}
-        f_info = MISSILE_FACTORIES[f_key]
-        w_list = ", ".join(f"`{wk}`" for wk in f_info["weapons"])
+        w_text = f"{pkg['weapon_qty']}× {WEAPONS[pkg['weapon_key']]['name']}" if pkg.get("weapon_key") and pkg.get("weapon_qty", 0) > 0 else "ندارد"
+        card = pkg.get("card") or db.get("payment_card", "تنظیم نشده")
+        mk = types.InlineKeyboardMarkup()
+        mk.add(types.InlineKeyboardButton("📤 ارسال رسید پرداخت", callback_data=f"send_receipt:{pkg_id}"))
+        mk.add(types.InlineKeyboardButton("🔙 بازگشت", callback_data="back_main"))
         bot.send_message(
             call.message.chat.id,
-            f"🏭 **{f_info['name']}**\nکد سلاح‌های مجاز: {w_list}\n"
-            f"زمان تولید هر فروند: **{f_info['minutes_per_unit']} دقیقه**\n\n"
-            f"به این شکل ارسال کنید (کد_سلاح تعداد):\nمثال: `{f_info['weapons'][0]} 5`",
+            f"💎 **پکیج: {pkg['name']}**\n\n"
+            f"💰 سکه (کوین): **{format_num(pkg['coins'])}**\n"
+            f"🚀 موشک/سلاح: **{w_text}**\n"
+            f"💵 مبلغ قابل پرداخت: **{format_num(pkg['price_toman'])} تومان**\n"
+            f"📝 توضیحات: {pkg.get('desc', '-')}\n\n"
+            f"💳 **شماره کارت (برای کپی کلیک کنید):**\n`{card}`\n\n"
+            f"پس از واریز، روی دکمه زیر بزنید و **عکس یا متن رسید** را ارسال کنید.",
+            parse_mode="Markdown", reply_markup=mk
+        )
+        bot.answer_callback_query(call.id)
+        return
+
+    if data.startswith("send_receipt:"):
+        pkg_id = data.split(":")[1]
+        user_states[call.from_user.id] = {"action": "upload_receipt", "pkg_id": pkg_id}
+        bot.send_message(
+            call.message.chat.id,
+            "📤 لطفاً **عکس رسید پرداخت** یا **کد پیگیری/توضیح واریز** را ارسال کنید:",
             parse_mode="Markdown", reply_markup=get_back_menu()
         )
         bot.answer_callback_query(call.id)
         return
 
-    # دریافت موشک‌های آماده از کارخانه
-    if data == "collect_prod":
-        now = time.time()
-        collected = []
-        with db_lock:
-            remaining = []
-            for job in user_data.get("production_jobs", []):
-                if now >= job["finish_ts"]:
-                    wk = job["weapon_key"]
-                    qty = job["qty"]
-                    user_data["inventory"][wk] = user_data["inventory"].get(wk, 0) + qty
-                    collected.append(f"{qty}× {WEAPONS[wk]['name']}")
-                else:
-                    remaining.append(job)
-            user_data["production_jobs"] = remaining
-            if collected:
+    # تایید یا رد رسید توسط ادمین
+    if (data.startswith("pay_ok:") or data.startswith("pay_no:")) and is_admin(call.from_user.id):
+        parts = data.split(":")
+        action_pay, target_uid, pkg_id = parts[0], parts[1], parts[2]
+        pkg = db.get("shop_packages", {}).get(pkg_id)
+        target_user = db.get("users", {}).get(target_uid)
+        if not pkg or not target_user:
+            bot.answer_callback_query(call.id, "❌ پکیج یا کاربر پیدا نشد.", show_alert=True)
+            return
+        if action_pay == "pay_ok":
+            with db_lock:
+                target_user["coins"] = int(target_user.get("coins", 0)) + int(pkg.get("coins", 0))
+                if pkg.get("weapon_key") and pkg.get("weapon_qty", 0) > 0:
+                    wk = pkg["weapon_key"]
+                    target_user["inventory"][wk] = target_user["inventory"].get(wk, 0) + int(pkg["weapon_qty"])
+                target_user["is_plus"] = True
                 trigger_save()
-        if collected:
-            bot.send_message(call.message.chat.id, "✅ **تولیدات آماده تحویل گرفته شد:**\n" + "\n".join(collected), parse_mode="Markdown")
+            try:
+                bot.send_message(
+                    int(target_uid),
+                    f"✅ **خرید شما تایید شد!**\n"
+                    f"پکیج **{pkg['name']}** به حساب شما اضافه شد و نشان **➕ پلاس** کنار نام شما فعال گردید!",
+                    parse_mode="Markdown"
+                )
+            except Exception:
+                pass
+            bot.answer_callback_query(call.id, "✅ تایید و واریز شد!", show_alert=True)
+            bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=None)
         else:
-            bot.answer_callback_query(call.id, "⏳ هنوز هیچ سفارشی آماده نشده است.", show_alert=True)
-        return
-
-    # اجرای جاسوسی
-    if data == "start_spy":
-        user_states[call.from_user.id] = {"action": "spy_target"}
-        bot.send_message(
-            call.message.chat.id,
-            f"🕵️ **ارسال جاسوس**\nهزینه پایه: **{format_num(SPY_BASE_COST)}** کوین\n"
-            f"شناسه کشور/فرمانده هدف را وارد کنید (مثلاً `USR-1002`):",
-            parse_mode="Markdown", reply_markup=get_back_menu()
-        )
-        bot.answer_callback_query(call.id)
-        return
-
-    if data == "confirm_surrender":
-        with db_lock:
-            c_name = user_data["country"]
-            if not c_name:
-                return
-            db["countries"][c_name] = {"owner": None, "pop": INITIAL_POPULATION, "destroyed": False}
-            user_data["country"] = None
-            user_data["inventory"] = {k: 0 for k in WEAPONS}
-            trigger_save()
-        bot.delete_message(call.message.chat.id, call.message.message_id)
-        bot.send_message(call.message.chat.id, f"🏳️ از **{c_name}** خارج شدید.", parse_mode="Markdown", reply_markup=get_main_menu())
+            try:
+                bot.send_message(int(target_uid), f"❌ رسید پرداخت شما برای پکیج **{pkg['name']}** توسط ادمین رد شد.", parse_mode="Markdown")
+            except Exception:
+                pass
+            bot.answer_callback_query(call.id, "❌ رسید رد شد.", show_alert=True)
+            bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=None)
         return
 
     if data == "tr_coins":
-        user_states[call.from_user.id] = {"action": "tr_coins_target"}
-        bot.delete_message(call.message.chat.id, call.message.message_id)
-        bot.send_message(call.message.chat.id, "شناسه اختصاصی مقصد را وارد کنید (`USR-...`):", parse_mode="Markdown", reply_markup=get_back_menu())
+@bot.message_handler(content_types=['photo', 'document'])
+def handle_receipt_media(message):
+    tg_id = message.from_user.id
+    state = user_states.get(tg_id)
+    if not state or state.get("action") != "upload_receipt":
         return
-
-    if data == "ally_chat":
-        aid = user_data.get("alliance_id")
-        if not aid or aid not in db["alliances"]:
-            bot.answer_callback_query(call.id, "❌ عضو هیچ اتحادی نیستید!", show_alert=True)
-            return
-        user_states[call.from_user.id] = {"action": "alliance_chat"}
-        recent = db["alliances"][aid].get("chat", [])[-10:]
-        history = "\n".join(recent) if recent else "هنوز پیامی ثبت نشده است."
-        bot.send_message(
-            call.message.chat.id,
-            f"💬 **چت اتحاد {db['alliances'][aid]['name']}**\n\n{history}\n\nپیام خود را بفرستید (برای خروج روی بازگشت بزنید):",
-            parse_mode="Markdown", reply_markup=get_back_menu()
-        )
-        bot.answer_callback_query(call.id)
+    pkg_id = state["pkg_id"]
+    pkg = db.get("shop_packages", {}).get(pkg_id)
+    user_data, _ = ensure_user(message.from_user)
+    user_states.pop(tg_id, None)
+    if not pkg:
+        bot.send_message(message.chat.id, "❌ پکیج پیدا نشد.", reply_markup=get_main_menu())
         return
+    mk = types.InlineKeyboardMarkup()
+    mk.add(
+        types.InlineKeyboardButton("✅ تایید و واریز + نشان پلاس", callback_data=f"pay_ok:{tg_id}:{pkg_id}"),
+        types.InlineKeyboardButton("❌ رد رسید", callback_data=f"pay_no:{tg_id}:{pkg_id}")
+    )
+    caption = (
+        f"🧾 **رسید پرداخت جدید**\n"
+        f"👤 خریدار: **{user_data['name']}** (`{user_data['custom_id']}`)\n"
+        f"💎 پکیج: **{pkg['name']}**\n"
+        f"💵 مبلغ: **{format_num(pkg['price_toman'])} تومان**\n"
+        f"📝 توضیح کاربر: {message.caption or '-'}"
+    )
+    for aid in ADMIN_IDS:
+        try:
+            if message.photo:
+                bot.send_photo(aid, message.photo[-1].file_id, caption=caption, parse_mode="Markdown", reply_markup=mk)
+            else:
+                bot.send_document(aid, message.document.file_id, caption=caption, parse_mode="Markdown", reply_markup=mk)
+        except Exception:
+            pass
+    bot.send_message(message.chat.id, "✅ رسید شما برای ادمین‌ها ارسال شد. پس از تایید، پکیج و نشان ➕ فعال می‌شود.", reply_markup=get_main_menu())
 
-    if data == "ally_create":
-        user_states[call.from_user.id] = {"action": "ally_create_name"}
-        bot.send_message(call.message.chat.id, "نام اتحاد جدید را وارد کنید:", reply_markup=get_back_menu())
-        bot.answer_callback_query(call.id)
-        return
-
-# ==============================================================================
-# ۹. مدیریت پیام‌های متنی و دکمه‌های منو
-# ==============================================================================
 @bot.message_handler(func=lambda message: True)
 def handle_text_messages(message):
-    tg_id = message.from_user.id
-    uid = str(tg_id)
-    text = (message.text or "").strip()
-    user_data, _ = ensure_user(message.from_user)
+        # مراحل ساخت پکیج فروشگاهی توسط ادمین
+        if action == "adm_pkg_name" and is_admin(tg_id):
+            state["pkg"]["name"] = text
+            state["action"] = "adm_pkg_coins"
+            bot.send_message(message.chat.id, "💰 **مرحله ۲ از ۶:** تعداد **سکه (کوین)** پکیج را وارد کنید (مثلاً `50000`):", parse_mode="Markdown")
+            return
+        if action == "adm_pkg_coins" and is_admin(tg_id):
+            if not text.isdigit():
+                bot.send_message(message.chat.id, "❌ فقط عدد وارد کنید:")
+                return
+            state["pkg"]["coins"] = int(text)
+            state["action"] = "adm_pkg_weapon"
+            bot.send_message(message.chat.id, "🚀 **مرحله ۳ از ۶:** کد و تعداد **موشک/سلاح** را وارد کنید (مثال: `ir5 2` یا اگر موشک ندارد `0`):", parse_mode="Markdown")
+            return
+        if action == "adm_pkg_weapon" and is_admin(tg_id):
+            if text.strip() == "0":
+                state["pkg"]["weapon_key"] = None
+                state["pkg"]["weapon_qty"] = 0
+            else:
+                parts = text.split()
+                if len(parts) != 2 or parts[0].lower() not in WEAPONS or not parts[1].isdigit():
+                    bot.send_message(message.chat.id, "❌ فرمت صحیح: `ir5 2` یا `0`", parse_mode="Markdown")
+                    return
+                state["pkg"]["weapon_key"] = parts[0].lower()
+                state["pkg"]["weapon_qty"] = int(parts[1])
+            state["action"] = "adm_pkg_price"
+            bot.send_message(message.chat.id, "💵 **مرحله ۴ از ۶:** **مبلغ پکیج** به تومان را وارد کنید (مثلاً `150000`):", parse_mode="Markdown")
+            return
+        if action == "adm_pkg_price" and is_admin(tg_id):
+            if not text.isdigit():
+                bot.send_message(message.chat.id, "❌ فقط عدد وارد کنید:")
+                return
+            state["pkg"]["price_toman"] = int(text)
+            state["action"] = "adm_pkg_desc"
+            bot.send_message(message.chat.id, "📝 **مرحله ۵ از ۶:** **توضیحات پکیج** را بنویسید:", parse_mode="Markdown")
+            return
+        if action == "adm_pkg_desc" and is_admin(tg_id):
+            state["pkg"]["desc"] = text
+            state["action"] = "adm_pkg_card"
+            bot.send_message(message.chat.id, "💳 **مرحله ۶ از ۶:** **شماره کارت** را وارد کنید (برای کاربر قابل کپی خواهد بود):", parse_mode="Markdown")
+            return
+        if action == "adm_pkg_card" and is_admin(tg_id):
+            state["pkg"]["card"] = text.strip()
+            with db_lock:
+                pid = str(db.get("next_pkg_id", 1))
+                db["next_pkg_id"] = int(pid) + 1
+                db.setdefault("shop_packages", {})[pid] = state["pkg"]
+                db["payment_card"] = text.strip()
+                trigger_save()
+            user_states.pop(tg_id, None)
+            bot.send_message(message.chat.id, f"✅ پکیج **{state['pkg']['name']}** با موفقیت در فروشگاه ویژه ثبت شد!", parse_mode="Markdown", reply_markup=get_main_menu())
+            return
 
-    if is_user_banned(user_data):
-        return
-
-    # ممنوعیت ارسال لینک برای کاربران عادی
-    if not is_admin(tg_id) and contains_link(message):
-        bot.reply_to(message, "⛔ ارسال لینک در این ربات ممنوع است!")
-        return
-
-    if text == "🔙 بازگشت به منوی اصلی":
-        user_states.pop(tg_id, None)
-        bot.send_message(message.chat.id, "🏠 به منوی اصلی بازگشتید:", reply_markup=get_main_menu())
-        return
-
-    if tg_id in user_states:
-        state = user_states[tg_id]
-        action = state.get("action")
+        if action == "upload_receipt":
+            pkg_id = state["pkg_id"]
+            pkg = db.get("shop_packages", {}).get(pkg_id)
+            user_states.pop(tg_id, None)
+            if not pkg:
+                bot.send_message(message.chat.id, "❌ پکیج پیدا نشد.", reply_markup=get_main_menu())
+                return
+            mk = types.InlineKeyboardMarkup()
+            mk.add(
+                types.InlineKeyboardButton("✅ تایید و واریز + نشان پلاس", callback_data=f"pay_ok:{tg_id}:{pkg_id}"),
+                types.InlineKeyboardButton("❌ رد رسید", callback_data=f"pay_no:{tg_id}:{pkg_id}")
+            )
+            msg_adm = (
+                f"🧾 **رسید پرداخت جدید (متنی)**\n"
+                f"👤 خریدار: **{user_data['name']}** (`{user_data['custom_id']}`)\n"
+                f"💎 پکیج: **{pkg['name']}**\n"
+                f"💵 مبلغ: **{format_num(pkg['price_toman'])} تومان**\n"
+                f"📝 متن/کد پیگیری:\n{text}"
+            )
+            for aid in ADMIN_IDS:
+                try:
+                    bot.send_message(aid, msg_adm, parse_mode="Markdown", reply_markup=mk)
+                except Exception:
+                    pass
+            bot.send_message(message.chat.id, "✅ رسید شما برای ادمین‌ها ارسال شد. پس از تایید، پکیج و نشان ➕ فعال می‌شود.", reply_markup=get_main_menu())
+            return
 
         # عملیات‌های تعاملی پنل ادمین (بدون نیاز به دستور اسلش)
         if action and action.startswith("adm_") and is_admin(tg_id):
@@ -1695,22 +1764,22 @@ def handle_text_messages(message):
     if text == "🌍 کشورگیری":
         if user_data["country"]:
             bot.send_message(message.chat.id, f"❌ شما هم‌اکنون حاکم **{user_data['country']}** هستید.", parse_mode="Markdown")
+    elif text == "💎 فروشگاه ویژه (پولی)":
+        pkgs = db.get("shop_packages", {})
+        if not pkgs:
+            bot.send_message(message.chat.id, "در حال حاضر هیچ پکیج ویژه‌ای در فروشگاه ثبت نشده است.")
             return
-        bot.send_message(message.chat.id, "🌍 یک کشور آزاد انتخاب کنید:", reply_markup=build_country_keyboard(0, mode="claim"))
-    elif text == "🗺 کشورهای ثبت‌شده":
-        lines = []
-        for c_name, c_info in db["countries"].items():
-            owner_uid = c_info.get("owner")
-            if owner_uid and owner_uid in db["users"]:
-                cid = db["users"][owner_uid].get("custom_id", owner_uid)
-                lines.append(f"• {c_name} — `{cid}`")
-        msg = "🗺 **کشورهای ثبت‌شده:**\n\n" + ("\n".join(lines) if lines else "هنوز کشوری ثبت نشده است.")
-        bot.send_message(message.chat.id, msg, parse_mode="Markdown")
-    elif text == "⚔️ حمله":
-        if not user_data["country"]:
-            bot.send_message(message.chat.id, "❌ ابتدا کشور بگیرید!")
-            return
-        bot.send_message(message.chat.id, "🎯 کشور هدف را انتخاب کنید:", reply_markup=build_country_keyboard(0, mode="attack", exclude_country=user_data["country"]))
+        mk = types.InlineKeyboardMarkup(row_width=1)
+        for pid, p in pkgs.items():
+            mk.add(types.InlineKeyboardButton(
+                f"💎 {p['name']} — {format_num(p['price_toman'])} تومان",
+                callback_data=f"buy_pkg:{pid}"
+            ))
+        bot.send_message(
+            message.chat.id,
+            "💎 **فروشگاه ویژه (خرید با پول)**\nپکیج مورد نظر را انتخاب کنید:",
+            parse_mode="Markdown", reply_markup=mk
+        )
     elif text == "🛒 خرید تجهیزات":
         mk = types.InlineKeyboardMarkup(row_width=1)
         for wk, wi in WEAPONS.items():
@@ -1799,10 +1868,10 @@ def handle_text_messages(message):
         bot.send_message(message.chat.id, f"🏭 **کارخانه‌های تولید موشک اختصاصی** (زمان‌دار):{jobs_txt}", parse_mode="Markdown", reply_markup=mk)
     elif text == "👤 پروفایل کاربر":
         inv = [f"• {WEAPONS[k]['name']}: **{v}**" for k, v in user_data.get("inventory", {}).items() if int(v or 0) > 0]
+        plus_badge = " ➕" if user_data.get("is_plus") else ""
         bot.send_message(
             message.chat.id,
-            f"👤 **پروفایل فرمانده**\n"
-            f"🔑 شناسه: `{user_data['custom_id']}`\n"
+            f"👤 **پروفایل فرمانده{plus_badge}**\n"
             f"🏴 کشور: **{user_data.get('country') or 'ندارد'}**\n"
             f"💰 کوین: **{format_num(user_data.get('coins', 0))}**\n"
             f"💳 بدهی وام: **{format_num(user_data.get('loan_remaining', 0))}**\n"
@@ -1821,7 +1890,8 @@ def handle_text_messages(message):
         )[:10]
         lines = []
         for i, u in enumerate(ranking, 1):
-            lines.append(f"{i}. **{safe_clean(u.get('name'))}** (`{u.get('custom_id', '-')}`) — فتح: {int(u.get('kills', 0) or 0)} | آسیب: {format_num(u.get('total_damage', 0))} | کوین: {format_num(u.get('coins', 0))}")
+            p_badge = " ➕" if u.get("is_plus") else ""
+            lines.append(f"{i}. **{safe_clean(u.get('name'))}{p_badge}** (`{u.get('custom_id', '-')}`) — فتح: {int(u.get('kills', 0) or 0)} | آسیب: {format_num(u.get('total_damage', 0))} | کوین: {format_num(u.get('coins', 0))}")
         bot.send_message(message.chat.id, "🏆 **۱۰ فرمانده برتر جهان:**\n\n" + ("\n".join(lines) if lines else "هنوز رکوردی ثبت نشده است."), parse_mode="Markdown")
     elif text == "🎁 پاداش روزانه":
         today = get_today_str()
