@@ -66,11 +66,9 @@
       "last_income_ts": 1797511586.2373273,
       "infra_loan": null,
       "sanctions": {},
-      "businesses": {
-        "b4": 7
-      },
+      "businesses": {},
       "loan_remaining": 0,
-      "welfare": 52,
+      "welfare": 100,
       "defenses": {
         "light": 0,
         "heavy": 0,
@@ -108,7 +106,7 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 900000,
+      "total_damage": 0,
       "last_daily": "",
       "last_statement_ts": 0,
       "daily_transfers": {
@@ -154,13 +152,13 @@
       "welfare": 100,
       "defenses": {
         "light": 0,
-        "heavy": 27,
-        "anti_spy": 2
+        "heavy": 0,
+        "anti_spy": 0
       },
       "factories": {
         "weak": false,
         "medium": false,
-        "strong": true
+        "strong": false
       },
       "production_jobs": []
     },
@@ -229,7 +227,21 @@
       },
       "last_income_ts": 1797105621.310446,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7110937828": {
       "custom_id": "USR-1004",
@@ -294,7 +306,21 @@
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 0
-      }
+      },
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "1322162374": {
       "custom_id": "USR-1005",
@@ -359,7 +385,21 @@
       "daily_coin_loot": {
         "date": "2026-12-12",
         "count": 0
-      }
+      },
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7128433524": {
       "custom_id": "USR-1006",
@@ -426,7 +466,21 @@
       },
       "last_income_ts": 1797105621.3104787,
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "6887063710": {
       "custom_id": "USR-1007",
@@ -453,7 +507,7 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 1750500,
+      "total_damage": 0,
       "last_daily": "2026-12-14",
       "last_statement_ts": 0,
       "daily_transfers": {
@@ -484,7 +538,7 @@
         "date": "2026-12-16",
         "count": 5
       },
-      "alliance_id": "ALL-2",
+      "alliance_id": null,
       "buildings": {
         "b1": 10,
         "b2": 8,
@@ -494,12 +548,7 @@
       "last_income_ts": 1797511586.2373416,
       "infra_loan": null,
       "sanctions": {},
-      "businesses": {
-        "b1": 4,
-        "b4": 21,
-        "b3": 2,
-        "b2": 1
-      },
+      "businesses": {},
       "welfare": 100,
       "loan_remaining": 0,
       "defenses": {
@@ -581,7 +630,21 @@
       "alliance_id": null,
       "last_income_ts": 1797105621.3105009,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "6331064361": {
       "custom_id": "USR-1009",
@@ -648,7 +711,21 @@
       },
       "last_income_ts": 1797105621.31051,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "9262328931": {
       "custom_id": "USR-1010",
@@ -714,7 +791,21 @@
       },
       "last_income_ts": 1797105621.3105202,
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8996981931": {
       "custom_id": "USR-1011",
@@ -782,7 +873,7 @@
       "infra_loan": null,
       "sanctions": {},
       "businesses": {},
-      "welfare": 52,
+      "welfare": 100,
       "loan_remaining": 0,
       "defenses": {
         "light": 0,
@@ -862,7 +953,19 @@
       "sanctions": {},
       "infra_loan": null,
       "businesses": {},
-      "welfare": 52
+      "welfare": 100,
+      "loan_remaining": 0,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8633215671": {
       "custom_id": "USR-1013",
@@ -928,7 +1031,21 @@
       },
       "last_income_ts": 1797105621.3105612,
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "115453648": {
       "custom_id": "USR-1014",
@@ -994,7 +1111,21 @@
       "alliance_id": null,
       "last_income_ts": 1797105621.3105767,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8661488423": {
       "custom_id": "USR-1015",
@@ -1060,7 +1191,21 @@
       "alliance_id": null,
       "last_income_ts": 1797105621.3105881,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "1055575205": {
       "custom_id": "USR-1016",
@@ -1128,7 +1273,19 @@
       "sanctions": {},
       "infra_loan": null,
       "businesses": {},
-      "welfare": 52
+      "welfare": 100,
+      "loan_remaining": 0,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "901775085": {
       "custom_id": "USR-1017",
@@ -1196,7 +1353,19 @@
       "sanctions": {},
       "infra_loan": null,
       "businesses": {},
-      "welfare": 52
+      "welfare": 100,
+      "loan_remaining": 0,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "5896858877": {
       "custom_id": "USR-1018",
@@ -1262,7 +1431,21 @@
       },
       "last_income_ts": 1797105621.3106236,
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7586414233": {
       "custom_id": "USR-1019",
@@ -1328,7 +1511,21 @@
       },
       "last_income_ts": 1797105621.3106365,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8710391238": {
       "custom_id": "USR-1020",
@@ -1474,7 +1671,21 @@
       },
       "last_income_ts": 1797105621.3106618,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7952819128": {
       "custom_id": "USR-1022",
@@ -1540,7 +1751,21 @@
       },
       "last_income_ts": 1797105621.3106725,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "6687925003": {
       "custom_id": "USR-1023",
@@ -1606,7 +1831,21 @@
       },
       "alliance_id": null,
       "last_income_ts": 1797105621.3106833,
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8216193863": {
       "custom_id": "USR-1024",
@@ -1672,7 +1911,21 @@
       },
       "last_income_ts": 1797105621.310694,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "1891282471": {
       "custom_id": "USR-1025",
@@ -1738,7 +1991,21 @@
       },
       "last_income_ts": 1797105621.3107052,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8856081070": {
       "custom_id": "USR-1026",
@@ -1804,7 +2071,21 @@
       },
       "last_income_ts": 1797105621.3107162,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7372310627": {
       "custom_id": "USR-1027",
@@ -1870,7 +2151,21 @@
       "alliance_id": null,
       "last_income_ts": 1797105621.3107307,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "1705265227": {
       "custom_id": "USR-1028",
@@ -1936,7 +2231,21 @@
       },
       "last_income_ts": 1797105621.3107433,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8081255049": {
       "custom_id": "USR-1029",
@@ -2002,7 +2311,21 @@
       },
       "last_income_ts": 1797105621.3107567,
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "6333285024": {
       "custom_id": "USR-1030",
@@ -2068,7 +2391,21 @@
       },
       "last_income_ts": 1797105621.3107677,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "6434357191": {
       "custom_id": "USR-1031",
@@ -2134,7 +2471,21 @@
       },
       "last_income_ts": 1797105621.310783,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "6532865173": {
       "custom_id": "USR-1032",
@@ -2200,7 +2551,21 @@
       },
       "last_income_ts": 1797105621.310798,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "457044889": {
       "custom_id": "USR-1033",
@@ -2268,7 +2633,19 @@
       "infra_loan": null,
       "sanctions": {},
       "businesses": {},
-      "welfare": 52
+      "welfare": 100,
+      "loan_remaining": 0,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8819348952": {
       "custom_id": "USR-1034",
@@ -2334,7 +2711,21 @@
       },
       "last_income_ts": 1797105621.3108296,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "6781259137": {
       "custom_id": "USR-1035",
@@ -2400,17 +2791,31 @@
       },
       "last_income_ts": 1797105621.3108425,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "1899111635": {
       "custom_id": "USR-1036",
       "name": "nima",
       "username": "@nmk1592",
-      "country": "🕌 امپراتوری صفویه",
-      "alliance_id": "ALL-1",
+      "country": "🇺🇸 ایالات متحده آمریکا",
+      "alliance_id": null,
       "coins": 11237,
       "inventory": {
-        "w1": 3,
+        "w1": 0,
         "w2": 0,
         "w3": 0,
         "w4": 0,
@@ -2419,16 +2824,16 @@
         "w7": 0,
         "w8": 0,
         "w9": 0,
-        "w10": 40,
-        "ir1": 2,
-        "ir2": 31261,
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
         "ir3": 0,
         "ir4": 0,
         "ir5": 0,
         "ir6": 0
       },
-      "kills": 20,
-      "total_damage": 792047350,
+      "kills": 0,
+      "total_damage": 0,
       "last_daily": "2026-12-18",
       "daily_coin_loot": {
         "date": "2026-12-17",
@@ -2467,22 +2872,18 @@
       "last_income_ts": 1797511586.2373679,
       "sanctions": {},
       "infra_loan": null,
-      "businesses": {
-        "b1": 3,
-        "b4": 264,
-        "b3": 6
-      },
-      "welfare": 62,
+      "businesses": {},
+      "welfare": 100,
       "loan_remaining": 0,
       "defenses": {
-        "light": 9,
-        "heavy": 18,
+        "light": 0,
+        "heavy": 0,
         "anti_spy": 0
       },
       "factories": {
         "weak": false,
         "medium": false,
-        "strong": true
+        "strong": false
       },
       "production_jobs": []
     },
@@ -2550,14 +2951,28 @@
       },
       "last_income_ts": 1797105621.3108597,
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "9205491428": {
       "custom_id": "USR-1038",
       "name": "Me Mahan",
       "username": "@Mahanramok",
       "country": null,
-      "alliance_id": "ALL-1",
+      "alliance_id": null,
       "coins": 3793313,
       "inventory": {
         "w1": 0,
@@ -2578,7 +2993,7 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 45546000,
+      "total_damage": 0,
       "last_daily": "2026-12-14",
       "buildings": {
         "b1": 0,
@@ -2618,7 +3033,7 @@
       "sanctions": {},
       "infra_loan": null,
       "businesses": {},
-      "welfare": 52,
+      "welfare": 100,
       "loan_remaining": 0,
       "defenses": {
         "light": 0,
@@ -2696,7 +3111,21 @@
         }
       },
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "184842738": {
       "custom_id": "USR-1040",
@@ -2762,7 +3191,21 @@
         }
       },
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "1765144821": {
       "custom_id": "USR-1041",
@@ -2828,7 +3271,21 @@
         }
       },
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "6161707878": {
       "custom_id": "USR-1042",
@@ -2894,7 +3351,21 @@
         }
       },
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8105393430": {
       "custom_id": "USR-1043",
@@ -2960,7 +3431,21 @@
         }
       },
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7434808135": {
       "custom_id": "USR-1044",
@@ -3026,7 +3511,21 @@
         }
       },
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "5771806759": {
       "custom_id": "USR-1045",
@@ -3092,14 +3591,28 @@
         }
       },
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7209484885": {
       "custom_id": "USR-1046",
       "name": "𝑽𝑶𝑹𝑶𝑱𝑨𝑲-off",
       "username": "@VOROJAK_TNC",
       "country": null,
-      "alliance_id": "ALL-1",
+      "alliance_id": null,
       "coins": 222543,
       "inventory": {
         "w1": 0,
@@ -3120,7 +3633,7 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 3500,
+      "total_damage": 0,
       "last_daily": "",
       "buildings": {
         "b1": 2,
@@ -3160,7 +3673,19 @@
       "sanctions": {},
       "infra_loan": null,
       "businesses": {},
-      "welfare": 52
+      "welfare": 100,
+      "loan_remaining": 0,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8886247178": {
       "custom_id": "USR-1047",
@@ -3226,7 +3751,21 @@
         }
       },
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "16277063": {
       "custom_id": "USR-1048",
@@ -3292,7 +3831,21 @@
         }
       },
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "6856806604": {
       "custom_id": "USR-1049",
@@ -3358,7 +3911,21 @@
         }
       },
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "5970310252": {
       "custom_id": "USR-1050",
@@ -3424,14 +3991,28 @@
         }
       },
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8896492795": {
       "custom_id": "USR-1051",
       "name": "Artan",
       "username": "ندارد",
       "country": null,
-      "alliance_id": "ALL-2",
+      "alliance_id": null,
       "coins": 58177,
       "inventory": {
         "w1": 0,
@@ -3452,7 +4033,7 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 32106000,
+      "total_damage": 0,
       "last_daily": "",
       "buildings": {
         "b1": 0,
@@ -3492,7 +4073,19 @@
       "infra_loan": null,
       "sanctions": {},
       "businesses": {},
-      "welfare": 52
+      "welfare": 100,
+      "loan_remaining": 0,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7581386513": {
       "custom_id": "USR-1052",
@@ -3558,14 +4151,28 @@
         }
       },
       "infra_loan": null,
-      "sanctions": {}
+      "sanctions": {},
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7317176947": {
       "custom_id": "USR-1053",
       "name": "Me kurd",
       "username": "ندارد",
       "country": null,
-      "alliance_id": "ALL-1",
+      "alliance_id": null,
       "coins": 389160,
       "inventory": {
         "w1": 0,
@@ -3626,7 +4233,19 @@
       "sanctions": {},
       "infra_loan": null,
       "businesses": {},
-      "welfare": 52
+      "welfare": 100,
+      "loan_remaining": 0,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "9117893574": {
       "custom_id": "USR-1054",
@@ -3692,7 +4311,21 @@
         }
       },
       "sanctions": {},
-      "infra_loan": null
+      "infra_loan": null,
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "9250925682": {
       "custom_id": "USR-1055",
@@ -3720,7 +4353,7 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 3500,
+      "total_damage": 0,
       "last_daily": "2026-12-13",
       "buildings": {
         "b1": 0,
@@ -3760,7 +4393,19 @@
       "sanctions": {},
       "infra_loan": null,
       "businesses": {},
-      "welfare": 52
+      "welfare": 100,
+      "loan_remaining": 0,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8923530141": {
       "custom_id": "USR-1056",
@@ -3824,14 +4469,28 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "1284170013": {
       "custom_id": "USR-1057",
       "name": "Ali",
       "username": "@al13iiiii93",
       "country": null,
-      "alliance_id": "ALL-1",
+      "alliance_id": null,
       "coins": 50323,
       "inventory": {
         "w1": 0,
@@ -3852,7 +4511,7 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 6550,
+      "total_damage": 0,
       "last_daily": "2026-12-13",
       "buildings": {
         "b1": 0,
@@ -3932,7 +4591,7 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 155900,
+      "total_damage": 0,
       "last_daily": "2026-12-13",
       "buildings": {
         "b1": 0,
@@ -3977,14 +4636,26 @@
         "remaining": 5040
       },
       "businesses": {},
-      "welfare": 52
+      "welfare": 100,
+      "loan_remaining": 0,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8846765840": {
       "custom_id": "USR-1059",
       "name": "۰",
       "username": "ندارد",
       "country": null,
-      "alliance_id": "ALL-1",
+      "alliance_id": null,
       "coins": 10457,
       "inventory": {
         "w1": 0,
@@ -4005,7 +4676,7 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 14200,
+      "total_damage": 0,
       "last_daily": "2026-12-13",
       "buildings": {
         "b1": 1,
@@ -4045,7 +4716,19 @@
       "sanctions": {},
       "infra_loan": null,
       "businesses": {},
-      "welfare": 52
+      "welfare": 100,
+      "loan_remaining": 0,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7540635506": {
       "custom_id": "USR-1060",
@@ -4073,7 +4756,7 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 4400,
+      "total_damage": 0,
       "last_daily": "2026-12-13",
       "buildings": {
         "b1": 0,
@@ -4112,7 +4795,19 @@
       },
       "sanctions": {},
       "businesses": {},
-      "welfare": 52
+      "welfare": 100,
+      "loan_remaining": 0,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "8782343063": {
       "custom_id": "USR-1061",
@@ -4176,7 +4871,21 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "7921825715": {
       "custom_id": "USR-1062",
@@ -4240,7 +4949,21 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "1006663323": {
       "custom_id": "USR-1063",
@@ -4304,13 +5027,27 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     },
     "5491217792": {
       "custom_id": "USR-1064",
       "name": "Nima",
       "username": "ندارد",
-      "country": "🇯🇵 ژاپن",
+      "country": null,
       "alliance_id": null,
       "coins": 1129,
       "inventory": {
@@ -4332,7 +5069,7 @@
         "ir6": 0
       },
       "kills": 0,
-      "total_damage": 620700,
+      "total_damage": 0,
       "last_daily": "",
       "buildings": {
         "b1": 0,
@@ -4376,10 +5113,8 @@
         "principal": 4200,
         "remaining": 862
       },
-      "businesses": {
-        "b4": 1
-      },
-      "welfare": 76,
+      "businesses": {},
+      "welfare": 100,
       "loan_remaining": 0,
       "defenses": {
         "light": 0,
@@ -4455,1203 +5190,1068 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": []
     }
   },
   "countries": {
     "🇮🇷 ایران": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797498384.4976573
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇺🇸 ایالات متحده آمریکا": {
-      "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797138057.9660769
+      "owner": "1899111635",
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇷🇺 روسیه": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 0
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇨🇳 چین": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797169134.9486094
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇬🇧 بریتانیا": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797109339.248682
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇫🇷 فرانسه": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 0
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇩🇪 آلمان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797498304.4222927
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇯🇵 ژاپن": {
-      "owner": "5491217792",
+      "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇰🇷 کره جنوبی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇰🇵 کره شمالی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 0
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇹🇷 ترکیه": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 0
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇸🇦 عربستان سعودی": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797362243.3575382
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇦🇪 امارات متحده عربی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇮🇶 عراق": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇸🇾 سوریه": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇱🇧 لبنان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇯🇴 اردن": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇵🇸 فلسطین": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797450217.501047
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇮🇱 اسرائیل": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797498431.1643844
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇪🇬 مصر": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇶🇦 قطر": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇰🇼 کویت": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇭 بحرین": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇴🇲 عمان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇾🇪 یمن": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇦🇫 افغانستان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇵🇰 پاکستان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 0
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇮🇳 هند": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇩 بنگلادش": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇱🇰 سری‌لانکا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇳🇵 نپال": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇹 بوتان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇲🇻 مالدیو": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇲🇲 میانمار": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇹🇭 تایلند": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇻🇳 ویتنام": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇱🇦 لائوس": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇰🇭 کامبوج": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇲🇾 مالزی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇸🇬 سنگاپور": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇮🇩 اندونزی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇵🇭 فیلیپین": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇳 برونئی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇹🇱 تیمور شرقی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇲🇳 مغولستان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇰🇿 قزاقستان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇺🇿 ازبکستان": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797113848.5313509
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇹🇲 ترکمنستان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇹🇯 تاجیکستان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇰🇬 قرقیزستان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇦🇿 آذربایجان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇦🇲 ارمنستان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇬🇪 گرجستان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇺🇦 اوکراین": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇾 بلاروس": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇵🇱 لهستان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇷🇴 رومانی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇳🇱 هلند": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇪 بلژیک": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797498801.4973118
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇨🇿 جمهوری چک": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇬🇷 یونان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇵🇹 پرتغال": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇸🇪 سوئد": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇭🇺 مجارستان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇦🇹 اتریش": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇨🇭 سوئیس": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇬 بلغارستان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇩🇰 دانمارک": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇫🇮 فنلاند": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 0
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇸🇰 اسلواکی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇳🇴 نروژ": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇮🇪 ایرلند": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇭🇷 کرواسی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇲🇩 مولداوی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇦 بوسنی و هرزگوین": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇦🇱 آلبانی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇱🇹 لیتوانی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇲🇰 مقدونیه شمالی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇸🇮 اسلوونی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇱🇻 لتونی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇪🇪 استونی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇲🇪 مونته‌نگرو": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇱🇺 لوکزامبورگ": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇲🇹 مالت": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇮🇸 ایسلند": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇦🇩 آندورا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇲🇨 موناکو": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇱🇮 لیختن‌شتاین": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇸🇲 سن‌مارینو": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇻🇦 واتیکان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇮🇹 ایتالیا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇪🇸 اسپانیا": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797498619.5410988
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇨🇦 کانادا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇲🇽 مکزیک": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797498470.8223107
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇧🇷 برزیل": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797499584.9970298
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇦🇷 آرژانتین": {
       "owner": null,
-      "pop": 0,
-      "destroyed": true,
-      "last_attacked_ts": 1797434025.0932515
+      "pop": 40000000,
+      "destroyed": false
     },
     "🇨🇴 کلمبیا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇨🇱 شیلی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇵🇪 پرو": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇻🇪 ونزوئلا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇪🇨 اکوادور": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇴 بولیوی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇵🇾 پاراگوئه": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇺🇾 اروگوئه": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇬🇾 گویان": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇸🇷 سورینام": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇨🇺 کوبا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇭🇹 هائیتی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇩🇴 جمهوری دومینیکن": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇯🇲 جامائیکا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇹🇹 ترینیداد و توباگو": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇸 باهاما": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇧 باربادوس": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇱🇨 سنت لوسیا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇬🇩 گرنادا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇻🇨 سنت وینسنت": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇦🇬 آنتیگوا و باربودا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇩🇲 دومینیکا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇰🇳 سنت کیتس و نویس": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇬🇹 گواتمالا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇭🇳 هندوراس": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇸🇻 السالوادور": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇳🇮 نیکاراگوئه": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇨🇷 کاستاریکا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇵🇦 پاناما": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇧🇿 بلیز": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇳🇬 نیجریه": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇪🇹 اتیوپی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇨🇩 جمهوری دموکراتیک کنگو": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇹🇿 تانزانیا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇿🇦 آفریقای جنوبی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇰🇪 کنیا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇺🇬 اوگاندا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇸🇩 سودان": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇩🇿 الجزایر": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇲🇦 مراکش": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇦🇴 آنگولا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇬🇭 غنا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇲🇿 موزامبیک": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇲🇬 ماداگاسکار": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇨🇮 ساحل عاج": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇨🇲 کامرون": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇳🇪 نیجر": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇲🇱 مالی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇧🇫 بورکینافاسو": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇲🇼 مالاوی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇿🇲 زامبیا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇸🇳 سنگال": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇹🇩 چاد": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇸🇴 سومالی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇿🇼 زیمبابوه": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇬🇳 گینه": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇷🇼 رواندا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇧🇯 بنین": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇧🇮 بوروندی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇹🇳 تونس": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇸🇸 سودان جنوبی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇹🇬 توگو": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇸🇱 سیرالئون": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇱🇾 لیبی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇨🇬 جمهوری کنگو": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇱🇷 لیبریا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇨🇫 آفریقای مرکزی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇲🇷 موریتانی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇪🇷 اریتره": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇳🇦 نامیبیا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇬🇲 گامبیا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇧🇼 بوتسوانا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇬🇦 گابن": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇱🇸 لسوتو": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇬🇼 گینه بیسائو": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇬🇶 گینه استوایی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇲🇺 موریس": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇸🇿 اسواتینی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇩🇯 جیبوتی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇰🇲 کومور": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇨🇻 کیپ ورد": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇸🇹 سائوتومه و پرنسیپ": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇸🇨 سیشل": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇦🇺 استرالیا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇳🇿 نیوزیلند": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇵🇬 پاپوآ گینه نو": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇫🇯 فیجی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇸🇧 جزایر سلیمان": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇻🇺 وانواتو": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇼🇸 ساموآ": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇰🇮 کیریباتی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇹🇴 تونگا": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇫🇲 میکرونزی": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇵🇼 پالائو": {
       "owner": null,
-      "pop": 4000000,
+      "pop": 40000000,
       "destroyed": false
     },
     "🇲🇭 جزایر مارشال": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇹🇻 تووالو": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🇳🇷 نائورو": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🏛️ امپراتوری هخامنشی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 1797438093.15105
+      "destroyed": false
     },
     "🏺 امپراتوری ساسانی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "⚔️ خلافت راشدین و اموی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🕌 خلافت عباسی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "👑 امپراتوری عثمانی": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🦅 امپراتوری روم": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🏛️ یونان باستان و اسپارت": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🐎 امپراتوری مغول": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🔺 مصر باستان و فراعنه": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "📜 تمدن بابل و سومر": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🐉 سلسله تانگ و هان چین": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "☀️ امپراتوری اینکا": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🗿 تمدن مایا و آزتک": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 1797498496.086832
+      "destroyed": false
     },
     "🛡️ امپراتوری بیزانس": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🏰 امپراتوری تیموری": {
       "owner": null,
       "pop": 40000000,
-      "destroyed": false,
-      "last_attacked_ts": 0
+      "destroyed": false
     },
     "🕌 امپراتوری صفویه": {
-      "owner": "1899111635",
-      "pop": 18073600,
-      "destroyed": false,
-      "last_attacked_ts": 1797504380.5481105
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false
     },
     "اپراتوری سلجوقیان": {
       "owner": null,
@@ -5664,38 +6264,7 @@
       "destroyed": false
     }
   },
-  "war_logs": [
-    "🔥 **شورش مردمی و سقوط حکومت!**\nبه دلیل نبود امکانات رفاهی، مردم **👑 سلجوقیان** علیه فرمانده `USR-1002` شورش کردند و او را بیرون انداختند!",
-    "🔥 **شورش مردمی و سقوط حکومت!**\nبه دلیل نبود امکانات رفاهی، مردم **🗿 تمدن مایا و آزتک** علیه فرمانده `USR-1020` شورش کردند و او را بیرون انداختند!",
-    "🔥 **شورش مردمی و سقوط حکومت!**\nبه دلیل نبود امکانات رفاهی، مردم **🏛️ امپراتوری هخامنشی** علیه فرمانده `USR-1007` شورش کردند و او را بیرون انداختند!",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇵🇰 پاکستان**\n🚀 سلاح: 3479× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **40,000,000** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +100,042 کوین\n🕒 2026-12-18 01:04",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇹🇷 ترکیه**\n🚀 سلاح: 3479× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **40,000,000** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +100,096 کوین\n🕒 2026-12-18 01:00",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇰🇵 کره شمالی**\n🚀 سلاح: 3479× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **40,000,000** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +100,145 کوین\n🕒 2026-12-18 00:55",
-    "📢 **بیانیه رسمی Me Mahan**\n\nخخخخخخ امپراطوری صفویه رفت از رفیقش بمب بینهایت گرفت زد😂\n\n🕒 2026-12-18 00:52",
-    "📢 **بیانیه رسمی 👑 سلجوقیان**\n\nامپراتوری صفویه \nامپراتوری هخامنشی \nو کشور های تاریخی من می‌خوام اتحادیه بزنم موافق هستید\n\n🕒 2026-12-18 00:41",
-    "📢 **بیانیه رسمی 🕌 امپراتوری صفویه**\n\nدمت گرم Bigtor gang\n\n🕒 2026-12-18 00:32",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇫🇮 فنلاند**\n🚀 سلاح: 3479× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **40,000,000** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +100,145 کوین\n🕒 2026-12-18 00:28",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇵🇸 فلسطین**\n🚀 سلاح: 1× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **8,500** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +169 کوین\n🕒 2026-12-18 00:28",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇵🇸 فلسطین**\n🚀 سلاح: 30× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **345,000** نفر | باقی‌مانده: **8,500** نفر\n💰 غنیمت: +991 کوین\n🕒 2026-12-18 00:28",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇵🇸 فلسطین**\n🚀 سلاح: 3183× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **36,604,500** نفر | باقی‌مانده: **353,500** نفر\n💰 غنیمت: +91,623 کوین\n🕒 2026-12-18 00:28",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇺🇿 ازبکستان**\n🚀 سلاح: 3479× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **39,999,350** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +100,076 کوین\n🕒 2026-12-18 00:27",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇺🇸 ایالات متحده آمریکا**\n🚀 سلاح: 3479× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **40,000,000** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +100,055 کوین\n🕒 2026-12-18 00:26",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇷🇺 روسیه**\n🚀 سلاح: 3479× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **40,000,000** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +100,147 کوین\n🕒 2026-12-18 00:26",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇫🇷 فرانسه**\n🚀 سلاح: 3479× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **40,000,000** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +100,093 کوین\n🕒 2026-12-18 00:26",
-    "📢 **بیانیه رسمی 🕌 امپراتوری صفویه**\n\nمن میخوام سلح کنم\n\n🕒 2026-12-18 00:25",
-    "📢 **بیانیه رسمی 🕌 امپراتوری صفویه**\n\nعلی داداش کشورت چیه نزنم\n\n🕒 2026-12-18 00:22",
-    "📢 **بیانیه رسمی 🕌 امپراتوری صفویه**\n\nعلی داداش کشورت چیه\n\n🕒 2026-12-18 00:22",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇸🇦 عربستان سعودی**\n🚀 سلاح: 3438× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **39,527,500** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +98,952 کوین\n🕒 2026-12-18 00:21",
-    "📢 **بیانیه رسمی Ali**\n\nصفویه دسخوش\n\n🕒 2026-12-18 00:21",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇪🇸 اسپانیا**\n🚀 سلاح: 3459× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **39,772,200** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +99,548 کوین\n🕒 2026-12-18 00:21",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇧🇪 بلژیک**\n🚀 سلاح: 3476× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **39,963,400** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +99,959 کوین\n🕒 2026-12-18 00:19",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇧🇷 برزیل**\n🚀 سلاح: 2992× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **34,398,300** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +86,095 کوین\n🕒 2026-12-18 00:18",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇮🇱 اسرائیل**\n🚀 سلاح: 3464× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **39,831,900** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +99,724 کوین\n🕒 2026-12-18 00:17",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇦🇷 آرژانتین**\n🚀 سلاح: 3478× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **39,996,100** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +100,126 کوین\n🕒 2026-12-18 00:16",
-    "📢 **بیانیه رسمی Sam**\n\n.\n\n🕒 2026-12-18 00:15",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇩🇪 آلمان**\n🚀 سلاح: 3473× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **39,939,500** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +99,952 کوین\n🕒 2026-12-18 00:15",
-    "⚔️ **حمله نظامی!**\n🚩 مهاجم: **🕌 امپراتوری صفویه** (`USR-1036`)\n🎯 هدف: **🇲🇽 مکزیک**\n🚀 سلاح: 3478× 🇮🇷🚀 قدر و عماد\n💀 تلفات: **39,987,750** نفر | باقی‌مانده: **0** نفر\n💰 غنیمت: +100,053 کوین\n🕒 2026-12-18 00:14"
-  ],
+  "war_logs": [],
   "promo_codes": {
     "START": {
       "coins": 100000,
@@ -5848,60 +6417,7 @@
       ]
     }
   },
-  "alliances": {
-    "ALL-1": {
-      "name": "عقاب های شکست ناپذیر",
-      "leader": "9205491428",
-      "members": [
-        "9205491428",
-        "1284170013",
-        "7209484885",
-        "8846765840",
-        "7317176947",
-        "1899111635"
-      ],
-      "invites": [],
-      "treasury": 0,
-      "requests": [],
-      "chat_messages": []
-    },
-    "ALL-2": {
-      "name": "پیمان پارس",
-      "leader": "6887063710",
-      "members": [
-        "6887063710",
-        "8896492795"
-      ],
-      "invites": [
-        "7540635506",
-        "9250925682",
-        "496263040",
-        "9245511561"
-      ],
-      "treasury": 51000,
-      "requests": [
-        "5491217792"
-      ],
-      "chat_messages": [
-        {
-          "sender_uid": "6887063710",
-          "sender_label": "🏛️ امپراتوری هخامنشی",
-          "sender_custom_id": "USR-1007",
-          "kind": "text",
-          "text": "اعضای گرامی، دشمنان ما از اتحاد ما می‌ترسند. اما باید همیشه هوشیار باشیم. هرگونه حمله به هر یک از ما، حمله به کل اتحادیه است. لطفاً قدرتمان را حفظ کنید و در صورت تهدید، سریع به من خبر دهید. ما با هم از پس هر دشمنی برمی‌آییم.",
-          "time_str": "2026-12-16 00:43 GMT+3:30 (ایران)"
-        },
-        {
-          "sender_uid": "6887063710",
-          "sender_label": "🏛️ امپراتوری هخامنشی",
-          "sender_custom_id": "USR-1007",
-          "kind": "text",
-          "text": "می تونید فرق ما با اون اتحادیه رو ببینید \nخزانه ما  50000 و خزانه اون ها 0\n\n(صلح طلب اما جنگ بلد)😂",
-          "time_str": "2026-12-16 12:20 GMT+3:30 (ایران)"
-        }
-      ]
-    }
-  },
+  "alliances": {},
   "next_uid": 1066,
   "next_aid": 1,
   "last_economy_tick": 1797514567.893243,
