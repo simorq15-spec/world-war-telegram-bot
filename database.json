@@ -4015,7 +4015,7 @@
       "custom_id": "USR-1051",
       "name": "Artan",
       "username": "ندارد",
-      "country": null,
+      "country": "🇮🇷 ایران",
       "alliance_id": null,
       "coins": 58177,
       "inventory": {
@@ -5281,7 +5281,7 @@
   },
   "countries": {
     "🇮🇷 ایران": {
-      "owner": null,
+      "owner": "8896492795",
       "pop": 40000000,
       "destroyed": false
     },
