@@ -2872,9 +2872,11 @@
       "last_income_ts": 1797511586.2373679,
       "sanctions": {},
       "infra_loan": null,
-      "businesses": {},
+      "businesses": {
+        "b4": 1
+      },
       "welfare": 100,
-      "loan_remaining": 0,
+      "loan_remaining": 18000,
       "defenses": {
         "light": 0,
         "heavy": 0,
