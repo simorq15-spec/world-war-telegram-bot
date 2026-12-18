@@ -5,7 +5,7 @@
       "name": "Ťàĥà",
       "username": "@thetaha19",
       "country": null,
-      "coins": 506245,
+      "coins": 806245,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -80,7 +80,7 @@
         "strong": false
       },
       "production_jobs": [],
-      "is_plus": false
+      "is_plus": true
     },
     "8306268329": {
       "custom_id": "USR-1002",
@@ -174,14 +174,14 @@
       "name": "game pro",
       "username": "@Twwtaha1919",
       "country": null,
-      "coins": 1025,
+      "coins": 201025,
       "inventory": {
         "w1": 0,
         "w2": 0,
         "w3": 0,
         "w4": 0,
         "w5": 0,
-        "w6": 0,
+        "w6": 600,
         "w7": 0,
         "w8": 0,
         "w9": 0,
@@ -248,7 +248,8 @@
         "medium": false,
         "strong": false
       },
-      "production_jobs": []
+      "production_jobs": [],
+      "is_plus": true
     },
     "7110937828": {
       "custom_id": "USR-1004",
@@ -6538,6 +6539,26 @@
       "price_toman": 14000,
       "desc": "اولین و ارزان ترین پکیج \nبا خرید این پکیج نشان پلاس دریافت میکنید و حتی با ریست شدن فصل کوین های شما پس گرفته نمیشود\nشما با خرید این پکیج با قوانین زیر موافقت میکنید\n-قبول میکنید که حساب به اسم شماست و هیچگونه برگشت پولی صورت نمیگیرد\n----6219861852273084\nسبحان رضائیان",
       "card": "6219861852273084"
+    }
+  },
+  "pending_orders": {
+    "1797605436_6058245005": {
+      "user_id": "6058245005",
+      "pkg_id": "1",
+      "status": "approved",
+      "handled_by": "Ťàĥà"
+    },
+    "1797605517_6058245005": {
+      "user_id": "6058245005",
+      "pkg_id": "1",
+      "status": "approved",
+      "handled_by": "Ťàĥà"
+    },
+    "1797605545_7623630780": {
+      "user_id": "7623630780",
+      "pkg_id": "2",
+      "status": "approved",
+      "handled_by": "Ťàĥà"
     }
   },
   "payment_card": "6219861852273084\nسبحان رضائیان",
