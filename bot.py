@@ -1,4 +1,3 @@
-```python
 import os
 import json
 import time
@@ -1199,4 +1198,3 @@ if __name__ == "__main__":
     threading.Thread(target=lambda: app.run(host="0.0.0.0", port=port), daemon=True).start()
     print("🤖 ربات در حال اجراست...")
     bot.infinity_polling(skip_pending=True)
-```
