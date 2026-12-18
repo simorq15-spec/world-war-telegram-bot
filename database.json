@@ -86,7 +86,7 @@
       "custom_id": "USR-1002",
       "name": "S•√®",
       "username": "ندارد",
-      "country": null,
+      "country": "🏹سلجوقیان",
       "coins": 8999999999997707894,
       "inventory": {
         "w1": 0,
@@ -104,7 +104,7 @@
         "ir3": 0,
         "ir4": 0,
         "ir5": 0,
-        "ir6": 0
+        "ir6": 10000000000000000000000000000000
       },
       "kills": 0,
       "total_damage": 0,
@@ -6401,6 +6401,11 @@
     },
     "🕌امپراتوری صفویه": {
       "owner": null,
+      "pop": 40000000,
+      "destroyed": false
+    },
+    "🏹سلجوقیان": {
+      "owner": "8306268329",
       "pop": 40000000,
       "destroyed": false
     }
