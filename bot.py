@@ -1197,4 +1197,9 @@ if __name__ == "__main__":
     port = int(os.environ.get("PORT", 10000))
     threading.Thread(target=lambda: app.run(host="0.0.0.0", port=port), daemon=True).start()
     print("🤖 ربات در حال اجراست...")
+    try:
+        bot.remove_webhook()
+        time.sleep(1)
+    except Exception as e:
+        print(f"⚠️ خطا در حذف webhook: {e}")
     bot.infinity_polling(skip_pending=True)
