@@ -574,6 +574,7 @@ def handle_admin_panel(message):
         types.InlineKeyboardButton("🎟 ساخت کد جایزه", callback_data="adm:newcode"),
         types.InlineKeyboardButton("📣 اطلاعیه کد", callback_data="adm:sendcode"),
         types.InlineKeyboardButton("💳 ساخت پکیج فروشگاهی", callback_data="adm:addpkg"),
+        types.InlineKeyboardButton("🗑 حذف پکیج فروشگاهی", callback_data="adm:delpkg"),
         types.InlineKeyboardButton("📋 لیست کد سلاح‌ها", callback_data="adm:wcodes"),
         types.InlineKeyboardButton("📨 پیام فرماندهی", callback_data="adm:message"),
         types.InlineKeyboardButton("🎁 دادن موشک/سلاح", callback_data="adm:givem"),
@@ -900,6 +901,29 @@ def handle_callbacks(call):
                 parse_mode="Markdown", reply_markup=get_back_menu()
             )
             bot.answer_callback_query(call.id)
+        elif act == "delpkg":
+            pkgs = db.get("shop_packages", {})
+            if not pkgs:
+                bot.answer_callback_query(call.id, "❌ هیچ پکیجی برای حذف وجود ندارد.", show_alert=True)
+                return
+            mk = types.InlineKeyboardMarkup(row_width=1)
+            lines = ["🗑 **مدیریت و حذف پکیج‌های فروشگاهی:**\nبرای حذف هر پکیج روی دکمه آن بزنید:\n"]
+            for pid, p in pkgs.items():
+                p_name = p.get("name", "بدون نام")
+                p_price = format_num(p.get("price_toman", 0))
+                lines.append(f"• کد `{pid}` — **{p_name}** ({p_price} تومان)")
+                mk.add(types.InlineKeyboardButton(
+                    f"🗑 حذف: {p_name} (کد: {pid})",
+                    callback_data=f"adm_del_pkg:{pid}"
+                ))
+            mk.add(types.InlineKeyboardButton("🔙 بازگشت", callback_data="back_main"))
+            bot.send_message(
+                call.message.chat.id,
+                "\n".join(lines),
+                parse_mode="Markdown",
+                reply_markup=mk
+            )
+            bot.answer_callback_query(call.id)
         elif act == "wcodes":
             bot.send_message(
                 call.message.chat.id,
@@ -959,6 +983,42 @@ def handle_callbacks(call):
             user_states[call.from_user.id] = {"action": f"adm_{act}"}
             bot.send_message(call.message.chat.id, prompts.get(act, ""), parse_mode="Markdown", reply_markup=get_back_menu())
             bot.answer_callback_query(call.id)
+        return
+
+    if data.startswith("adm_del_pkg:") and is_admin(call.from_user.id):
+        pkg_id = data.split(":")[1]
+        with db_lock:
+            pkgs = db.get("shop_packages", {})
+            if pkg_id not in pkgs:
+                bot.answer_callback_query(call.id, "❌ این پکیج قبلاً حذف شده است.", show_alert=True)
+                return
+            removed_name = pkgs[pkg_id].get("name", pkg_id)
+            del pkgs[pkg_id]
+            trigger_save()
+        bot.answer_callback_query(call.id, f"✅ پکیج «{removed_name}» (کد {pkg_id}) حذف شد!", show_alert=True)
+        # به‌روزرسانی لیست پس از حذف
+        pkgs = db.get("shop_packages", {})
+        if not pkgs:
+            try:
+                bot.edit_message_text("✅ تمام پکیج‌ها حذف شدند. در حال حاضر هیچ پکیجی در فروشگاه نیست.", call.message.chat.id, call.message.message_id)
+            except Exception:
+                pass
+        else:
+            mk = types.InlineKeyboardMarkup(row_width=1)
+            lines = ["🗑 **مدیریت و حذف پکیج‌های فروشگاهی:**\nبرای حذف هر پکیج روی دکمه آن بزنید:\n"]
+            for pid, p in pkgs.items():
+                p_name = p.get("name", "بدون نام")
+                p_price = format_num(p.get("price_toman", 0))
+                lines.append(f"• کد `{pid}` — **{p_name}** ({p_price} تومان)")
+                mk.add(types.InlineKeyboardButton(
+                    f"🗑 حذف: {p_name} (کد: {pid})",
+                    callback_data=f"adm_del_pkg:{pid}"
+                ))
+            mk.add(types.InlineKeyboardButton("🔙 بازگشت", callback_data="back_main"))
+            try:
+                bot.edit_message_text("\n".join(lines), call.message.chat.id, call.message.message_id, parse_mode="Markdown", reply_markup=mk)
+            except Exception:
+                pass
         return
 
     if data.startswith("c_page:"):
