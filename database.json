@@ -87,7 +87,7 @@
       "name": "S•√®",
       "username": "ندارد",
       "country": "🏹سلجوقیان",
-      "coins": 8999999999997707894,
+      "coins": 8999999999997492394,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -149,17 +149,17 @@
       "infra_loan": null,
       "sanctions": {},
       "businesses": {
-        "b4": 6,
-        "b3": 7,
+        "b4": 8,
+        "b3": 8,
         "b1": 8,
-        "b2": 7
+        "b2": 8
       },
       "loan_remaining": 0,
       "welfare": 100,
       "defenses": {
         "light": 0,
         "heavy": 0,
-        "anti_spy": 0
+        "anti_spy": 5
       },
       "factories": {
         "weak": false,
