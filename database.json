@@ -2887,12 +2887,12 @@
       "sanctions": {},
       "infra_loan": null,
       "businesses": {
-        "b4": 3,
+        "b4": 4,
         "b3": 1,
         "b2": 1
       },
       "welfare": 100,
-      "loan_remaining": 0,
+      "loan_remaining": 18000,
       "defenses": {
         "light": 0,
         "heavy": 0,
