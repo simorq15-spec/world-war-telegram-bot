@@ -1370,6 +1370,53 @@ def handle_text_messages(message):
                 parse_mode="Markdown"
             )
             return
+        if action == "adm_pkg_weapon" and is_admin(tg_id):
+            if text == "0":
+                state["pkg"]["weapon_key"] = None
+                state["pkg"]["weapon_qty"] = 0
+            else:
+                parts = text.split()
+                if len(parts) != 2 or parts[0].lower() not in WEAPONS or not parts[1].isdigit():
+                    bot.send_message(
+                        message.chat.id,
+                        "❌ فرمت نامعتبر! مثال درست: `ir5 2` یا `0` (اگر موشک ندارد):",
+                        parse_mode="Markdown"
+                    )
+                    return
+                state["pkg"]["weapon_key"] = parts[0].lower()
+                state["pkg"]["weapon_qty"] = int(parts[1])
+            state["action"] = "adm_pkg_price"
+            bot.send_message(message.chat.id, "💵 **مرحله ۴ از ۶:** مبلغ پکیج به **تومان** را وارد کنید (مثلاً `50000`):", parse_mode="Markdown")
+            return
+        if action == "adm_pkg_price" and is_admin(tg_id):
+            if not text.isdigit():
+                bot.send_message(message.chat.id, "❌ فقط عدد وارد کنید (مثال: `50000`):", parse_mode="Markdown")
+                return
+            state["pkg"]["price_toman"] = int(text)
+            state["action"] = "adm_pkg_desc"
+            bot.send_message(message.chat.id, "📝 **مرحله ۵ از ۶:** **توضیحات پکیج** را وارد کنید (مثلاً `تحویل فوری + نشان پلاس`):", parse_mode="Markdown")
+            return
+        if action == "adm_pkg_desc" and is_admin(tg_id):
+            state["pkg"]["desc"] = text
+            state["action"] = "adm_pkg_card"
+            bot.send_message(message.chat.id, "💳 **مرحله ۶ از ۶:** **شماره کارت** (و در صورت تمایل نام صاحب کارت) را وارد کنید:", parse_mode="Markdown")
+            return
+        if action == "adm_pkg_card" and is_admin(tg_id):
+            state["pkg"]["card"] = text
+            with db_lock:
+                pkg_id = str(db.get("next_pkg_id", 1))
+                db["next_pkg_id"] = int(pkg_id) + 1
+                db.setdefault("shop_packages", {})[pkg_id] = state["pkg"]
+                db["payment_card"] = text
+                trigger_save()
+            pkg_name = state["pkg"]["name"]
+            user_states.pop(tg_id, None)
+            bot.send_message(
+                message.chat.id,
+                f"✅ پکیج **{pkg_name}** با موفقیت در فروشگاه ویژه ثبت شد! (کد پکیج: `{pkg_id}`)",
+                parse_mode="Markdown", reply_markup=get_main_menu()
+            )
+            return
 
         if action == "tr_coins_target":
             target_uid, target_data = find_user_by_identifier(text)
