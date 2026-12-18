@@ -4310,7 +4310,7 @@
       "custom_id": "USR-1064",
       "name": "Nima",
       "username": "ندارد",
-      "country": null,
+      "country": "🇯🇵 ژاپن",
       "alliance_id": null,
       "coins": 1129,
       "inventory": {
@@ -4502,7 +4502,7 @@
       "last_attacked_ts": 1797498304.4222927
     },
     "🇯🇵 ژاپن": {
-      "owner": null,
+      "owner": "5491217792",
       "pop": 40000000,
       "destroyed": false,
       "last_attacked_ts": 0
