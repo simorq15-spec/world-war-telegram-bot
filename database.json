@@ -491,7 +491,7 @@
       "custom_id": "USR-1007",
       "name": "U",
       "username": "@Amir3243",
-      "country": null,
+      "country": "هخامنشیان🗿",
       "coins": 824588,
       "inventory": {
         "w1": 0,
@@ -6347,6 +6347,11 @@
     },
     "امپراطوری هخامنشیان🗿": {
       "owner": null,
+      "pop": 40000000,
+      "destroyed": false
+    },
+    "هخامنشیان🗿": {
+      "owner": "6887063710",
       "pop": 40000000,
       "destroyed": false
     }
