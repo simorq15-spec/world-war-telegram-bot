@@ -479,7 +479,7 @@
         }
       },
       "banned_until": null,
-      "ban_reason": "فحش دادن",
+      "ban_reason": "",
       "daily_coin_loot": {
         "date": "2026-12-16",
         "count": 5
@@ -513,8 +513,8 @@
         "strong": false
       },
       "production_jobs": [],
-      "banned": true,
-      "ban_until": 1797544995.221868
+      "banned": false,
+      "ban_until": 0
     },
     "7858582389": {
       "custom_id": "USR-1008",
@@ -2408,7 +2408,7 @@
       "username": "@nmk1592",
       "country": "🕌 امپراتوری صفویه",
       "alliance_id": "ALL-1",
-      "coins": 172637,
+      "coins": 362897,
       "inventory": {
         "w1": 3,
         "w2": 0,
@@ -2472,7 +2472,7 @@
         "b4": 124,
         "b3": 6
       },
-      "welfare": 83,
+      "welfare": 80,
       "loan_remaining": 0,
       "defenses": {
         "light": 9,
@@ -4379,8 +4379,8 @@
       "businesses": {
         "b4": 1
       },
-      "welfare": 97,
-      "loan_remaining": 15000,
+      "welfare": 94,
+      "loan_remaining": 13500,
       "defenses": {
         "light": 0,
         "heavy": 0,
