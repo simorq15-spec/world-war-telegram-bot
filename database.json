@@ -5298,6 +5298,75 @@
         }
       },
       "is_plus": false
+    },
+    "8679953212": {
+      "custom_id": "USR-1067",
+      "name": "SOBHANcr7",
+      "username": "@Bigtor7",
+      "country": null,
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
+      },
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "alliance_id": null,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": [],
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "banned": false,
+      "ban_until": 0,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-18",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
+        }
+      },
+      "is_plus": false
     }
   },
   "countries": {
@@ -6631,7 +6700,7 @@
   "payment_card": "6219861852273084\nسبحان رضائیان",
   "next_pkg_id": 5,
   "alliances": {},
-  "next_uid": 1067,
+  "next_uid": 1068,
   "next_aid": 1,
   "last_economy_tick": 1797514567.893243,
   "un_resolutions": [
