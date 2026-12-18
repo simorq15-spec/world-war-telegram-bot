@@ -2878,7 +2878,7 @@
         "b2": 1
       },
       "welfare": 100,
-      "loan_remaining": 13100,
+      "loan_remaining": 10650,
       "defenses": {
         "light": 0,
         "heavy": 0,
@@ -4081,7 +4081,7 @@
         "b3": 1
       },
       "welfare": 100,
-      "loan_remaining": 11350,
+      "loan_remaining": 4700,
       "defenses": {
         "light": 0,
         "heavy": 0,
@@ -5240,7 +5240,7 @@
       "businesses": {
         "b4": 7
       },
-      "loan_remaining": 18000,
+      "loan_remaining": 7500,
       "welfare": 100,
       "alliance_id": null,
       "defenses": {
