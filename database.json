@@ -5049,7 +5049,7 @@
       "custom_id": "USR-1064",
       "name": "Nima",
       "username": "ندارد",
-      "country": null,
+      "country": "🇮🇱 اسرائیل",
       "alliance_id": null,
       "coins": 1129,
       "inventory": {
@@ -5207,6 +5207,74 @@
         "strong": false
       },
       "production_jobs": []
+    },
+    "6250320781": {
+      "custom_id": "USR-1066",
+      "name": "Nima",
+      "username": "@sms1592",
+      "country": "🇰🇵 کره شمالی",
+      "coins": 1000,
+      "inventory": {
+        "w1": 0,
+        "w2": 0,
+        "w3": 0,
+        "w4": 0,
+        "w5": 0,
+        "w6": 0,
+        "w7": 0,
+        "w8": 0,
+        "w9": 0,
+        "w10": 0,
+        "ir1": 0,
+        "ir2": 0,
+        "ir3": 0,
+        "ir4": 0,
+        "ir5": 0,
+        "ir6": 0
+      },
+      "businesses": {},
+      "loan_remaining": 0,
+      "welfare": 100,
+      "alliance_id": null,
+      "defenses": {
+        "light": 0,
+        "heavy": 0,
+        "anti_spy": 0
+      },
+      "factories": {
+        "weak": false,
+        "medium": false,
+        "strong": false
+      },
+      "production_jobs": [],
+      "kills": 0,
+      "total_damage": 0,
+      "last_daily": "",
+      "banned": false,
+      "ban_until": 0,
+      "ban_reason": "",
+      "daily_transfers": {
+        "date": "2026-12-18",
+        "coins": 0,
+        "weapons": {
+          "w1": 0,
+          "w2": 0,
+          "w3": 0,
+          "w4": 0,
+          "w5": 0,
+          "w6": 0,
+          "w7": 0,
+          "w8": 0,
+          "w9": 0,
+          "w10": 0,
+          "ir1": 0,
+          "ir2": 0,
+          "ir3": 0,
+          "ir4": 0,
+          "ir5": 0,
+          "ir6": 0
+        }
+      }
     }
   },
   "countries": {
@@ -5256,7 +5324,7 @@
       "destroyed": false
     },
     "🇰🇵 کره شمالی": {
-      "owner": null,
+      "owner": "6250320781",
       "pop": 40000000,
       "destroyed": false
     },
@@ -5301,7 +5369,7 @@
       "destroyed": false
     },
     "🇮🇱 اسرائیل": {
-      "owner": null,
+      "owner": "5491217792",
       "pop": 40000000,
       "destroyed": false
     },
@@ -6264,6 +6332,11 @@
       "owner": null,
       "pop": 40000000,
       "destroyed": false
+    },
+    "امپراطوری هخامنشیان🗿": {
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false
     }
   },
   "war_logs": [],
@@ -6420,7 +6493,7 @@
     }
   },
   "alliances": {},
-  "next_uid": 1066,
+  "next_uid": 1067,
   "next_aid": 1,
   "last_economy_tick": 1797514567.893243,
   "un_resolutions": [
