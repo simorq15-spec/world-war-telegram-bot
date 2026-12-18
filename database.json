@@ -2813,7 +2813,7 @@
       "username": "@nmk1592",
       "country": "🇺🇸 ایالات متحده آمریکا",
       "alliance_id": null,
-      "coins": 11237,
+      "coins": 762,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -2873,7 +2873,9 @@
       "sanctions": {},
       "infra_loan": null,
       "businesses": {
-        "b4": 1
+        "b4": 1,
+        "b3": 1,
+        "b2": 1
       },
       "welfare": 100,
       "loan_remaining": 18000,
@@ -6339,7 +6341,9 @@
       "destroyed": false
     }
   },
-  "war_logs": [],
+  "war_logs": [
+    "📢 **بیانیه رسمی 🇺🇸 ایالات متحده آمریکا**\n\nهر ربع ۶۰۰ هزار درآمد داشتم برگردون😭\n\n🕒 2026-12-18 14:18"
+  ],
   "promo_codes": {
     "START": {
       "coins": 100000,
