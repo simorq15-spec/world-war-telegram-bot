@@ -239,6 +239,7 @@ def get_main_menu():
         types.KeyboardButton("🎁 پاداش روزانه"),
         types.KeyboardButton("📰 گزارش جنگ‌ها"),
         types.KeyboardButton("🎟 کد جایزه"),
+        types.KeyboardButton("💸 انتقال سکه و سلاح"),
         types.KeyboardButton("🏳️ خروج از کشور / تسلیم"),
     )
     return kb
@@ -870,6 +871,84 @@ def handle_text_messages(message):
             bot.send_message(message.chat.id, f"✅ کد {code} با موفقیت فعال شد!", reply_markup=get_main_menu())
             return
 
+        if action == "transfer_item":
+            parts = text.split()
+            if len(parts) < 2:
+                bot.send_message(
+                    message.chat.id,
+                    "❌ فرمت نامعتبر است.\n"
+                    "• انتقال سکه: `USR-1002 coin 500`\n"
+                    "• انتقال سلاح: `USR-1002 w1 2`",
+                    parse_mode="Markdown"
+                )
+                return
+
+            target_ident = parts[0]
+            item_kind = parts[1].lower()
+            tuid, tu = find_user_by_identifier(target_ident)
+            if not tuid or tuid == uid:
+                bot.send_message(message.chat.id, "❌ مقصد نامعتبر است یا کاربر یافت نشد.")
+                return
+
+            today = iran_today_str()
+            transfer_log = user_data.setdefault("daily_transfers", {})
+            if transfer_log.get("date") != today:
+                transfer_log = {"date": today, "coins": 0, "weapons": {}}
+                user_data["daily_transfers"] = transfer_log
+
+            if item_kind in ("coin", "coins", "کوین", "سکه"):
+                if len(parts) < 3 or not parts[2].isdigit() or int(parts[2]) <= 0:
+                    bot.send_message(message.chat.id, "❌ مقدار سکه باید عدد صحیح مثبت باشد.")
+                    return
+                amt = int(parts[2])
+                if user_data.get("coins", 0) < amt:
+                    bot.send_message(message.chat.id, "❌ موجودی سکه شما کافی نیست.")
+                    return
+                if transfer_log.get("coins", 0) + amt > 5000:
+                    bot.send_message(message.chat.id, "⚠️ سقف انتقال روزانه سکه (5,000 کوین) تکمیل شده است.")
+                    return
+                with db_lock:
+                    user_data["coins"] -= amt
+                    tu["coins"] = tu.get("coins", 0) + amt
+                    transfer_log["coins"] = transfer_log.get("coins", 0) + amt
+                    trigger_save()
+                user_states.pop(tg_id, None)
+                bot.send_message(message.chat.id, f"✅ {amt:,} کوین به {format_user_tag(tu)} منتقل شد.", reply_markup=get_main_menu())
+                try:
+                    bot.send_message(int(tuid), f"💸 {amt:,} کوین از طرف {format_user_tag(user_data)} برای شما ارسال شد.")
+                except Exception:
+                    pass
+                return
+
+            if item_kind in WEAPONS:
+                if len(parts) < 3 or not parts[2].isdigit() or int(parts[2]) <= 0:
+                    bot.send_message(message.chat.id, "❌ تعداد سلاح باید عدد صحیح مثبت باشد.")
+                    return
+                cnt = int(parts[2])
+                if user_data.get("weapons", {}).get(item_kind, 0) < cnt:
+                    bot.send_message(message.chat.id, "❌ موجودی این سلاح در انبار شما کافی نیست.")
+                    return
+                daily_limit = WEAPONS[item_kind].get("daily_limit", 5)
+                sent_today = transfer_log.get("weapons", {}).get(item_kind, 0)
+                if sent_today + cnt > daily_limit:
+                    bot.send_message(message.chat.id, f"⚠️ سقف انتقال روزانه این سلاح ({daily_limit}) رعایت نشده است.")
+                    return
+                with db_lock:
+                    user_data["weapons"][item_kind] -= cnt
+                    tu.setdefault("weapons", {})[item_kind] = tu["weapons"].get(item_kind, 0) + cnt
+                    transfer_log.setdefault("weapons", {})[item_kind] = sent_today + cnt
+                    trigger_save()
+                user_states.pop(tg_id, None)
+                bot.send_message(message.chat.id, f"✅ {cnt} عدد {WEAPONS[item_kind]['name']} به {format_user_tag(tu)} منتقل شد.", reply_markup=get_main_menu())
+                try:
+                    bot.send_message(int(tuid), f"🚀 {cnt} عدد {WEAPONS[item_kind]['name']} از طرف {format_user_tag(user_data)} برای شما ارسال شد.")
+                except Exception:
+                    pass
+                return
+
+            bot.send_message(message.chat.id, "❌ نوع انتقال نامعتبر است (از `coin` یا کد سلاح مثل `w1` استفاده کنید).", parse_mode="Markdown")
+            return
+
         if action == "upload_receipt":
             pid = state["pkg_id"]
             pkg = db.get("packages", {}).get(pid)
@@ -996,6 +1075,18 @@ def handle_text_messages(message):
     if text == "🎟 کد جایزه":
         user_states[tg_id] = {"action": "redeem_code"}
         bot.send_message(message.chat.id, "کد جایزه را وارد کنید:", reply_markup=get_back_menu())
+        return
+
+    if text == "💸 انتقال سکه و سلاح":
+        user_states[tg_id] = {"action": "transfer_item"}
+        bot.send_message(
+            message.chat.id,
+            "💸 انتقال سکه یا سلاح به سایر فرماندهان\n"
+            "• سکه: `USR-1002 coin 500` (سقف ۵,۰۰۰ در روز)\n"
+            "• سلاح: `USR-1002 w1 2` (بر اساس سقف روزانه سلاح)",
+            parse_mode="Markdown",
+            reply_markup=get_back_menu()
+        )
         return
 
     if text == "🏳️ خروج از کشور / تسلیم":
