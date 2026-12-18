@@ -869,12 +869,22 @@ def handle_callbacks(call):
                     db["countries"][c_name] = {"owner": None, "pop": INITIAL_POPULATION, "destroyed": False}
                 for u in db["users"].values():
                     u["country"] = None
-                    u["inventory"] = {k: 0 for k in WEAPONS}
+                    # تجهیزات، پدافند و کارخانه‌های خریداران پولی (➕) در ریست فصل حفظ می‌شوند
+                    if not u.get("is_plus"):
+                        u["inventory"] = {k: 0 for k in WEAPONS}
+                        u["defenses"] = {"light": 0, "heavy": 0, "anti_spy": 0}
+                        u["factories"] = {"weak": False, "medium": False, "strong": False}
+                        u["production_jobs"] = []
                     u["businesses"] = {}
                     u["loan_remaining"] = 0
                     u["welfare"] = 100
                     u["alliance_id"] = None
-                    u["defenses"] = {"light": 0, "heavy": 0, "anti_spy": 0}
+                trigger_save()
+            bot.edit_message_text(
+                "✅ ریست فصل با موفقیت انجام شد! (کوین همه + تجهیزات دائمی کاربران ➕ حفظ شد)",
+                call.message.chat.id, call.message.message_id
+            )
+            bot.answer_callback_query(call.id, "✅ فصل ریست شد!", show_alert=True)
         elif act == "addpkg":
             user_states[call.from_user.id] = {"action": "adm_pkg_name", "pkg": {}}
             bot.send_message(
@@ -1267,9 +1277,13 @@ def handle_callbacks(call):
                 db["countries"][c_name]["pop"] = INITIAL_POPULATION
                 db["countries"][c_name]["destroyed"] = False
             user_data["country"] = None
-            user_data["inventory"] = {k: 0 for k in WEAPONS}
+            if not user_data.get("is_plus"):
+                user_data["inventory"] = {k: 0 for k in WEAPONS}
+                surrender_note = "و تجهیزات شما پاک شد."
+            else:
+                surrender_note = "و به دلیل داشتن نشان **➕ پلاس**، تجهیزات شما کاملاً حفظ شد!"
             trigger_save()
-        bot.send_message(call.message.chat.id, f"🏳️ شما از **{c_name}** خارج شدید و کشور آزاد شد.", parse_mode="Markdown", reply_markup=get_main_menu())
+        bot.send_message(call.message.chat.id, f"🏳️ شما از **{c_name}** خارج شدید، کشور آزاد شد {surrender_note}", parse_mode="Markdown", reply_markup=get_main_menu())
         bot.answer_callback_query(call.id)
         return
 
@@ -1666,7 +1680,8 @@ def handle_text_messages(message):
                     destroyed_msg = f"\n\n💥☠️ **کشور {target_c} به طور کامل نابود شد!**\n🏆 جایزه فتح: **۲ عدد کلاهک هیدروشیمی TSAR-X**"
                     if defender_uid and defender_uid in db["users"]:
                         db["users"][defender_uid]["country"] = None
-                        db["users"][defender_uid]["inventory"] = {k: 0 for k in WEAPONS}
+                        if not db["users"][defender_uid].get("is_plus"):
+                            db["users"][defender_uid]["inventory"] = {k: 0 for k in WEAPONS}
 
                 attacker_country = user_data["country"] or "نیروی مستقل"
                 war_report = (
