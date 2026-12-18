@@ -579,7 +579,9 @@ def handle_admin_panel(message):
         types.InlineKeyboardButton("📋 لیست کد سلاح‌ها", callback_data="adm:wcodes"),
         types.InlineKeyboardButton("📨 پیام فرماندهی", callback_data="adm:message"),
         types.InlineKeyboardButton("🎁 دادن موشک/سلاح", callback_data="adm:givem"),
+        types.InlineKeyboardButton("🗑 حذف سلاح کاربر", callback_data="adm:delm"),
         types.InlineKeyboardButton("💰 دادن سکه", callback_data="adm:givec"),
+        types.InlineKeyboardButton("➖ حذف/کسر سکه", callback_data="adm:delc"),
         types.InlineKeyboardButton("🌍 ساخت کشور (تکی/دسته‌ای)", callback_data="adm:addcountry"),
         types.InlineKeyboardButton("⛔ بن کاربر", callback_data="adm:ban"),
         types.InlineKeyboardButton("✅ آن‌بن کاربر", callback_data="adm:unban"),
@@ -958,8 +960,19 @@ def handle_callbacks(call):
                     "`USR-1002 کد_سلاح تعداد`\n"
                     "مثال: `USR-1002 ir5 2`\n\n" + get_weapons_code_list()
                 ),
+                "delm": (
+                    "🗑 **حذف سلاح از کاربر**\n"
+                    "لطفاً **شناسه اختصاصی** یا آیدی عددی کاربر را بفرستید تا لیست سلاح‌هایش نمایش داده شود:\n"
+                    "مثال: `USR-1002`"
+                ),
                 "givec": (
                     "💰 **دادن سکه (کوین) به کاربر**\n"
+                    "در یک خط بفرستید:\n"
+                    "`USR-1002 مقدار_سکه`\n"
+                    "مثال: `USR-1002 5000`"
+                ),
+                "delc": (
+                    "➖ **حذف / کسر سکه از کاربر**\n"
                     "در یک خط بفرستید:\n"
                     "`USR-1002 مقدار_سکه`\n"
                     "مثال: `USR-1002 5000`"
@@ -1018,6 +1031,48 @@ def handle_callbacks(call):
             mk.add(types.InlineKeyboardButton("🔙 بازگشت", callback_data="back_main"))
             try:
                 bot.edit_message_text("\n".join(lines), call.message.chat.id, call.message.message_id, parse_mode="Markdown", reply_markup=mk)
+            except Exception:
+                pass
+        return
+
+    # حذف یک سلاح مشخص از انبار کاربر توسط ادمین
+    if data.startswith("adm_rmw:") and is_admin(call.from_user.id):
+        _, target_uid, w_key = data.split(":")
+        with db_lock:
+            target_user = db.get("users", {}).get(target_uid)
+            if not target_user or w_key not in WEAPONS:
+                bot.answer_callback_query(call.id, "❌ کاربر یا سلاح پیدا نشد.", show_alert=True)
+                return
+            removed_cnt = int(target_user.get("inventory", {}).get(w_key, 0) or 0)
+            target_user["inventory"][w_key] = 0
+            trigger_save()
+        bot.answer_callback_query(call.id, f"✅ تمام ({removed_cnt} عدد) {WEAPONS[w_key]['name']} از {target_user['custom_id']} حذف شد!", show_alert=True)
+        # به‌روزرسانی لیست سلاح‌های باقی‌مانده کاربر
+        inv = target_user.get("inventory", {})
+        mk = types.InlineKeyboardMarkup(row_width=1)
+        has_any = False
+        for wk, cnt in inv.items():
+            if int(cnt or 0) > 0 and wk in WEAPONS:
+                has_any = True
+                mk.add(types.InlineKeyboardButton(
+                    f"🗑 حذف {WEAPONS[wk]['name']} (موجودی: {cnt})",
+                    callback_data=f"adm_rmw:{target_uid}:{wk}"
+                ))
+        if has_any:
+            mk.add(types.InlineKeyboardButton("🔙 بازگشت", callback_data="back_main"))
+            try:
+                bot.edit_message_text(
+                    f"🗑 **سلاح‌های باقی‌مانده کاربر {target_user.get('name', 'فرمانده')} (`{target_user['custom_id']}`):**\nبرای حذف کامل هر سلاح روی آن بزنید:",
+                    call.message.chat.id, call.message.message_id, parse_mode="Markdown", reply_markup=mk
+                )
+            except Exception:
+                pass
+        else:
+            try:
+                bot.edit_message_text(
+                    f"✅ تمام سلاح‌های کاربر **{target_user.get('name', 'فرمانده')}** (`{target_user['custom_id']}`) حذف شد و انبارش خالی است.",
+                    call.message.chat.id, call.message.message_id, parse_mode="Markdown"
+                )
             except Exception:
                 pass
         return
@@ -1567,6 +1622,62 @@ def handle_text_messages(message):
             )
             return
 
+        # نمایش لیست سلاح‌های کاربر برای حذف توسط ادمین
+        if action == "adm_delm" and is_admin(tg_id):
+            target_uid, target_user = find_user_by_identifier(text)
+            user_states.pop(tg_id, None)
+            if not target_user:
+                bot.send_message(message.chat.id, "❌ کاربر پیدا نشد.", reply_markup=get_main_menu())
+                return
+            inv = target_user.get("inventory", {})
+            mk = types.InlineKeyboardMarkup(row_width=1)
+            has_any = False
+            for wk, cnt in inv.items():
+                if int(cnt or 0) > 0 and wk in WEAPONS:
+                    has_any = True
+                    mk.add(types.InlineKeyboardButton(
+                        f"🗑 حذف {WEAPONS[wk]['name']} (موجودی: {cnt})",
+                        callback_data=f"adm_rmw:{target_uid}:{wk}"
+                    ))
+            if not has_any:
+                bot.send_message(
+                    message.chat.id,
+                    f"ℹ️ انبار سلاح کاربر **{target_user.get('name', 'فرمانده')}** (`{target_user['custom_id']}`) کاملاً خالی است.",
+                    parse_mode="Markdown", reply_markup=get_main_menu()
+                )
+                return
+            mk.add(types.InlineKeyboardButton("🔙 بازگشت", callback_data="back_main"))
+            bot.send_message(
+                message.chat.id,
+                f"🗑 **سلاح‌های کاربر {target_user.get('name', 'فرمانده')} (`{target_user['custom_id']}`):**\nبرای حذف کامل هر سلاح روی آن بزنید:",
+                parse_mode="Markdown", reply_markup=mk
+            )
+            return
+
+        # حذف / کسر سکه از کاربر توسط ادمین
+        if action == "adm_delc" and is_admin(tg_id):
+            parts = text.split()
+            user_states.pop(tg_id, None)
+            if len(parts) != 2 or not parts[1].isdigit():
+                bot.send_message(message.chat.id, "❌ فرمت نامعتبر! مثال درست:\n`USR-1002 5000`", parse_mode="Markdown", reply_markup=get_main_menu())
+                return
+            target, amount = parts[0], int(parts[1])
+            with db_lock:
+                uid_found, udata = find_user_by_identifier(target)
+                if not udata:
+                    bot.send_message(message.chat.id, "❌ کاربر پیدا نشد.", reply_markup=get_main_menu())
+                    return
+                old_coins = int(udata.get("coins", 0))
+                new_coins = max(0, old_coins - amount)
+                udata["coins"] = new_coins
+                trigger_save()
+            bot.send_message(
+                message.chat.id,
+                f"✅ مقدار **{format_num(amount)}** کوین از کاربر `{udata['custom_id']}` کسر شد.\nموجودی قبلی: {format_num(old_coins)} | موجودی فعلی: **{format_num(new_coins)}**",
+                parse_mode="Markdown", reply_markup=get_main_menu()
+            )
+            return
+
         if action == "tr_coins_target":
             target_uid, target_data = find_user_by_identifier(text)
             if not target_data or target_uid == uid:
@@ -1744,9 +1855,10 @@ def handle_text_messages(message):
     elif text == "👤 پروفایل کاربر":
         inv = [f"• {WEAPONS[k]['name']}: **{v}**" for k, v in user_data.get("inventory", {}).items() if int(v or 0) > 0]
         plus_badge = " ➕" if user_data.get("is_plus") else ""
+        safe_name = str(user_data.get("name") or "فرمانده").replace("_", " ").replace("*", "").replace("`", "")
         bot.send_message(
             message.chat.id,
-            f"👤 **پروفایل فرمانده{plus_badge}**\n"
+            f"👤 **پروفایل {safe_name}{plus_badge}** (`{user_data.get('custom_id', '-')}`)\n"
             f"🏴 کشور: **{user_data.get('country') or 'ندارد'}**\n"
             f"💰 کوین: **{format_num(user_data.get('coins', 0))}**\n"
             f"💳 بدهی وام: **{format_num(user_data.get('loan_remaining', 0))}**\n"
