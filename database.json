@@ -2408,7 +2408,7 @@
       "username": "@nmk1592",
       "country": "🕌 امپراتوری صفویه",
       "alliance_id": "ALL-1",
-      "coins": 1123937,
+      "coins": 1314197,
       "inventory": {
         "w1": 3,
         "w2": 0,
@@ -2472,7 +2472,7 @@
         "b4": 124,
         "b3": 6
       },
-      "welfare": 68,
+      "welfare": 65,
       "loan_remaining": 0,
       "defenses": {
         "light": 9,
@@ -4379,8 +4379,8 @@
       "businesses": {
         "b4": 1
       },
-      "welfare": 82,
-      "loan_remaining": 7500,
+      "welfare": 79,
+      "loan_remaining": 6000,
       "defenses": {
         "light": 0,
         "heavy": 0,
