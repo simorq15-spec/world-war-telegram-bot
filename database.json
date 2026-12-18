@@ -5056,7 +5056,7 @@
       "username": "ندارد",
       "country": "🇮🇱 اسرائیل",
       "alliance_id": null,
-      "coins": 1129,
+      "coins": 129,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -5218,7 +5218,7 @@
       "name": "Nima",
       "username": "@sms1592",
       "country": "🇰🇵 کره شمالی",
-      "coins": 14000,
+      "coins": 0,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -5238,9 +5238,9 @@
         "ir6": 0
       },
       "businesses": {
-        "b4": 7
+        "b4": 9
       },
-      "loan_remaining": 0,
+      "loan_remaining": 18000,
       "welfare": 100,
       "alliance_id": null,
       "defenses": {
