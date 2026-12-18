@@ -490,6 +490,12 @@ def find_user_by_identifier(identifier):
         return target, db["users"][target]
     up = target.upper()
     if not up.startswith("USR-"):
+        up = f"USR-{up}"
+    for uid, udata in db["users"].items():
+        if str(udata.get("custom_id", "")).upper() == up:
+            return uid, udata
+    return None, None
+
 def get_weapons_code_list():
     lines = ["📋 **لیست کامل کدهای سلاح و موشک:**"]
     for w_key, w_info in WEAPONS.items():
