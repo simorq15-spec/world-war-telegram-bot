@@ -2827,7 +2827,7 @@
       "username": "@nmk1592",
       "country": "🇺🇸 ایالات متحده آمریکا",
       "alliance_id": null,
-      "coins": 17062,
+      "coins": 2062,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -2887,12 +2887,12 @@
       "sanctions": {},
       "infra_loan": null,
       "businesses": {
-        "b4": 1,
+        "b4": 3,
         "b3": 1,
         "b2": 1
       },
       "welfare": 100,
-      "loan_remaining": 0,
+      "loan_remaining": 18000,
       "defenses": {
         "light": 0,
         "heavy": 0,
@@ -5233,7 +5233,7 @@
       "name": "Nima",
       "username": "@sms1592",
       "country": "🇰🇵 کره شمالی",
-      "coins": 36000,
+      "coins": 6000,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -5253,7 +5253,7 @@
         "ir6": 0
       },
       "businesses": {
-        "b4": 15
+        "b4": 17
       },
       "loan_remaining": 0,
       "welfare": 100,
@@ -6412,6 +6412,11 @@
       "destroyed": false
     },
     "☪️امپراتوری عثمانی": {
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false
+    },
+    "🟢خلفای عباسی": {
       "owner": null,
       "pop": 40000000,
       "destroyed": false
