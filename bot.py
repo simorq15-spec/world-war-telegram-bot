@@ -873,6 +873,10 @@ def handle_text_messages(message):
         if action == "upload_receipt":
             pid = state["pkg_id"]
             pkg = db.get("packages", {}).get(pid)
+            if not pkg:
+                user_states.pop(tg_id, None)
+                bot.send_message(message.chat.id, "❌ این پکیج دیگر موجود نیست.", reply_markup=get_main_menu())
+                return
             with db_lock:
                 oid = str(db.get("next_order_id", 1))
                 db["next_order_id"] = db.get("next_order_id", 1) + 1
