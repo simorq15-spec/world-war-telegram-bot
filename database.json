@@ -86,7 +86,7 @@
       "name": "S•√®",
       "username": "ندارد",
       "country": null,
-      "coins": 8999999999997883394,
+      "coins": 8999999999997707894,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -147,7 +147,12 @@
       "last_income_ts": 1797105621.3104317,
       "infra_loan": null,
       "sanctions": {},
-      "businesses": {},
+      "businesses": {
+        "b4": 6,
+        "b3": 7,
+        "b1": 8,
+        "b2": 7
+      },
       "loan_remaining": 0,
       "welfare": 100,
       "defenses": {
