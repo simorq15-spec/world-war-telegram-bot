@@ -6363,6 +6363,36 @@
       "owner": "6887063710",
       "pop": 40000000,
       "destroyed": false
+    },
+    "🛡️روم شرقی": {
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false
+    },
+    "🗡️روم غربی": {
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false
+    },
+    "☪️ امپراتوری عثمانی": {
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false
+    },
+    "👑امپراتوری هخامنشی": {
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false
+    },
+    "🏹امپراتوری سلجوقیان": {
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false
+    },
+    "🏛️امپراتوری ساسانیان": {
+      "owner": null,
+      "pop": 40000000,
+      "destroyed": false
     }
   },
   "war_logs": [
