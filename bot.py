@@ -259,7 +259,7 @@ def push_db_to_github():
     }
     encoded_content = base64.b64encode(json_str.encode("utf-8")).decode("utf-8")
     payload = {
-        "message": f"Auto-backup at {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')}",
+        "message": f"Auto-backup at {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')} [skip ci]",
         "content": encoded_content
     }
     if github_file_sha:
@@ -286,9 +286,17 @@ def push_db_to_github():
 def trigger_save():
     global save_pending
     save_pending = True
+    # ذخیره فوری روی دیسک محلی در لحظه تغییر تا در ری‌استارت ناگهانی اطلاعات نپرد
+    try:
+        with db_lock:
+            json_str = json.dumps(db, ensure_ascii=False, indent=2)
+        with open(LOCAL_BACKUP_PATH, "w", encoding="utf-8") as f:
+            f.write(json_str)
+    except Exception:
+        pass
 
 def background_sync_worker():
-    """ارسال بکاپ به گیت‌هاب هر ۵ دقیقه (۳۰۰ ثانیه) یک‌بار"""
+    """ارسال بکاپ به گیت‌هاب هر ۵ دقیقه (۳۰۰ ثانیه) در صورت وجود تغییر"""
     global save_pending
     while True:
         time.sleep(300)
@@ -331,74 +339,6 @@ def quarter_hour_business_worker():
                     trigger_save()
         except Exception as e:
             print(f"❌ خطا در ترد اقتصاد: {e}")
-
-    while True:
-        time.sleep(QUARTER_HOUR_SEC)
-        try:
-            with db_lock:
-                changed = False
-                rebel_notifications = []
-                for uid_key, udata in list(db.get("users", {}).items()):
-                    if not isinstance(udata, dict) or not udata.get("country"):
-                        continue
-
-                    # ۱. محاسبه و واریز مستقیم درآمد کسب‌وکارها
-                    biz_map = udata.setdefault("businesses", {})
-                    total_income = 0
-                    for b_key, qty in biz_map.items():
-                        if b_key in BUSINESSES:
-                            total_income += BUSINESSES[b_key]["income_15m"] * int(qty or 0)
-
-                    # ۲. کسر خودکار قسط وام کسب‌وکار
-                    loan_rem = int(udata.get("loan_remaining", 0) or 0)
-                    if loan_rem > 0 and total_income > 0:
-                        payment = min(total_income, loan_rem)
-                        udata["loan_remaining"] = loan_rem - payment
-                        net_income = total_income - payment
-                        if net_income > 0:
-                            udata["coins"] = int(udata.get("coins", 0) or 0) + net_income
-                        changed = True
-                    elif total_income > 0:
-                        udata["coins"] = int(udata.get("coins", 0) or 0) + total_income
-                        changed = True
-
-                    # ۳. کاهش تدریجی رفاه مردم و شورش در صورت رسیدن به ۰٪
-                    welfare = int(udata.get("welfare", 100))
-                    welfare = max(0, welfare - 3)
-                    udata["welfare"] = welfare
-                    changed = True
-
-                    if welfare <= 0:
-                        c_name = udata["country"]
-                        if c_name in db["countries"]:
-                            db["countries"][c_name]["owner"] = None
-                            db["countries"][c_name]["pop"] = INITIAL_POPULATION
-                            db["countries"][c_name]["destroyed"] = False
-                        udata["country"] = None
-                        udata["inventory"] = {k: 0 for k in WEAPONS}
-                        udata["welfare"] = 100
-                        log_entry = (
-                            f"🔥 **شورش مردمی و سقوط حکومت!**\n"
-                            f"به دلیل نبود امکانات رفاهی، مردم **{c_name}** علیه فرمانده `{udata.get('custom_id', uid_key)}` شورش کردند و او را بیرون انداختند!"
-                        )
-                        db["war_logs"].insert(0, log_entry)
-                        db["war_logs"] = db["war_logs"][:30]
-                        rebel_notifications.append((uid_key, c_name))
-
-                if changed:
-                    trigger_save()
-
-            for uid_key, c_name in rebel_notifications:
-                try:
-                    bot.send_message(
-                        int(uid_key),
-                        f"🔥 **شورش مردمی در {c_name}!**\nرفاه مردم به `0%` رسید؛ مردم شورش کردند و شما را از کشور بیرون انداختند!",
-                        parse_mode="Markdown"
-                    )
-                except Exception:
-                    pass
-        except Exception as e:
-            print(f"❌ خطا در ترد اقتصاد/رفاه: {e}")
 
 def keep_alive_worker():
     """پینگ سبک برای بیدار نگه داشتن سرویس در Render"""
@@ -1186,7 +1126,9 @@ def handle_callbacks(call):
             ))
         try:
             bot.edit_message_text(
-                f"🏗 **امکانات رفاهی مردم**\nرضایت و رفاه فعلی مردم: **{user_data.get('welfare', 100)}%**",
+                f"🏛 **دولت و اقتصاد** (واریز خودکار هر ۱۵ دقیقه)\n\n"
+                f"🏗 **ساختمان‌های ساخته‌شده شما:**\n{owned_txt}\n\n"
+                f"💵 **مجموع درآمد هر ۱۵ دقیقه:** **{format_num(total_inc)}** کوین",
                 call.message.chat.id, call.message.message_id, parse_mode="Markdown", reply_markup=mk
             )
         except Exception:
@@ -1228,7 +1170,7 @@ def handle_callbacks(call):
             mk.add(types.InlineKeyboardButton(f"{wfi['name']} | هزینه: {format_num(wfi['cost'])} | +{wfi['boost']}% رفاه", callback_data=f"buy_wf:{wfk}"))
         try:
             bot.edit_message_text(
-                f"🏗 **امکانات رفاهی مردم**\nرضایت و رفاه فعلی مردم: **{user_data.get('welfare', 100)}%**\n⚠️ اگر به `0%` برسد مردم شورش می‌کنند و شما را بیرون می‌اندازند!",
+                f"🏗 **امکانات رفاهی مردم**\nرضایت و رفاه فعلی مردم: **{user_data.get('welfare', 100)}%**",
                 call.message.chat.id, call.message.message_id, parse_mode="Markdown", reply_markup=mk
             )
         except Exception:
@@ -1385,33 +1327,6 @@ def handle_callbacks(call):
                 bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=None)
             except Exception:
                 pass
-        return
-        if action_pay == "pay_ok":
-            with db_lock:
-                target_user["coins"] = int(target_user.get("coins", 0)) + int(pkg.get("coins", 0))
-                if pkg.get("weapon_key") and pkg.get("weapon_qty", 0) > 0:
-                    wk = pkg["weapon_key"]
-                    target_user["inventory"][wk] = target_user["inventory"].get(wk, 0) + int(pkg["weapon_qty"])
-                target_user["is_plus"] = True
-                trigger_save()
-            try:
-                bot.send_message(
-                    int(target_uid),
-                    f"✅ **خرید شما تایید شد!**\n"
-                    f"پکیج **{pkg['name']}** به حساب شما اضافه شد و نشان **➕ پلاس** کنار نام شما فعال گردید!",
-                    parse_mode="Markdown"
-                )
-            except Exception:
-                pass
-            bot.answer_callback_query(call.id, "✅ تایید و واریز شد!", show_alert=True)
-            bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=None)
-        else:
-            try:
-                bot.send_message(int(target_uid), f"❌ رسید پرداخت شما برای پکیج **{pkg['name']}** توسط ادمین رد شد.", parse_mode="Markdown")
-            except Exception:
-                pass
-            bot.answer_callback_query(call.id, "❌ رسید رد شد.", show_alert=True)
-            bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=None)
         return
 
     if data == "tr_coins":
