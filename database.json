@@ -2878,7 +2878,7 @@
         "b2": 1
       },
       "welfare": 100,
-      "loan_remaining": 18000,
+      "loan_remaining": 15550,
       "defenses": {
         "light": 0,
         "heavy": 0,
@@ -4017,7 +4017,7 @@
       "username": "ندارد",
       "country": "🇮🇷 ایران",
       "alliance_id": null,
-      "coins": 58177,
+      "coins": 6267,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -4038,7 +4038,7 @@
       },
       "kills": 0,
       "total_damage": 0,
-      "last_daily": "",
+      "last_daily": "2026-12-18",
       "buildings": {
         "b1": 0,
         "b2": 1,
@@ -4076,9 +4076,12 @@
       },
       "infra_loan": null,
       "sanctions": {},
-      "businesses": {},
+      "businesses": {
+        "b4": 4,
+        "b3": 1
+      },
       "welfare": 100,
-      "loan_remaining": 0,
+      "loan_remaining": 18000,
       "defenses": {
         "light": 0,
         "heavy": 0,
