@@ -1196,6 +1196,83 @@ def handle_callbacks(call):
         return
 
     if data == "tr_coins":
+        user_states[call.from_user.id] = {"action": "tr_coins_target"}
+        bot.send_message(
+            call.message.chat.id,
+            "💰 **انتقال سکه (کوین)**\nشناسه اختصاصی بازیکن مقصد را وارد کنید (مثلاً `USR-1002`):",
+            parse_mode="Markdown", reply_markup=get_back_menu()
+        )
+        bot.answer_callback_query(call.id)
+        return
+
+    if data == "start_spy":
+        user_states[call.from_user.id] = {"action": "spy_target"}
+        bot.send_message(
+            call.message.chat.id,
+            f"🕵️ **ارسال جاسوس** (هزینه: **{format_num(SPY_BASE_COST)}** کوین)\n"
+            f"شناسه اختصاصی هدف را وارد کنید (مثلاً `USR-1002`):",
+            parse_mode="Markdown", reply_markup=get_back_menu()
+        )
+        bot.answer_callback_query(call.id)
+        return
+
+    if data.startswith("prod_fac:"):
+        f_key = data.split(":")[1]
+        f_info = MISSILE_FACTORIES.get(f_key)
+        if not f_info:
+            bot.answer_callback_query(call.id, "❌ کارخانه نامعتبر است.", show_alert=True)
+            return
+        user_states[call.from_user.id] = {"action": "fac_produce", "factory_key": f_key}
+        w_list = ", ".join(f"`{w}`" for w in f_info["weapons"])
+        bot.send_message(
+            call.message.chat.id,
+            f"🏭 **تولید در {f_info['name']}**\n"
+            f"سلاح‌های مجاز: {w_list}\n"
+            f"زمان هر عدد: **{f_info['minutes_per_unit']} دقیقه**\n\n"
+            f"فرمت ارسال:\n`کد_سلاح تعداد`\nمثال: `{f_info['weapons'][0]} 5`",
+            parse_mode="Markdown", reply_markup=get_back_menu()
+        )
+        bot.answer_callback_query(call.id)
+        return
+
+    if data == "collect_prod":
+        now = time.time()
+        collected = []
+        remaining = []
+        with db_lock:
+            for j in user_data.get("production_jobs", []):
+                if now >= j["finish_ts"]:
+                    wk, wq = j["weapon_key"], int(j["qty"])
+                    user_data["inventory"][wk] = user_data["inventory"].get(wk, 0) + wq
+                    collected.append(f"{wq}× {WEAPONS[wk]['name']}")
+                else:
+                    remaining.append(j)
+            user_data["production_jobs"] = remaining
+            if collected:
+                trigger_save()
+        if collected:
+            bot.send_message(call.message.chat.id, "📦 **تولیدات آماده تحویل داده شدند:**\n• " + "\n• ".join(collected))
+        else:
+            bot.answer_callback_query(call.id, "⏳ هنوز هیچ سفارشی آماده تحویل نیست!", show_alert=True)
+        return
+
+    if data == "confirm_surrender":
+        with db_lock:
+            c_name = user_data.get("country")
+            if not c_name:
+                bot.answer_callback_query(call.id, "❌ شما کشوری ندارید!", show_alert=True)
+                return
+            if c_name in db["countries"]:
+                db["countries"][c_name]["owner"] = None
+                db["countries"][c_name]["pop"] = INITIAL_POPULATION
+                db["countries"][c_name]["destroyed"] = False
+            user_data["country"] = None
+            user_data["inventory"] = {k: 0 for k in WEAPONS}
+            trigger_save()
+        bot.send_message(call.message.chat.id, f"🏳️ شما از **{c_name}** خارج شدید و کشور آزاد شد.", parse_mode="Markdown", reply_markup=get_main_menu())
+        bot.answer_callback_query(call.id)
+        return
+
 @bot.message_handler(content_types=['photo', 'document'])
 def handle_receipt_media(message):
     tg_id = message.from_user.id
@@ -1233,6 +1310,20 @@ def handle_receipt_media(message):
 
 @bot.message_handler(func=lambda message: True)
 def handle_text_messages(message):
+    tg_id = message.from_user.id
+    uid = str(tg_id)
+    text = (message.text or "").strip()
+    user_data, _ = ensure_user(message.from_user)
+
+    if text == "🔙 بازگشت به منوی اصلی":
+        user_states.pop(tg_id, None)
+        bot.send_message(message.chat.id, "🏠 منوی اصلی:", reply_markup=get_main_menu())
+        return
+
+    if tg_id in user_states:
+        state = user_states[tg_id]
+        action = state.get("action")
+
         # مراحل ساخت پکیج فروشگاهی توسط ادمین
         if action == "adm_pkg_name" and is_admin(tg_id):
             state["pkg"]["name"] = text
