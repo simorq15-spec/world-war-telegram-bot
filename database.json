@@ -5218,7 +5218,7 @@
       "name": "Nima",
       "username": "@sms1592",
       "country": "🇰🇵 کره شمالی",
-      "coins": 101000,
+      "coins": 11000,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -5237,8 +5237,10 @@
         "ir5": 0,
         "ir6": 0
       },
-      "businesses": {},
-      "loan_remaining": 0,
+      "businesses": {
+        "b4": 7
+      },
+      "loan_remaining": 18000,
       "welfare": 100,
       "alliance_id": null,
       "defenses": {
