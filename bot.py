@@ -1478,6 +1478,19 @@ def handle_receipt_media(message):
         except Exception:
             pass
     bot.send_message(message.chat.id, "✅ رسید شما فقط برای ادمین‌ها ارسال شد. پس از تایید، پکیج و نشان ➕ فعال می‌شود.", reply_markup=get_main_menu())
+
+@bot.message_handler(func=lambda message: True)
+def handle_text_messages(message):
+    tg_id = message.from_user.id
+    uid = str(tg_id)
+    text = (message.text or "").strip()
+    user_data, _ = ensure_user(message.from_user)
+
+    if is_user_banned(user_data):
+        return
+
+    if text == "🔙 بازگشت به منوی اصلی":
+        user_states.pop(tg_id, None)
         bot.send_message(message.chat.id, "🏠 منوی اصلی:", reply_markup=get_main_menu())
         return
 
