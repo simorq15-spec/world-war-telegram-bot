@@ -1394,27 +1394,30 @@ def handle_text_messages(message):
                 return
             state["pkg"]["price_toman"] = int(text)
             state["action"] = "adm_pkg_desc"
-            bot.send_message(message.chat.id, "📝 **مرحله ۵ از ۶:** **توضیحات پکیج** را وارد کنید (مثلاً `تحویل فوری + نشان پلاس`):", parse_mode="Markdown")
+            bot.send_message(message.chat.id, "📝 **مرحله ۵ از ۶:** **توضیحات پکیج** را وارد کنید (مثلاً: تحویل فوری + نشان پلاس):", parse_mode="Markdown")
             return
         if action == "adm_pkg_desc" and is_admin(tg_id):
-            state["pkg"]["desc"] = text
+            state["pkg"]["desc"] = text if text else "-"
             state["action"] = "adm_pkg_card"
-            bot.send_message(message.chat.id, "💳 **مرحله ۶ از ۶:** **شماره کارت** (و در صورت تمایل نام صاحب کارت) را وارد کنید:", parse_mode="Markdown")
+            try:
+                bot.send_message(message.chat.id, "💳 مرحله ۶ از ۶: شماره کارت (و در صورت تمایل نام صاحب کارت) را وارد کنید:")
+            except Exception as e:
+                print(f"❌ خطا در adm_pkg_desc: {e}")
             return
         if action == "adm_pkg_card" and is_admin(tg_id):
-            state["pkg"]["card"] = text
+            state["pkg"]["card"] = text if text else "تنظیم نشده"
             with db_lock:
                 pkg_id = str(db.get("next_pkg_id", 1))
                 db["next_pkg_id"] = int(pkg_id) + 1
                 db.setdefault("shop_packages", {})[pkg_id] = state["pkg"]
-                db["payment_card"] = text
+                db["payment_card"] = state["pkg"]["card"]
                 trigger_save()
             pkg_name = state["pkg"]["name"]
             user_states.pop(tg_id, None)
             bot.send_message(
                 message.chat.id,
-                f"✅ پکیج **{pkg_name}** با موفقیت در فروشگاه ویژه ثبت شد! (کد پکیج: `{pkg_id}`)",
-                parse_mode="Markdown", reply_markup=get_main_menu()
+                f"✅ پکیج «{pkg_name}» با موفقیت در فروشگاه ویژه ثبت شد! (کد پکیج: {pkg_id})",
+                reply_markup=get_main_menu()
             )
             return
 
