@@ -2903,7 +2903,8 @@
         "medium": false,
         "strong": false
       },
-      "production_jobs": []
+      "production_jobs": [],
+      "is_plus": false
     },
     "370362931": {
       "custom_id": "USR-1037",
@@ -5232,7 +5233,7 @@
       "name": "Nima",
       "username": "@sms1592",
       "country": "🇰🇵 کره شمالی",
-      "coins": 103500,
+      "coins": 13500,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -5252,7 +5253,7 @@
         "ir6": 0
       },
       "businesses": {
-        "b4": 9
+        "b4": 15
       },
       "loan_remaining": 0,
       "welfare": 100,
@@ -5295,7 +5296,8 @@
           "ir5": 0,
           "ir6": 0
         }
-      }
+      },
+      "is_plus": false
     }
   },
   "countries": {
