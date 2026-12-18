@@ -2878,7 +2878,7 @@
         "b2": 1
       },
       "welfare": 100,
-      "loan_remaining": 5750,
+      "loan_remaining": 3300,
       "defenses": {
         "light": 0,
         "heavy": 0,
@@ -4017,7 +4017,7 @@
       "username": "ندارد",
       "country": "🇮🇷 ایران",
       "alliance_id": null,
-      "coins": 14867,
+      "coins": 21517,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -5218,7 +5218,7 @@
       "name": "Nima",
       "username": "@sms1592",
       "country": "🇰🇵 کره شمالی",
-      "coins": 0,
+      "coins": 9000,
       "inventory": {
         "w1": 0,
         "w2": 0,
@@ -5240,7 +5240,7 @@
       "businesses": {
         "b4": 9
       },
-      "loan_remaining": 4500,
+      "loan_remaining": 0,
       "welfare": 100,
       "alliance_id": null,
       "defenses": {
