@@ -160,6 +160,7 @@ db = {
     "war_logs": [],
     "promo_codes": {},
     "shop_packages": {},
+    "pending_orders": {},
     "payment_card": "تنظیم نشده",
     "next_pkg_id": 1,
     "alliances": {},
@@ -1245,12 +1246,84 @@ def handle_callbacks(call):
     # تایید یا رد رسید توسط ادمین
     if (data.startswith("pay_ok:") or data.startswith("pay_no:")) and is_admin(call.from_user.id):
         parts = data.split(":")
-        action_pay, target_uid, pkg_id = parts[0], parts[1], parts[2]
-        pkg = db.get("shop_packages", {}).get(pkg_id)
-        target_user = db.get("users", {}).get(target_uid)
-        if not pkg or not target_user:
-            bot.answer_callback_query(call.id, "❌ پکیج یا کاربر پیدا نشد.", show_alert=True)
-            return
+        action_pay = parts[0]
+        order_id = parts[1] if len(parts) == 2 else None
+
+        # پشتیبانی از فرمت جدید (با order_id یکتا برای جلوگیری از تایید دوباره)
+        if order_id:
+            with db_lock:
+                order = db.setdefault("pending_orders", {}).get(order_id)
+                if not order:
+                    bot.answer_callback_query(call.id, "❌ این سفارش یافت نشد.", show_alert=True)
+                    return
+                if order.get("status") != "pending":
+                    prev_by = order.get("handled_by", "ادمین دیگر")
+                    prev_st = "تایید" if order.get("status") == "approved" else "رد"
+                    bot.answer_callback_query(call.id, f"⚠️ این رسید قبلاً توسط {prev_by} {prev_st} شده است!", show_alert=True)
+                    try:
+                        bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=None)
+                    except Exception:
+                        pass
+                    return
+                target_uid = order["user_id"]
+                pkg_id = order["pkg_id"]
+                pkg = db.get("shop_packages", {}).get(pkg_id)
+                target_user = db.get("users", {}).get(target_uid)
+                if not pkg or not target_user:
+                    bot.answer_callback_query(call.id, "❌ پکیج یا کاربر پیدا نشد.", show_alert=True)
+                    return
+                order["status"] = "approved" if action_pay == "pay_ok" else "rejected"
+                order["handled_by"] = call.from_user.first_name or str(call.from_user.id)
+                if action_pay == "pay_ok":
+                    target_user["coins"] = int(target_user.get("coins", 0)) + int(pkg.get("coins", 0))
+                    if pkg.get("weapon_key") and pkg.get("weapon_qty", 0) > 0:
+                        wk = pkg["weapon_key"]
+                        target_user["inventory"][wk] = target_user["inventory"].get(wk, 0) + int(pkg["weapon_qty"])
+                    target_user["is_plus"] = True
+                trigger_save()
+        else:
+            # سازگاری با دکمه‌های قدیمی
+            target_uid, pkg_id = parts[1], parts[2]
+            pkg = db.get("shop_packages", {}).get(pkg_id)
+            target_user = db.get("users", {}).get(target_uid)
+            if not pkg or not target_user:
+                bot.answer_callback_query(call.id, "❌ پکیج یا کاربر پیدا نشد.", show_alert=True)
+                return
+            if action_pay == "pay_ok":
+                with db_lock:
+                    target_user["coins"] = int(target_user.get("coins", 0)) + int(pkg.get("coins", 0))
+                    if pkg.get("weapon_key") and pkg.get("weapon_qty", 0) > 0:
+                        wk = pkg["weapon_key"]
+                        target_user["inventory"][wk] = target_user["inventory"].get(wk, 0) + int(pkg["weapon_qty"])
+                    target_user["is_plus"] = True
+                    trigger_save()
+
+        if action_pay == "pay_ok":
+            try:
+                bot.send_message(
+                    int(target_uid),
+                    f"✅ **خرید شما تایید شد!**\n"
+                    f"پکیج **{pkg['name']}** به حساب شما اضافه شد و نشان **➕ پلاس** کنار نام شما فعال گردید!",
+                    parse_mode="Markdown"
+                )
+            except Exception:
+                pass
+            bot.answer_callback_query(call.id, "✅ تایید و واریز شد!", show_alert=True)
+            try:
+                bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=None)
+            except Exception:
+                pass
+        else:
+            try:
+                bot.send_message(int(target_uid), f"❌ رسید پرداخت شما برای پکیج **{pkg['name']}** توسط ادمین رد شد.", parse_mode="Markdown")
+            except Exception:
+                pass
+            bot.answer_callback_query(call.id, "❌ رسید رد شد.", show_alert=True)
+            try:
+                bot.edit_message_reply_markup(call.message.chat.id, call.message.message_id, reply_markup=None)
+            except Exception:
+                pass
+        return
         if action_pay == "pay_ok":
             with db_lock:
                 target_user["coins"] = int(target_user.get("coins", 0)) + int(pkg.get("coins", 0))
@@ -1374,10 +1447,19 @@ def handle_receipt_media(message):
     if not pkg:
         bot.send_message(message.chat.id, "❌ پکیج پیدا نشد.", reply_markup=get_main_menu())
         return
+    order_id = f"{int(time.time())}_{tg_id}"
+    with db_lock:
+        db.setdefault("pending_orders", {})[order_id] = {
+            "user_id": str(tg_id),
+            "pkg_id": pkg_id,
+            "status": "pending",
+            "handled_by": None
+        }
+        trigger_save()
     mk = types.InlineKeyboardMarkup()
     mk.add(
-        types.InlineKeyboardButton("✅ تایید و واریز + نشان پلاس", callback_data=f"pay_ok:{tg_id}:{pkg_id}"),
-        types.InlineKeyboardButton("❌ رد رسید", callback_data=f"pay_no:{tg_id}:{pkg_id}")
+        types.InlineKeyboardButton("✅ تایید و واریز + نشان پلاس", callback_data=f"pay_ok:{order_id}"),
+        types.InlineKeyboardButton("❌ رد رسید", callback_data=f"pay_no:{order_id}")
     )
     caption = (
         f"🧾 **رسید پرداخت جدید**\n"
@@ -1386,7 +1468,8 @@ def handle_receipt_media(message):
         f"💵 مبلغ: **{format_num(pkg['price_toman'])} تومان**\n"
         f"📝 توضیح کاربر: {message.caption or '-'}"
     )
-    for aid in ADMIN_IDS:
+    # ارسال فقط و فقط برای ادمین‌ها
+    for aid in set(ADMIN_IDS):
         try:
             if message.photo:
                 bot.send_photo(aid, message.photo[-1].file_id, caption=caption, parse_mode="Markdown", reply_markup=mk)
@@ -1394,17 +1477,7 @@ def handle_receipt_media(message):
                 bot.send_document(aid, message.document.file_id, caption=caption, parse_mode="Markdown", reply_markup=mk)
         except Exception:
             pass
-    bot.send_message(message.chat.id, "✅ رسید شما برای ادمین‌ها ارسال شد. پس از تایید، پکیج و نشان ➕ فعال می‌شود.", reply_markup=get_main_menu())
-
-@bot.message_handler(func=lambda message: True)
-def handle_text_messages(message):
-    tg_id = message.from_user.id
-    uid = str(tg_id)
-    text = (message.text or "").strip()
-    user_data, _ = ensure_user(message.from_user)
-
-    if text == "🔙 بازگشت به منوی اصلی":
-        user_states.pop(tg_id, None)
+    bot.send_message(message.chat.id, "✅ رسید شما فقط برای ادمین‌ها ارسال شد. پس از تایید، پکیج و نشان ➕ فعال می‌شود.", reply_markup=get_main_menu())
         bot.send_message(message.chat.id, "🏠 منوی اصلی:", reply_markup=get_main_menu())
         return
 
